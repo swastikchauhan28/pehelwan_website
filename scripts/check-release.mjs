@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir, stat } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const output = resolve(root, 'dist');
+async function filesAt(directory, relative = '') {
+  const paths = [];
+  for (const entry of await readdir(join(directory, relative), { withFileTypes: true })) {
+    const name = join(relative, entry.name);
+    assert(!entry.isSymbolicLink(), `Output symlink: ${name}`);
+    if (entry.isDirectory()) paths.push(...await filesAt(directory, name));
+    else paths.push(name);
+  }
+  return paths;
+}
+const outputFiles = await filesAt(output);
+assert(outputFiles.every((name) => !/(^|[\\/])(?:docs|scripts|\.git|\.env|node_modules)([\\/.]|$)/.test(name)), 'Private source in release');
+assert(!outputFiles.some((name) => /\.(?:md|py|mjs|cjs|zip|diff)$/.test(name)), 'Non-public artifact in release');
+
+const sourceHtml = await readFile(join(root, 'index.html'), 'utf8');
+const html = await readFile(join(output, 'index.html'), 'utf8');
+assert.equal(html, sourceHtml.replace(/(["'])assets\//g, '$1redesign-assets/'), 'Homepage differs from reviewed source');
+assert(html.includes('Register system interest') && html.includes('About us'), 'Latest footer/CTA missing');
+assert(html.includes('https://pehelwan.live/redesign-assets/pehelwan-rover-yard.png'), 'Wrong social image');
+assert.equal((html.match(/<video\b/g) || []).length, 7, 'Missing video');
+assert.deepEqual(await readFile(join(output, 'script.js')), await readFile(join(root, 'script.js')));
+
+let references = 0;
+for (const name of ['index.html', 'styles.css']) {
+  const text = await readFile(join(output, name), 'utf8');
+  const matches = name.endsWith('.html') ? text.matchAll(/\b(?:src|href|poster)="([^"]+)"/g) : text.matchAll(/url\(["']?([^"')]+)["']?\)/g);
+  for (const match of matches) {
+    const link = match[1];
+    if (/^(?:#|https?:|tel:|mailto:|data:|\/\/)/.test(link)) continue;
+    const path = link.split(/[?#]/)[0];
+    assert((await stat(join(output, path))).isFile(), `Missing release reference: ${link}`);
+    references++;
+  }
+}
+let preserved = 0;
+for (const name of await filesAt(join(root, 'public'))) {
+  if (name === 'index.html') continue;
+  assert.deepEqual(await readFile(join(output, name)), await readFile(join(root, 'public', name)), `Changed legacy file: ${name}`);
+  preserved++;
+}
+for (const name of await filesAt(join(output, 'redesign-assets'))) {
+  assert.deepEqual(await readFile(join(output, 'redesign-assets', name)), await readFile(join(root, 'assets', name)), `Changed redesigned asset: ${name}`);
+}
+console.log(`Release passed: ${references} local references, 7 videos, ${preserved} legacy files unchanged, no private source artifacts.`);

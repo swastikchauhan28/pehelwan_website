@@ -1,5 +1,12 @@
 # Decisions
 
+## 2026-12-08 — Publish the redesign through the existing Vercel project
+
+- **Authorization/context:** The owner explicitly requested merging the redesign into main and making it live. Production `https://pehelwan.live/` and `https://pehelwanwebsite.vercel.app/` currently serve the old main homepage through Vercel; main is `442c4477fe726b0e8509946e3b62f1f81e6049bb`. The branch is `fface33`. GitHub's Vercel status confirms the existing project integration.
+- **Choice:** Build a dedicated ignored `dist/` output using Node built-ins. Copy the existing static `public/` routes and assets, then replace only the output homepage with the redesigned root page/styles/script. Put the new page's referenced media under `redesign-assets/`, rewriting its relative HTML/CSS media paths while packaging. Configure Vercel's build/output directory in `vercel.json`. Add canonical/social metadata for the existing production domain. Do not serve the source root or change DNS.
+- **Alternatives/trade-off:** Serving the root would expose source/records and lose existing route structure. Overwriting `public/assets/` would collide with three old asset names. A separate output and asset namespace preserve those routes without duplicating committed media or adding packages. The old generator remains usable for legacy content but is not the production entry command.
+- **Verification/rollback:** Check build idempotency, all local output references, exact preservation of old deep routes/assets, exclusion of source/records, mobile/desktop HTTP rendering and media delivery. Preview the feature branch before merging where accessible, then verify main's Vercel status and production response. Previous successful Vercel deployment is `8yg9bYhccpCoWaaDWuLQT8c64cH3`; commit `442c447` is the known served artifact reference, not a claim of comprehensive validation. A reviewed revert of the integration returns hosting to public; no data migration. No rollback executed. The owner has authorized release; owner understanding is not independently certified.
+
 ## 2026-12-08 — Commit and push the redesign on a review branch
 
 - **Authorization/context:** The owner explicitly requested “commit and push.” This local working folder had no commits or remote. The supplied GitHub repository's `main` is `442c4477fe726b0e8509946e3b62f1f81e6049bb`, containing an earlier bilingual website under `public/` and records stating that main auto-deploys.

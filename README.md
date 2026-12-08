@@ -4,7 +4,7 @@ A responsive, static website for MAMA Agricultural Robotics' developing Pehelwan
 
 ## Stack
 
-Semantic HTML, CSS, and plain JavaScript. There are no runtime packages, build step, API keys, or data store. The System section pairs its overview diagram with the animated autonomy architecture concept. The cinematic hero background, cross-domain concept film, road-test video, three technology-concept videos, an owner-supplied depth/navigation simulation, a mission-planning demo screen, and product photographs are local assets. Enquiry links go to MAMA's existing contact page.
+Semantic HTML, CSS, and plain JavaScript. There are no runtime packages, API keys, or data store. A dependency-free Node packaging step prepares the production files. The System section pairs its overview diagram with the animated autonomy architecture concept. The cinematic hero background, cross-domain concept film, road-test video, three technology-concept videos, an owner-supplied depth/navigation simulation, a mission-planning demo screen, and product photographs are local assets. Enquiry links go to MAMA's existing contact page.
 
 The owner-supplied Pehelwan logo appears in the fixed header and footer, with Shanik AG Private Limited credited under the header logo. The footer uses the Pehelwan logo above the company description. The JPEG is kept unchanged in `assets/pehelwan-logo.jpeg`. A vector or transparent source would improve small-size rendering if one becomes available.
 
@@ -30,7 +30,7 @@ The agricultural field-work cards use three original inline SVG illustrations: a
 
 ## Run locally
 
-This redesign lives at the repository root. The earlier bilingual website in `public/` and its `scripts/build.mjs` generator are retained unchanged on the redesign branch; that generator does not build this new page. Prior repository README, handover and decision records are preserved in `docs/legacy/`. Existing hosting settings for `public/` have not been changed, so pushing this branch does not replace the deployed site with the redesign.
+The editable redesign lives at the repository root. The earlier bilingual pages in `public/` and their `scripts/build.mjs` generator are preserved. That older generator does not build the redesigned homepage. Prior repository README, handover and decision records are in `docs/legacy/`.
 
 Recovery ZIPs, review screenshots/diffs and generated review JSON files remain local and are ignored by Git. Historical record references to those files describe evidence in the original working folder, not files included in a fresh clone. The checking scripts can regenerate browser review evidence.
 
@@ -41,6 +41,10 @@ python -m http.server 8000
 ```
 
 Open `http://localhost:8000/`.
+
+For the production package, run `node scripts/build-release.mjs` and `node scripts/check-release.mjs`, then preview with `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. Packaging copies legacy public routes into ignored `dist/`, overlays the new homepage/CSS/JS and copies its referenced assets under `redesign-assets/`. The separate asset namespace avoids legacy filename collisions. Only `dist/` is public; source scripts, records and recovery files are excluded.
+
+`vercel.json` runs packaging and release checks and serves `dist/`. The existing Vercel Git integration publishes main to `https://pehelwan.live/` and `https://pehelwanwebsite.vercel.app/`; branch pushes create previews. Do not use the older generator alone as the deployment command. Existing deeper English/Marathi routes stay accessible. There is no DNS change in this release. See the current release record before any future production update or rollback.
 
 The concept WebM files and WebP posters are already included. To regenerate them, run `python scripts/render_tech_media.py` for the original two clips and `python scripts/render_fleet_media.py` for the fleet/autonomy film, with OpenCV, NumPy, and Pillow installed. The fleet renderer reads the preserved `assets/fleet-field-aerial.png` and `assets/pehelwan-overhead-tractor.png` artwork; generation prompts and provenance are recorded in [docs/REALISTIC-FLEET-ASSETS.md](docs/REALISTIC-FLEET-ASSETS.md). These generators are build-time tools; visitors do not need Python or these packages. The videos illustrate feature workflows using sample data, not recorded machine behavior.
 

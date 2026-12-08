@@ -1,5 +1,13 @@
 # Handover
 
+## 2026-12-08 — Production integration prepared and tested
+
+- **Done:** Owner explicitly authorized merge into main and publication. Prepared Vercel configuration and a dependency-free release packager: `dist/` contains the redesigned homepage, 21 namespaced assets and preserved existing deep routes/assets. Added canonical/social metadata for `https://pehelwan.live/`. Existing public source and generator remain unchanged. The previous served main/deployment is recorded in `docs/RELEASE.md` for rollback.
+- **Verification:** Build/release validation passed twice with an identical 48-file manifest: 33 local references, seven videos, 24 legacy files byte-identical and no docs/scripts/private source in output. Root site/media and old eight-route/motion checks passed. Existing browser harness executed against packaged local HTTP at 1600 px and 390 px reduced motion; chapter/menu/overflow, loaded key images, canonical and latest footer/CTA checks passed. Inspected desktop hero and phone footer captures under local ignored `docs/review-production-candidate-*`. Peer packaging review and targeted secret/config/whitespace checks found no blocking issue.
+- **In progress:** Commit and push the tested release integration, verify its preview build, then fast-forward main under the owner's authorization and check both production aliases. A short owner explanation requested by the working agreement remains pending; do not claim their understanding has been certified.
+- **Broken or risky:** Large video payloads still require real-device/network acceptance. `www.pehelwan.live` currently points to a separate nginx response; this task targets the existing apex `pehelwan.live` Vercel deployment and its confirmed `pehelwanwebsite.vercel.app` alias. No DNS/mail/nameserver changes. Contact/About navigation remains on the original company site.
+- **Next:** Confirm Vercel status and actual HTTPS page/media after the production switch. **Do not touch:** Credentials, unrelated domains, preserved legacy routes or original recovery artifacts. No force push or hardware operation.
+
 ## 2026-12-08 — Authorized redesign commit on preserved repository history
 
 - **Done:** Owner explicitly requested commit and push. Connected the original local repo to the supplied GitHub remote and fetched main at `442c447`. Created attached worktree `C:/Users/swastik/.codex/worktrees/pehelwan-system-redesign/pehelwan_website`, branch `codex/pehelwan-system-redesign`, based on that history. Prepared ignores for local backup/review/cache artifacts.
