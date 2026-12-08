@@ -1,5 +1,9 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-08 — Production switch reaffirmed
+
+The owner reported “not goes live” with the old production screenshot after explicitly requesting merge/publication. Complete that authorized switch instead of asking for deployment permission again. The earlier owner-explanation question does not establish an answer or certify understanding; the owner's supplied product/content instructions and renewed publication direction are recorded without inventing either. Release `d4248da` already passed Vercel's preview build and packaged desktop/phone checks. The additional commit changes records only. Main is refreshed at `442c447`, permitting a normal fast-forward with no history rewrite. Confirm main's exact SHA, successful production deployment and live HTTPS HTML/CSS/JS/media before reporting success; prior release and rollback details below remain applicable.
+
 ## 2026-12-08 — Redesigned homepage production candidate
 
 **Authorization and defense brief:** The owner requested merging `codex/pehelwan-system-redesign` into main and making the redesigned website live. This is a public, view-only static showcase of Pehelwan's developing hardware/software system. The page presents supplied media and conceptual animations, with development qualifications; it does not establish physical autonomy performance. Browser JavaScript handles navigation, scroll sequencing, visibility and motion preferences only. No form, API, login, database, analytics or machine command is introduced. Enquiry/About links navigate to the existing company site, whose handling is outside this deployment. The owner has supplied the product scope and explicitly authorized release; a short owner explanation is requested separately under the working agreement, without certifying their understanding on their behalf.

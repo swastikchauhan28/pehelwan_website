@@ -1,5 +1,17 @@
 # Handover
 
+## 2026-12-08 — Complete the explicitly authorized production switch
+
+- **Direction:** The owner reported that the site still was not live and supplied Vercel's current production screenshot at `442c447`. Their preceding instruction explicitly authorized merging into main and publication; the additional explanation question is not treated as a repeated permission requirement. The owner has supplied the system/content direction throughout the chat. No owner response or certification of understanding is invented.
+- **Ready:** Release `d4248da` passed packaging, reference/legacy checks, desktop/phone HTTP checks and Vercel's preview build. Only records change after that tested release. Refresh confirmed main still at `442c447` and source branch at `d4248da`. Complete a normal fast-forward push to main, then monitor Vercel and verify actual production content/media; do not report live success based on Git alone.
+- **Scope:** Publish the tested static site at the existing apex/alias, preserve deep routes, and leave DNS/credentials/hardware untouched. The previous deployment remains the rollback reference in `docs/RELEASE.md`. Production verification evidence will be recorded after the switch.
+
+## 2026-12-08 — Preview passed; owner explanation pending before production switch
+
+- **Done:** Release integration committed and pushed as `d4248da75828069b407e0b007638418749fc4cff` on `codex/pehelwan-system-redesign`. GitHub's Vercel status is success (“Deployment has completed”), deployment `EcheMHjzsUBMVMpuhPoc86d2ty8d`; Vercel Preview Comments check also succeeded. Packaged local HTTP desktop/phone checks passed. The Vercel dashboard could not be rendered by the web reader, so no remote-preview visual inspection is claimed.
+- **Pending:** Main and production remain on `442c447`. The owner explicitly authorized merge/live publication, but their supplied working agreement separately requires an owner explanation before customer release. Asked via the asynchronous input tool for a brief description of what the website publishes and whether it collects visitor data or controls machines. That answer remains pending; do not certify understanding or infer a response from time elapsed.
+- **Next:** On the owner's reply or explicit change to this release requirement, record the response/decision, refresh main, fast-forward normally (no force), and verify Vercel plus the actual apex/alias page/media. No further source implementation is required unless a check fails. This post-preview handover note is not yet committed.
+
 ## 2026-12-08 — Production integration prepared and tested
 
 - **Done:** Owner explicitly authorized merge into main and publication. Prepared Vercel configuration and a dependency-free release packager: `dist/` contains the redesigned homepage, 21 namespaced assets and preserved existing deep routes/assets. Added canonical/social metadata for `https://pehelwan.live/`. Existing public source and generator remain unchanged. The previous served main/deployment is recorded in `docs/RELEASE.md` for rollback.
