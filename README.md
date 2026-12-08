@@ -1,34 +1,72 @@
-# Pehelwan website
+# Pehelwan AI and autonomy website
 
-A separate, bilingual website for Pehelwan by Shanik AG Private Limited.
+A responsive, static website for MAMA Agricultural Robotics' developing Pehelwan AI and autonomy system. It presents perception, navigation, operator control and task hardware as a connected architecture. The current agricultural ground vehicle is the first development platform; defence support, municipal services, industrial sites and infrastructure inspection are presented as potential applications. Current-build media and baseline vehicle figures came from the [MAMA electric tractor page](https://www.mamaapp.live/electric-tractor); system concepts were supplied by the owner. The story takes inspiration from [Shield AI's Nucleus page](https://shield.ai/aechelon/nucleus/) and the spacious platform-led pacing of [Pixxel](https://www.pixxel.space/) without using either site's assets or branding.
 
-## Pages
+## Stack
 
-| English | Marathi |
-| --- | --- |
-| `/` | `/marathi/` |
-| `/machine/` | `/marathi/machine/` |
-| `/technology/` | `/marathi/technology/` |
-| `/contact/` (Company) | `/marathi/contact/` (Company) |
+Semantic HTML, CSS, and plain JavaScript. There are no runtime packages, build step, API keys, or data store. The System section pairs its overview diagram with the animated autonomy architecture concept. The cinematic hero background, cross-domain concept film, road-test video, three technology-concept videos, an owner-supplied depth/navigation simulation, a mission-planning demo screen, and product photographs are local assets. Enquiry links go to MAMA's existing contact page.
 
-The pages are static HTML, CSS and a small progressive JavaScript file. They have no runtime packages, database, checkout flow or hardware control. The site is a view-only product showcase. The Company page remains at `/contact/` and `/marathi/contact/` to preserve existing URLs. There are no enquiry forms, submission endpoints, accounts or visitor data storage.
+The owner-supplied Pehelwan logo appears in the fixed header and footer, with Shanik AG Private Limited credited under the header logo. The footer uses the Pehelwan logo above the company description. The JPEG is kept unchanged in `assets/pehelwan-logo.jpeg`. A vector or transparent source would improve small-size rendering if one becomes available.
 
-## Develop
+The footer's “About us” link opens the company's existing Our Journey page. “Register system interest” opens its general contact page without a tractor-specific interest query.
 
-Requires Node.js 20+ to regenerate pages. No package installation is needed.
+The page tells one story in six chapters: the idea, the physical build, the connected system, technology, applications, and the development work ahead. The compact fixed header uses unnumbered labels, highlights the current chapter in either scroll direction and shows overall reading progress. On phones, the current chapter remains visible beside the menu. The technical examples follow mission planning, depth/navigation simulation, then fleet coordination and obstacle response. Vision AI, GPS guidance, mission/fleet tools and electric hardware are explained using the supplied development context.
+
+The autonomy architecture animation now occupies the right side of the System chapter in place of the former text accordion, stacking below the overview diagram on smaller screens. Its “Concept only” caption and static-diagram link remain. The duplicate architecture article and explanatory text were removed from Technology; the crop-row vision slide remains, as requested. The existing video/poster still contain their embedded title.
+
+Motion includes eased desktop mouse-wheel steps, viewport reveals, system-diagram assembly and six muted showcase clips. Precise trackpad, touch, keyboard and reduced-motion scrolling remain native. All seven videos loop silently when visible with no playback controls. Reduced-motion viewers see posters. Content remains readable without JavaScript; browser autoplay policy can still prevent playback.
+
+Engineering uses one sticky feature card at a time. Native scrolling advances Geometry, Drivetrain, Interface and Power; scrolling upward returns to earlier features. Previous/Next controls reach the same positions. The rover image stays beside the card on desktop; phones scroll past the image and intro before the card sequence. Reduced motion, JavaScript-off, print and viewports too short for the card retain the complete readable list.
+
+The opening hero uses the owner's unchanged 10.125-second MP4 as a silent, looping visual background. It plays while the hero is visible and motion is permitted; reduced-motion users and browsers that block playback see a decoded poster frame. The hero uses the film across its full width without a separate tractor photo panel. The background is labeled as a cinematic concept and does not establish cross-domain deployment or recorded Pehelwan operation. The new owner-supplied shaded-yard rover image is used for the social preview.
+
+Directly below the hero, the owner-supplied 10.125-second Hailuo film appears beside a concise explanation of the broader ambition. It is a supporting concept in the first chapter. The source MP4 remains unchanged at `assets/defence-logistics-cinematic-concept.mp4` (18,107,088 bytes). Its labels identify the imagined vehicle as AI-generated, not Pehelwan hardware or a tested deployment.
+
+The road demo uses equal video and text columns on desktop and stacks on phones. The owner-supplied `assets/pehelwan-rover-yard.png` (1212×1298, 4,159,762 bytes) is the only standalone rover photograph displayed, in Engineering; the previous duplicate gallery is removed. Older photo files are retained locally for recovery, while video posters remain matched to their footage. A shared responsive type scale gives section headings, feature headings, cards, paragraphs and labels consistent sizes, weights and line spacing.
+
+Applications uses four image cards: Defence, Municipal services, Industrial sites and Infrastructure inspection. The desktop grid is two-by-two and stacks on phones. Decorative local backgrounds load lazily beneath dark text overlays: the owner's defence-concept poster and three generated environment illustrations. These are application concepts, not deployment evidence. Asset provenance and prompts are recorded in [docs/APPLICATION-IMAGE-ASSETS.md](docs/APPLICATION-IMAGE-ASSETS.md).
+
+The agricultural field-work cards use three original inline SVG illustrations: a mapped sowing route between crop rows, plant observation with a scanning line, and a nozzle targeting a weed between crops. Their local CSS animations pause offscreen and in hidden tabs; reduced-motion and JavaScript-off views keep static diagrams. Three desktop columns become scene-and-text rows on tablets and stacked cards on phones. The diagrams show concepts, without measured detection data or field-performance claims.
+
+## Run locally
+
+This redesign lives at the repository root. The earlier bilingual website in `public/` and its `scripts/build.mjs` generator are retained unchanged on the redesign branch; that generator does not build this new page. Prior repository README, handover and decision records are preserved in `docs/legacy/`. Existing hosting settings for `public/` have not been changed, so pushing this branch does not replace the deployed site with the redesign.
+
+Recovery ZIPs, review screenshots/diffs and generated review JSON files remain local and are ignored by Git. Historical record references to those files describe evidence in the original working folder, not files included in a fresh clone. The checking scripts can regenerate browser review evidence.
+
+From the project directory:
 
 ```powershell
-node scripts/build.mjs
-node scripts/check.mjs
-node scripts/check-motion.mjs
-node --check public/assets/site.js
-python -m http.server 3001 --bind 127.0.0.1 --directory public
+python -m http.server 8000
 ```
 
-Visit `http://127.0.0.1:3001/`. The committed `public/` directory is the deployable output. Edit `scripts/build.mjs`, regenerate, and check both languages before publishing. Shared styles and motion are in `public/assets/`.
+Open `http://localhost:8000/`.
 
-## Deployment
+The concept WebM files and WebP posters are already included. To regenerate them, run `python scripts/render_tech_media.py` for the original two clips and `python scripts/render_fleet_media.py` for the fleet/autonomy film, with OpenCV, NumPy, and Pillow installed. The fleet renderer reads the preserved `assets/fleet-field-aerial.png` and `assets/pehelwan-overhead-tractor.png` artwork; generation prompts and provenance are recorded in [docs/REALISTIC-FLEET-ASSETS.md](docs/REALISTIC-FLEET-ASSETS.md). These generators are build-time tools; visitors do not need Python or these packages. The videos illustrate feature workflows using sample data, not recorded machine behavior.
 
-Import this repository as a **new** Vercel project using the **Other** framework preset. The site has no install or build command; Vercel serves `public/` as static output. Test the generated Vercel preview URL first. Only then move `pehelwan.live` from the existing MAMA project to the new project. Use the A record value shown by the new project's Domains settings; it may differ from the current value. Verify HTTPS and all routes before considering the move complete. Do not change nameservers or mail records.
+The current 69-second depth/navigation simulation was copied unchanged from the owner's supplied replacement WebM. It loops silently when visible without playback controls; its poster is a decoded frame from the same file. The recording shows a depth view and local navigation map with a Follow-state HUD, and is labeled as simulation output rather than field footage. The prior 75-second clip was removed from the live assets after being preserved in a recovery ZIP.
 
-See [release review](docs/RELEASE.md) and [handover](docs/HANDOVER.md) before deployment.
+For source checks, run `node --check script.js`, `node scripts/check_scroll_behavior.cjs`, `node scripts/check_video_behavior.cjs`, and `python scripts/check_site.py`. The Python check also uses `tinycss2` to parse the stylesheet and OpenCV/Pillow to decode the generated media.
+
+For an optional Windows Edge browser review, run `python scripts/check_story_browser.py` and `python scripts/check_story_browser.py --small --reduced`. This uses the environment's existing `websocket-client` package, opens a temporary headless Edge profile, checks chapter transitions and mobile navigation, and saves screenshots/results in `docs/`. It adds no website dependency.
+
+Add `--engineering` to either command to check the single-feature sequence in both scroll directions, controls, live motion-preference changes and readable content with JavaScript disabled. Evidence is saved under `docs/review-engineering-single-*`.
+
+Use `--system` to verify the paired diagrams, relocated animation playback/static fallback, removed architecture copy and retained crop-row slide. Evidence is saved under `docs/review-system-diagrams-*`.
+
+Use `--applications` to check the four image cards, background decoding, text bounds and responsive grid. Evidence is saved under `docs/review-applications-media-*`.
+
+Use `--field-visuals` (also with `--tablet`, `--small` or `--small --reduced`) to check the field-work illustrations, responsive fit, visible/paused animation timelines and JavaScript-off fallback. Evidence is saved under `docs/review-field-visuals-*`.
+
+## Content and release notes
+
+- Price, width, row spacing, and battery capacity apply to the agricultural vehicle and are qualified as current or target design figures. Product availability, certification, launch timing, operating time, and final price are unconfirmed in the source material.
+- Vision AI, autonomous navigation, plant detection and health data, GPS-guided sowing, targeted weeding, dual control and the custom battery pack are development directions. Cross-domain uses are explorations that would need new hardware, safety and field validation. The website does not claim validated autonomy, other-industry deployments or production availability.
+- The owner-supplied MAMA GCS image is labeled demo/sample data and local-only. It illustrates route drafting, not a rover upload, obstacle-checked path or validated autonomous mission. Visitors can open the original PNG at full size from the Technology section.
+- Fleet management, object detection and automatic obstacle-triggered path changes are owner-reported system features. The new film illustrates that workflow; no recorded fleet telemetry or integrated obstacle-avoidance field test is supplied. The local-only mission-planning screenshot retains its own stated limits.
+- The owner-supplied depth/navigation clip is a simulation recording. Its HUD values and route trace do not establish sensor accuracy, vehicle integration or field performance.
+- The owner-supplied hero film is a cinematic visual concept covering electronics, agriculture, heavy equipment and an urban machine. These scenes are not evidence of Pehelwan operation or deployment. Its 17.9 MB size should be reviewed against target network performance before publication.
+- The owner-supplied defence-logistics film is an AI-generated illustration of an imagined vehicle. It is not evidence of Pehelwan hardware, autonomy performance or a defence deployment. Its 18.1 MB size adds substantial possible transfer and needs target-device review before publication.
+- The real-machine media came from the supplied MAMA page. Two diagram videos and the realistic fleet simulation were composed locally; the latter uses AI-generated artwork based on the prototype photo. The owner should confirm source-media usage rights and current claims before publication.
+- No analytics, cookies, contact form, or visitor data storage is included.
+- See [docs/DECISIONS.md](docs/DECISIONS.md) for design and trust boundaries, and [docs/HANDOVER.md](docs/HANDOVER.md) for current status.

@@ -1,0 +1,353 @@
+"""Optional Windows Edge visual/chapter check; uses installed websocket-client, no site dependency."""
+from __future__ import annotations
+import base64, json, shutil, subprocess, sys, tempfile, time, urllib.request
+from pathlib import Path
+import websocket
+
+ROOT=Path.cwd()
+ENGINEERING='--engineering' in sys.argv
+SYSTEM='--system' in sys.argv
+APPLICATIONS='--applications' in sys.argv
+FIELD_VISUALS='--field-visuals' in sys.argv
+REVIEW_PREFIX='review-field-visuals' if FIELD_VISUALS else 'review-applications-media' if APPLICATIONS else 'review-system-diagrams' if SYSTEM else 'review-engineering-single' if ENGINEERING else 'review-rover-type'
+WIDTH=390 if '--small' in sys.argv else 920 if '--tablet' in sys.argv else 500 if '--mobile' in sys.argv else 1600
+HEIGHT=600 if '--short' in sys.argv else 1000
+HEIGHT_SUFFIX='-short' if '--short' in sys.argv else ''
+REDUCED='--reduced' in sys.argv
+EDGE=Path(r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe')
+profile=Path(tempfile.mkdtemp(prefix='pehelwan-story-cdp-'))
+assert profile.resolve().is_relative_to(Path(tempfile.gettempdir()).resolve())
+process=None
+ws=None
+try:
+    process=subprocess.Popen([str(EDGE),'--headless=new','--disable-gpu','--no-first-run','--hide-scrollbars','--remote-debugging-port=0','--remote-allow-origins=*',*(['--force-prefers-reduced-motion'] if REDUCED else []),f'--user-data-dir={profile}','about:blank'],creationflags=subprocess.CREATE_NO_WINDOW,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    port_file=profile/'DevToolsActivePort'
+    for _ in range(100):
+        if port_file.exists(): break
+        time.sleep(.1)
+    port=int(port_file.read_text().splitlines()[0])
+    pages=json.load(urllib.request.urlopen(f'http://127.0.0.1:{port}/json',timeout=5))
+    page=next(p for p in pages if p['type']=='page')
+    ws=websocket.create_connection(page['webSocketDebuggerUrl'],timeout=15,origin='http://localhost')
+    counter=0
+    def send(method,params=None):
+        global counter
+        counter+=1
+        mine=counter
+        ws.send(json.dumps({'id':mine,'method':method,'params':params or {}}))
+        while True:
+            msg=json.loads(ws.recv())
+            if msg.get('id')==mine:
+                if 'error' in msg: raise RuntimeError(msg['error'])
+                return msg.get('result',{})
+    def evaluate(expression):
+        result=send('Runtime.evaluate',{'expression':expression,'returnByValue':True})
+        if 'exceptionDetails' in result: raise RuntimeError(result['exceptionDetails'])
+        return result['result'].get('value')
+    send('Page.enable')
+    send('Runtime.enable')
+    send('Emulation.setDeviceMetricsOverride',{'width':WIDTH,'height':HEIGHT,'deviceScaleFactor':1,'mobile':False})
+    send('Page.navigate',{'url':(ROOT/'index.html').as_uri()})
+    for _ in range(100):
+        if evaluate('document.readyState')=='complete': break
+        time.sleep(.1)
+    time.sleep(1)
+    results=[]
+    def snap(label):
+        png=base64.b64decode(send('Page.captureScreenshot',{'format':'png','captureBeyondViewport':False})['data'])
+        (ROOT/'docs'/(f'{REVIEW_PREFIX}-{label}-{WIDTH}'+HEIGHT_SUFFIX+('-reduced' if REDUCED else '')+'.png')).write_bytes(png)
+    move="""((id)=>{document.documentElement.style.scrollBehavior='auto';const el=document.getElementById(id);const h=document.querySelector('.site-header').getBoundingClientRect().height;window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-h-12);})"""
+    for target,expected in [('vision','01'),('domain-film','01'),('mission-bridge','01'),('current-build','02'),('engineering','02'),('system','03'),('technology','04'),('fleet-autonomy','04'),('field-work','05'),('status','06'),('current-build','02')]:
+        evaluate(f'{move}({json.dumps(target)})')
+        time.sleep(.7)
+        state=evaluate("({chapter:document.querySelector('[data-chapter-link][aria-current]').dataset.chapterLink,currentCount:document.querySelectorAll('[data-chapter-link][aria-current]').length,overflow:document.documentElement.scrollWidth>innerWidth,header:Math.round(document.querySelector('.site-header').getBoundingClientRect().height),progress:document.querySelector('.page-story-progress>span').style.transform})")
+        assert state['chapter']==expected,(target,state)
+        assert state['currentCount']==1 and not state['overflow'],state
+        assert evaluate("!/[0-9]/.test(document.querySelector('.site-header').innerText)"), 'visible header number'
+        if target=='current-build':
+            layout=evaluate("({video:document.querySelector('.demo-video').getBoundingClientRect().toJSON(),copy:document.querySelector('.demo-copy').getBoundingClientRect().toJSON()})")
+            if WIDTH>900:
+                assert abs(layout['video']['width']-layout['copy']['width'])<2,layout
+                assert layout['video']['right']<=layout['copy']['left'],layout
+            else: assert layout['video']['bottom']<=layout['copy']['top'],layout
+        if target=='engineering':
+            assert evaluate("document.querySelectorAll('img[src=\"assets/pehelwan-rover-yard.png\"]').length") == 1
+            assert evaluate("document.querySelector('.engineering-image img').naturalWidth") == 1212
+            assert evaluate("!document.querySelector('img[src*=\"pehelwan-road-view\"], img[src*=\"pehelwan-prototype\"]')")
+            assert evaluate("new Set([...document.querySelectorAll('#build-title,#engineering-title,#system-title,#technology-title,#status-title')].map(e=>getComputedStyle(e).fontSize)).size") == 1, 'inconsistent section heading scale'
+        results.append({'target':target,'expected':expected,**state})
+        if target in ['vision','current-build','engineering','technology','status']:snap(target)
+    if WIDTH<=1150:
+        evaluate("document.querySelector('.menu-toggle').click()")
+        time.sleep(.2)
+        assert evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded')")=='true'
+        snap('menu')
+        evaluate("document.querySelector('[data-chapter-link=\"04\"]').click()")
+        time.sleep(.7)
+        assert evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded')")=='false'
+        assert evaluate("document.querySelector('[data-chapter-link][aria-current]').dataset.chapterLink")=='04'
+    if REDUCED:
+        assert evaluate("[...document.querySelectorAll('video')].every(v=>v.paused)")
+    if APPLICATIONS:
+        application_names=['Defence','Municipal services','Industrial sites','Infrastructure inspection']
+        application_sources=['assets/defence-logistics-cinematic-concept-poster.webp','assets/application-municipal.png','assets/application-industrial.png','assets/application-infrastructure.png']
+        assert evaluate("[...document.querySelectorAll('#applications .application-card h3')].map(e=>e.textContent.trim())")==application_names,'unexpected application cards'
+        assert evaluate("!/agricultur/i.test(document.querySelector('#applications').innerText)"),'Agriculture retained in Applications'
+        assert evaluate("document.querySelectorAll('#applications .application-card').length")==4
+        assert evaluate("document.querySelectorAll('#applications .application-background').length")==4
+        evaluate(f'{move}("applications")')
+        time.sleep(1.5)
+        snap('applications')
+        application_media=[]
+        for index,name in enumerate(application_names):
+            evaluate(f"(()=>{{const card=document.querySelectorAll('#applications .application-card')[{index}];const header=document.querySelector('.site-header').getBoundingClientRect().height;window.scrollTo({{top:scrollY+card.getBoundingClientRect().top-header-12,behavior:'instant'}})}})()")
+            time.sleep(1.5)
+            for _ in range(40):
+                loaded=evaluate(f"(()=>{{const image=document.querySelectorAll('#applications .application-background')[{index}];return image.complete&&image.naturalWidth>0&&image.naturalHeight>0}})()")
+                if loaded: break
+                time.sleep(.1)
+            assert loaded,('application background failed to load',name)
+            state=evaluate(f"(()=>{{const card=document.querySelectorAll('#applications .application-card')[{index}];const image=card.querySelector('.application-background');const bounds=card.getBoundingClientRect();const text=[...card.querySelectorAll('.application-tag,h3,p')];return {{name:card.querySelector('h3').textContent.trim(),src:image.getAttribute('src'),alt:image.getAttribute('alt'),hidden:image.getAttribute('aria-hidden'),loading:image.loading,naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,backgroundPosition:getComputedStyle(image).position,cardOverflow:(card.scrollWidth>card.clientWidth+1||card.scrollHeight>card.clientHeight+1)&&!['hidden','clip'].includes(getComputedStyle(card).overflow),textCount:text.length,textFits:text.every(e=>{{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return r.left>=bounds.left-1&&r.right<=bounds.right+1&&r.top>=bounds.top-1&&r.bottom<=bounds.bottom+1&&e.scrollWidth<=e.clientWidth+1&&s.visibility==='visible'&&s.display!=='none'&&Number(s.opacity)>.99}})}}}})()")
+            assert state['alt']=='' and state['hidden']=='true' and state['loading']=='lazy',state
+            assert state['src']==application_sources[index],state
+            assert state['backgroundPosition']=='absolute' and not state['cardOverflow'] and state['textCount']>=3 and state['textFits'],state
+            assert evaluate('document.documentElement.scrollWidth<=innerWidth'),('applications overflow',name)
+            application_media.append(state)
+            snap('application-'+name.lower().replace(' ','-'))
+        cards=evaluate("[...document.querySelectorAll('#applications .application-card')].map(e=>e.getBoundingClientRect().toJSON())")
+        if WIDTH>900:
+            assert abs(cards[0]['top']-cards[1]['top'])<2 and abs(cards[2]['top']-cards[3]['top'])<2,cards
+            assert cards[0]['right']<=cards[1]['left']+1 and cards[2]['right']<=cards[3]['left']+1,cards
+            assert cards[0]['bottom']<=cards[2]['top']+1 and cards[1]['bottom']<=cards[3]['top']+1,cards
+            assert max(card['width'] for card in cards)-min(card['width'] for card in cards)<2,cards
+        else:
+            assert all(cards[index]['bottom']<=cards[index+1]['top']+1 for index in range(3)),cards
+        results.append({'applications':application_names,'layout':'two-by-two' if WIDTH>900 else 'stacked','backgrounds':application_media,'text_bounds':'passed'})
+    if SYSTEM:
+        architecture_source='source[src="assets/pehelwan-system-concept.webm"]'
+        vision_source='source[src="assets/pehelwan-vision-concept.webm"]'
+        assert evaluate(f'document.querySelectorAll({json.dumps(architecture_source)}).length')==1,'architecture video duplicated'
+        assert evaluate(f'document.querySelectorAll({json.dumps("#system "+architecture_source)}).length')==1,'architecture video not in System'
+        assert evaluate(f'document.querySelectorAll({json.dumps("#technology "+architecture_source)}).length')==0,'old architecture slide retained'
+        assert evaluate("!document.querySelector('.system-layers')"),'System accordion retained'
+        assert evaluate("![...document.querySelectorAll('.technology-copy h3')].some(e=>e.textContent.trim()==='Intelligence connected to action.')"),'standalone architecture heading retained'
+        assert evaluate("![...document.querySelectorAll('.technology-tag')].some(e=>e.textContent.trim()==='AI & AUTONOMY ARCHITECTURE')"),'standalone architecture tag retained'
+        assert evaluate(f'document.querySelectorAll({json.dumps("#technology "+vision_source)}).length')==1,'crop-row slide removed'
+        media=evaluate("(()=>{const v=document.querySelector('.system-architecture video');return {auto:v.classList.contains('auto-video'),concept:v.classList.contains('concept-video'),muted:v.muted,loop:v.loop,inline:v.playsInline,controls:v.controls,preload:v.preload,poster:v.getAttribute('poster'),caption:document.querySelector('.system-architecture figcaption').textContent,still:document.querySelector('.system-architecture .technology-still').getAttribute('href')}})()")
+        assert all(media[key] for key in ['auto','concept','muted','loop','inline']) and not media['controls'],media
+        assert media['preload']=='none' and media['poster']=='assets/pehelwan-system-concept-poster.webp',media
+        assert media['still']==media['poster'] and 'ANIMATED AUTONOMY ARCHITECTURE / CONCEPT ONLY' in media['caption'],media
+        evaluate("window.systemPlayEvents=0;document.querySelector('.system-architecture video').addEventListener('play',()=>window.systemPlayEvents++)")
+        scroll_figure="""((selector)=>{const e=document.querySelector(selector);const h=document.querySelector('.site-header').getBoundingClientRect().height;window.scrollTo({top:scrollY+e.getBoundingClientRect().top-h-12,behavior:'instant'})})"""
+        for label,selector in [('map','.system-map'),('architecture','.system-architecture'),('crop-row','#technology .technology-story')]:
+            evaluate(f'{scroll_figure}({json.dumps(selector)})')
+            time.sleep(1.2)
+            assert evaluate('document.documentElement.scrollWidth<=innerWidth'),('system diagram overflow',label)
+            layout=evaluate("({map:document.querySelector('.system-map').getBoundingClientRect().toJSON(),animation:document.querySelector('.system-architecture').getBoundingClientRect().toJSON()})")
+            if WIDTH>1150:
+                assert abs(layout['map']['width']-layout['animation']['width'])<2,layout
+                assert layout['map']['right']<=layout['animation']['left'],layout
+            else:
+                assert layout['map']['bottom']<=layout['animation']['top'],layout
+            if label=='architecture':
+                if REDUCED:
+                    assert evaluate("document.querySelector('.system-architecture video').paused"),'reduced-motion architecture video playing'
+                    playback={'mode':'reduced-motion poster','paused':True}
+                else:
+                    for _ in range(30):
+                        playback=evaluate("(()=>{const v=document.querySelector('.system-architecture video');return {playEvents:window.systemPlayEvents,time:v.currentTime,paused:v.paused,readyState:v.readyState}})()")
+                        if not playback['paused'] and (playback['playEvents']>0 or playback['time']>0.03): break
+                        time.sleep(.1)
+                    assert not playback['paused'] and (playback['playEvents']>0 or playback['time']>0.03),('relocated video did not start',playback)
+            snap(label)
+        results.append({'system_diagrams':'side-by-side' if WIDTH>1150 else 'stacked','architecture_video':'one in System','crop_row':'retained','architecture_playback':playback})
+    if ENGINEERING:
+        expected=['GEOMETRY','DRIVETRAIN','INTERFACE','POWER']
+        assert evaluate("[...document.querySelectorAll('.engineering-list>div>span')].map(e=>e.textContent)")==expected
+        assert evaluate("!document.querySelector('.engineering-copy').classList.contains('in-view')"), 'parent still animates all rows'
+        def read_all_steps():
+            return evaluate("(()=>{const rows=[...document.querySelectorAll('.engineering-list>div')];const text=rows.flatMap(e=>[...e.children]);return rows.length===4&&text.length===12&&!document.querySelector('.engineering-story').classList.contains('is-feature-story')&&rows.every(e=>getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none'&&e.getAttribute('aria-hidden')!=='true')&&text.every(e=>{const s=getComputedStyle(e);return s.visibility==='visible'&&s.opacity==='1'&&s.transform==='none'&&s.animationName==='none'})})()")
+        def feature_state():
+            return evaluate("(()=>{const story=document.querySelector('.engineering-story');const rows=[...story.querySelectorAll('.engineering-list>div')];const visible=rows.filter(e=>{const s=getComputedStyle(e);return s.visibility==='visible'&&s.display!=='none'&&Number(s.opacity)>0});const stage=story.querySelector('.engineering-story-stage').getBoundingClientRect();return {enhanced:story.classList.contains('is-feature-story'),visible:visible.map(e=>e.querySelector('span').textContent),aria:rows.map(e=>e.getAttribute('aria-hidden')),top:stage.top,bottom:stage.bottom,header:document.querySelector('.site-header').getBoundingClientRect().bottom,height:innerHeight,overflow:document.documentElement.scrollWidth>innerWidth,previous:story.querySelector('[data-feature-previous]').disabled,next:story.querySelector('[data-feature-next]').disabled}})()")
+        def check_single(label=None,fit=True):
+            state=feature_state()
+            assert state['enhanced'] and len(state['visible'])==1,state
+            current=state['visible'][0]
+            if label is not None: assert current==label,(label,state)
+            assert state['aria']==['false' if name==current else 'true' for name in expected],state
+            assert not state['overflow'],state
+            if fit:
+                assert state['top']>=state['header']+7 and state['bottom']<=state['height']-7,state
+            return current
+        def story_bounds():
+            return evaluate("(()=>{const story=document.querySelector('.engineering-story');const stage=story.querySelector('.engineering-story-stage');return {start:scrollY+story.getBoundingClientRect().top-parseFloat(getComputedStyle(story).getPropertyValue('--engineering-pin-top')),distance:(story.getBoundingClientRect().height-stage.getBoundingClientRect().height)/4}})()")
+        def go_to(y):
+            evaluate(f"window.scrollTo({{top:{y},behavior:'instant'}})")
+            time.sleep(.12)
+        def traverse_story(capture=False):
+            bounds=story_bounds()
+            assert 219<=bounds['distance']<=361,bounds
+            forward=[]
+            reverse=[]
+            # Sample early/middle/late positions in each segment, not just selected endpoints.
+            for index,label in enumerate(expected):
+                for fraction in [.02,.25,.5,.85,.98]:
+                    go_to(bounds['start']+bounds['distance']*(index+fraction))
+                    check_single(label)
+                forward.append(label)
+                if capture: snap(label.lower())
+            assert feature_state()['next'] and not feature_state()['previous']
+            for index in range(3,-1,-1):
+                for fraction in [.98,.5,.02]:
+                    go_to(bounds['start']+bounds['distance']*(index+fraction))
+                    check_single(expected[index])
+                reverse.append(expected[index])
+            assert feature_state()['previous'] and not feature_state()['next']
+            return bounds,forward,reverse
+        forward=[]
+        reverse=[]
+        if REDUCED:
+            assert read_all_steps(),'initial reduced-motion fallback hid a feature'
+            evaluate(f'{move}("engineering")')
+            time.sleep(.2)
+            snap('plain-list')
+        else:
+            bounds,forward,reverse=traverse_story(capture=True)
+            assert forward==expected and reverse==expected[::-1]
+            # Controls must navigate the same story and keep exactly one visible throughout.
+            for selector,label in [('[data-feature-next]','DRIVETRAIN'),('[data-feature-previous]','GEOMETRY')]:
+                evaluate(f'document.querySelector({json.dumps(selector)}).click()')
+                for _ in range(60):
+                    current=check_single()
+                    if current==label: break
+                    time.sleep(.05)
+                assert current==label,('feature control',selector,current)
+                time.sleep(.5)
+                check_single(label)
+            # The sticky panel must release and allow ordinary scrolling to the next section.
+            go_to(bounds['start']+bounds['distance']*4+HEIGHT)
+            check_single('POWER',fit=False)
+            assert feature_state()['bottom']<0,'feature panel trapped the scroll'
+            evaluate(f'{move}("system")')
+            time.sleep(.2)
+            assert evaluate("document.querySelector('[data-chapter-link][aria-current]').dataset.chapterLink")=='03'
+        # Live preference changes must restore all text and then the reversible single-card story.
+        send('Emulation.setEmulatedMedia',{'features':[{'name':'prefers-reduced-motion','value':'reduce'}]})
+        time.sleep(.2)
+        assert read_all_steps(),'reduced-motion text not fully visible'
+        send('Emulation.setEmulatedMedia',{'features':[{'name':'prefers-reduced-motion','value':'no-preference'}]})
+        time.sleep(.2)
+        _,resumed_forward,resumed_reverse=traverse_story()
+        assert resumed_forward==expected and resumed_reverse==expected[::-1]
+        # With scripting disabled, source content must remain visible in the same flow.
+        send('Emulation.setScriptExecutionDisabled',{'value':True})
+        send('Page.reload')
+        for _ in range(100):
+            if evaluate("document.readyState==='complete'&&!document.documentElement.classList.contains('js')"): break
+            time.sleep(.1)
+        assert evaluate("document.readyState==='complete'&&!document.documentElement.classList.contains('js')"),'JavaScript-off reload did not finish'
+        assert read_all_steps(),'JavaScript-off fallback concealed engineering content'
+        results.append({'engineering_forward':forward,'engineering_reverse':reverse,'single_feature_samples':'passed','preference_change':'passed','javascript_off':'12 text elements readable'})
+    if FIELD_VISUALS:
+        field_titles=['Sow with direction.','Observe each plant.','Treat where needed.']
+        field_descriptions=[
+            'A GPS-guided sowing machine is planned to follow mapped paths between rows.',
+            'Vision AI is intended to detect plants and collect plant-health data for field assessment.',
+            'Vision-led weed detection is being developed alongside targeted micro-spray treatment.',
+        ]
+        assert evaluate("[...document.querySelectorAll('#field-work .work-card h3')].map(e=>e.textContent.trim())")==field_titles,'field-work titles changed'
+        assert evaluate("[...document.querySelectorAll('#field-work .work-card-copy p')].map(e=>e.textContent.trim())")==field_descriptions,'field-work descriptions changed'
+        assert evaluate("document.querySelectorAll('#field-work .work-card').length")==3
+        assert evaluate("!document.querySelector('#field-work .work-icon')"),'obsolete field-work icons retained'
+        assert evaluate("document.querySelector('#field-work .section-disclaimer').textContent.trim()")== 'These are development directions, not claims of validated field performance.'
+        def field_graphic_state(index):
+            return evaluate(f"""(()=>{{
+                const card=document.querySelectorAll('#field-work .work-card')[{index}];
+                const graphic=card.querySelector('.field-graphic');
+                const svg=graphic.querySelector('svg');
+                const bounds=card.getBoundingClientRect();
+                const image=svg.getBoundingClientRect();
+                const frame=graphic.getBoundingClientRect();
+                const copy=card.querySelector('.work-card-copy').getBoundingClientRect();
+                const motion=[...graphic.querySelectorAll('.field-motion')];
+                const animations=motion.flatMap(e=>e.getAnimations());
+                return {{
+                    title:card.querySelector('h3').textContent.trim(),
+                    role:svg.getAttribute('role'),label:svg.getAttribute('aria-label'),
+                    viewBox:svg.getAttribute('viewBox'),
+                    shapes:svg.querySelectorAll('path,line,rect,circle,ellipse,polygon,use').length,
+                    card:bounds.toJSON(),frame:frame.toJSON(),image:image.toJSON(),copy:copy.toJSON(),
+                    contentFits:[...card.querySelectorAll('.work-tag,h3,p')].every(e=>{{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return r.left>=bounds.left-1&&r.right<=bounds.right+1&&r.top>=bounds.top-1&&r.bottom<=bounds.bottom+1&&e.scrollWidth<=e.clientWidth+1&&s.visibility==='visible'&&s.display!=='none'}}),
+                    motionElements:motion.length,
+                    animationNames:motion.map(e=>getComputedStyle(e).animationName),
+                    animations:animations.map(a=>({{state:a.playState,time:a.currentTime}})),
+                    overflow:document.documentElement.scrollWidth>innerWidth
+                }};
+            }})()""")
+        evaluate(f'{move}("field-work")')
+        time.sleep(1.3)
+        snap('overview')
+        field_states=[]
+        for index,label in enumerate(['sowing','observation','micro-spray']):
+            evaluate(f"(()=>{{const card=document.querySelectorAll('#field-work .work-card')[{index}];const h=document.querySelector('.site-header').getBoundingClientRect().height;window.scrollTo({{top:scrollY+card.getBoundingClientRect().top-h-12,behavior:'instant'}})}})()")
+            time.sleep(1.4)
+            state=field_graphic_state(index)
+            assert state['role']=='img' and 'concept' in (state['label'] or '').lower(),state
+            assert state['viewBox'] and state['shapes']>5,state
+            assert state['contentFits'] and not state['overflow'],state
+            frame,image,copy,card=(state[k] for k in ['frame','image','copy','card'])
+            assert frame['width']>200 and frame['height']>100,state
+            assert frame['left']>=card['left']-1 and frame['right']<=card['right']+1 and frame['top']>=card['top']-1 and frame['bottom']<=card['bottom']+1,state
+            assert image['left']>=frame['left']-1 and image['right']<=frame['right']+1 and image['top']>=frame['top']-1 and image['bottom']<=frame['bottom']+1,state
+            if 600<WIDTH<=1150:
+                assert frame['right']<=copy['left']+1 and frame['top']<copy['bottom'] and copy['top']<frame['bottom'],('tablet illustration/copy layout',state)
+            else:
+                assert frame['bottom']<=copy['top']+1,('stacked illustration/copy layout',state)
+            assert state['motionElements']>0,state
+            if REDUCED:
+                assert all(name=='none' for name in state['animationNames']) and not state['animations'],('reduced-motion illustration animated',state)
+            else:
+                assert state['animations'] and all(a['state']=='running' for a in state['animations']),('visible illustration not running',state)
+                time.sleep(.2)
+                advanced=field_graphic_state(index)['animations']
+                assert len(advanced)==len(state['animations']) and all(a['time']>b['time']+50 for a,b in zip(advanced,state['animations'])),('illustration timeline did not advance',state,advanced)
+            snap(label)
+            field_states.append(state)
+        cards=evaluate("[...document.querySelectorAll('#field-work .work-card')].map(e=>e.getBoundingClientRect().toJSON())")
+        if WIDTH>1150:
+            assert max(c['top'] for c in cards)-min(c['top'] for c in cards)<2,cards
+            assert all(cards[i]['right']<=cards[i+1]['left']+1 for i in range(2)),cards
+        else:
+            assert all(cards[i]['bottom']<=cards[i+1]['top']+1 for i in range(2)),cards
+        evaluate("window.scrollTo({top:0,behavior:'instant'})")
+        time.sleep(.4)
+        paused=[field_graphic_state(i)['animations'] for i in range(3)]
+        assert all(a['state']=='paused' for group in paused for a in group),('offscreen animations still running',paused)
+        time.sleep(.2)
+        still=[field_graphic_state(i)['animations'] for i in range(3)]
+        assert all(abs(a['time']-b['time'])<1 for before,after in zip(paused,still) for a,b in zip(before,after)),('offscreen timeline advanced',paused,still)
+        # Disable JavaScript and reload: original diagrams and text must remain usable without observers.
+        send('Emulation.setScriptExecutionDisabled',{'value':True})
+        send('Page.reload')
+        for _ in range(100):
+            if evaluate("document.readyState==='complete'&&!document.documentElement.classList.contains('js')"): break
+            time.sleep(.1)
+        assert evaluate("document.readyState==='complete'&&!document.documentElement.classList.contains('js')"),'JavaScript-off reload did not finish'
+        for index in range(3):
+            state=field_graphic_state(index)
+            assert state['contentFits'] and state['shapes']>5 and not state['overflow'],('JavaScript-off scene missing',state)
+            assert all(a['state']=='paused' for a in state['animations']),('JavaScript-off animation running',state)
+        evaluate(f'{move}("field-work")')
+        snap('javascript-off')
+        results.append({'field_visuals':'three distinct SVG task scenes','layout':'three columns' if WIDTH>1150 else 'scene beside copy' if WIDTH>600 else 'stacked','scenes':field_states,'offscreen_motion':'paused','javascript_off':'static illustrations and text readable'})
+    dest=ROOT/'docs'/(f'{REVIEW_PREFIX}-checks-{WIDTH}'+HEIGHT_SUFFIX+('-reduced' if REDUCED else '')+'.json')
+    dest.write_text(json.dumps(results,indent=2),encoding='utf-8')
+    print('PASS',WIDTH,'height',HEIGHT,'reduced',REDUCED,'chapters',[r['chapter'] for r in results if 'chapter' in r],'overflow false','engineering',ENGINEERING,'system',SYSTEM,'applications',APPLICATIONS,'field_visuals',FIELD_VISUALS,flush=True)
+
+finally:
+    if ws: ws.close()
+    if process:
+        process.terminate()
+        try: process.wait(timeout=5)
+        except subprocess.TimeoutExpired: process.kill(); process.wait(timeout=5)
+    if profile.exists() and profile.resolve().is_relative_to(Path(tempfile.gettempdir()).resolve()): shutil.rmtree(profile,ignore_errors=True)
