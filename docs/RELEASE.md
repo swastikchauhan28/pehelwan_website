@@ -1,5 +1,11 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-08 — Production verification passed
+
+Main was fast-forwarded normally to `428e4b7f5d76f82168b5b9e1a122079544f148c4`. GitHub's Vercel status reports success for deployment `CaNDa6CddC9gsuzanHVheX5dKTbq`. The actual apex and Vercel alias both return the redesigned homepage with the requested footer and system-interest CTA. Live Edge checks passed at desktop 1600 px and reduced-motion phone 390 px, covering the chapter/menu path, existing layout assertions, no horizontal overflow, canonical and footer. Captures/JSON are local ignored `docs/review-production-live-*` evidence; desktop hero and phone footer were visually inspected.
+
+Independent live checks confirmed four preserved deep routes return 200 and source/record paths return 404. Representative MP4 and WebM responses have correct MIME types, advertise byte ranges and return exactly 1,024 bytes with status 206 for `bytes=0-1023`. Raw deployed HTML/CSS/JS match the committed source after the documented packaging transform. An initial local-file equality check failed due solely to Windows CRLF versus deployed LF; comparing the committed Git blobs confirmed identical deployed content and the line-ending-normalized local output also matched. No assertion was disabled. This report-only commit makes no runtime change. Current live operation is verified; real-device/network performance and any physical machine behavior are not certified by these website checks.
+
 ## 2026-12-08 — Production switch reaffirmed
 
 The owner reported “not goes live” with the old production screenshot after explicitly requesting merge/publication. Complete that authorized switch instead of asking for deployment permission again. The earlier owner-explanation question does not establish an answer or certify understanding; the owner's supplied product/content instructions and renewed publication direction are recorded without inventing either. Release `d4248da` already passed Vercel's preview build and packaged desktop/phone checks. The additional commit changes records only. Main is refreshed at `442c447`, permitting a normal fast-forward with no history rewrite. Confirm main's exact SHA, successful production deployment and live HTTPS HTML/CSS/JS/media before reporting success; prior release and rollback details below remain applicable.

@@ -1,5 +1,11 @@
 # Handover
 
+## 2026-12-08 — Redesign live on production
+
+- **Done:** Main fast-forwarded from `442c447` to `428e4b7f5d76f82168b5b9e1a122079544f148c4`, including redesigned source and release packaging. Vercel reports successful deployment `CaNDa6CddC9gsuzanHVheX5dKTbq`. Both `https://pehelwan.live/` and `https://pehelwanwebsite.vercel.app/` serve the new title, navigation, About us and Register system interest. This final record-only commit preserves that runtime artifact.
+- **Verification:** Actual HTTPS browser checks passed at 1600 px and 390 px reduced motion for all story chapters, menu, layout/overflow, canonical and latest footer/CTA. Inspected live desktop hero and phone footer captures in local ignored `docs/review-production-live-*`. Independent HTTP checks found retained `/machine/`, `/technology/`, `/contact/`, `/marathi/` all 200; `/docs/HANDOVER.md` and `/scripts/build-release.mjs` return 404. MP4/WebM returned correct MIME types and 206 for a 1,024-byte range. Live HTML/CSS/JS match the committed release bytes; the first comparison with the Windows working output differed only in CRLF versus LF, confirmed by the subsequent Git-blob comparison. Hash evidence: `docs/review-production-live-hashes.json`.
+- **Next:** Owner can open the apex URL; use a hard refresh if an existing tab retains the old page. Review actual-device/network performance separately; no physical autonomy or hardware validation is implied. Continue changes in the attached Git worktree. **Do not touch:** Credentials, DNS/mail/nameservers, unrelated domains or original recovery artifacts. Previous production deployment and rollback steps remain in `docs/RELEASE.md`; no rollback performed.
+
 ## 2026-12-08 — Complete the explicitly authorized production switch
 
 - **Direction:** The owner reported that the site still was not live and supplied Vercel's current production screenshot at `442c447`. Their preceding instruction explicitly authorized merging into main and publication; the additional explanation question is not treated as a repeated permission requirement. The owner has supplied the system/content direction throughout the chat. No owner response or certification of understanding is invented.
