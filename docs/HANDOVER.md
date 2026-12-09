@@ -1,5 +1,12 @@
 # Handover
 
+## 2026-12-09 — Uniform dark-green landing page
+
+- **Done:** The owner clarified that scrolling should never show a white/cream screen. Every homepage section, the field-work cards, the sticky Engineering stage and the root canvas now use the established `--night` dark green. Converted the previously light copy, accents, controls and borders for readability. The hero's fallback is now night, and native browser chrome requests dark. Existing story order, media, brand artwork, links and claims remain unchanged.
+- **Verification:** Fresh `python scripts/check_site.py` (44 IDs, 31 references, valid CSS/media), `node --check script.js`, `node scripts/build-release.mjs` and `node scripts/check-release.mjs` passed (33 packaged references, seven videos, 24 unchanged legacy files). Headless Edge story checks passed at 1600 and 390 px, 390 px reduced motion, Engineering phone and Applications phone. Inspected desktop and phone captures of Build, Engineering, field work and Applications under ignored `docs/review-rover-type-*`. No horizontal overflow was reported.
+- **In progress / next:** The owner specifically authorized commit and push in the next chat turn. Push the reviewed fast-forward commit to the established design/main branches, then verify Vercel and the actual public page. The older direct-access legacy routes retain their previously dark styling and byte-identical package output. Real-phone and screen-reader review remain open.
+- **Broken or risky:** The site remains a static showcase of a prototype, simulations and planned features; no autonomy or operating result is established by this visual change. No dependency, credential, visitor data, external destination or machine behavior changed. Clean live recovery base `77f019dc7f2e9a38f0756afd642f98ed43b84773`; normal reviewed revert only. **Do not touch:** Legacy routes, supplied media, deployment config, secrets or physical hardware.
+
 ## 2026-12-09 — Connected chapter palette
 
 - **Done:** Grouped the homepage into five visual phases using the recorded Pehelwan night/cream surfaces: dark Idea, light Build, dark System/Technology, light Applications, dark next step/footer. Lime is reserved for dark-surface emphasis and primary CTAs; green marks light-surface emphasis. The hero rail matches the actual reading order. Removed one redundant System-to-Technology handoff. Existing copy, evidence claims, media and destinations remain.

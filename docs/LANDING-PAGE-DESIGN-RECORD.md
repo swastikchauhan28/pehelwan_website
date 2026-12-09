@@ -1,5 +1,18 @@
 # Landing page design record
 
+## 2026-12-09 uniform dark-green direction — before implementation
+
+- **Context:** The owner now wants the full website to use the same dark green color. This explicitly replaces the alternating night/cream chapter surfaces below. The current clean, live recovery revision is `77f019dc7f2e9a38f0756afd642f98ed43b84773`.
+- **Choice:** Use the existing `--night` (`#0b120e`) for every homepage section, inset field card and sticky Engineering stage. Use the existing `--cream` for main text, existing light muted text colors for supporting copy, `--lime` for headings/labels/links/focus, and `--hair` for boundaries. Keep section order, media, real-world content and current CTA destinations. Image and video colors remain source content, not page surfaces.
+- **Alternatives/trade-off:** Using `--night-2` on some full sections would retain visible surface switches; recoloring supplied media would distort evidence. One base makes the scroll continuous, so subtle borders and typography must keep chapter boundaries clear. No new token, gradient, dependency, destination, claim or runtime behavior.
+- **Scope/verification:** CSS presentation and the existing design/handover/release records only. Inspect desktop and 390px scenes, card/heading/body/CTA contrast, Engineering's scroll panel, reduced motion and overflow. Run source/CSS, browser and packaged-release checks; review the full diff. Recovery is a normal reviewed revert to the live base. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome of the uniform dark pass
+
+- All landing-page section surfaces, field cards, the pinned Engineering panel and the root canvas now use `--night`. Removed the hero's decorative fallback gradient and set browser chrome to dark. Videos, diagrams, photographs and the supplied logo retain their own image colors.
+- Converted text and controls that previously relied on cream backgrounds to cream/lime on night. Replaced low-contrast dark borders with the existing hairline token. No content, link, asset, layout sequence or runtime behavior changed.
+- Inspected desktop and 390px screenshots of Build, Engineering, field work and Applications. Source/CSS/media, desktop/phone/reduced-motion story checks, phone Engineering and Applications checks, JS syntax and packaged release passed. Real-device and screen-reader acceptance remain open.
+
 ## 2026-12-09 chapter palette and story rhythm — before implementation
 
 - **Context:** The owner finds too many colors and wants every section to connect as a scroll story. Clean base `10b55eec7b981f0ec95c9788015d854caa4f2068` is the current main/feature revision. The live layout shifts from dark film to pale evidence to dark prototype to another pale build panel; Applications changes surface halfway through; the full lime closing panel overwhelms the preceding chapters.

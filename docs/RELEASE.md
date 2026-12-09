@@ -1,5 +1,13 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-09 — Uniform dark-green candidate (local)
+
+The owner requested one dark-green background across the landing page and clarified that no white screen should appear during scrolling. This CSS-only candidate sets every homepage section, inset field card and root canvas to the established `--night`, with cream text, lime emphasis and hairline boundaries. Engineering's sticky panel follows the same surface. The hero fallback and browser chrome are dark. The authored copy, visual assets, chapters, contact destination and browser behavior are unchanged. The site remains view-only; scroll state is ephemeral, with no user data, authentication, dependency, added network destination or machine command.
+
+The alternative of retaining light chapter breaks contradicts this direction; recoloring source images would obscure their evidence. Text, border, focus and control colors were changed together to preserve legibility. Videos retain their existing poster fallback. A hosting or media failure would be visible as a missing page/media; the existing build checks and public checks detect it. The external contact page remains outside this site's control. No stored data, schema or migration exists. A malicious visitor has no write input in this page.
+
+Fresh source/CSS/media, JS syntax, desktop/phone/reduced-motion Edge story, Engineering phone, Applications phone, build and release-package checks passed; exact outcomes and screenshots are in the new handover entry. The package retains 33 references, seven videos and 24 unchanged legacy files. The full scoped diff was reviewed for unexpected files, destinations, claims and checks; none appeared. Previously live `77f019dc7f2e9a38f0756afd642f98ed43b84773` is the recovery reference; a normal reviewed revert restores the prior cream sections. No rollback executed. At pre-push review the candidate was local; the owner then specifically authorized commit and push. Verify public behavior afterward. No real-device or screen-reader acceptance is claimed.
+
 ## 2026-12-09 — Chapter palette candidate (local)
 
 The owner asked for fewer colors and a connected scroll story. This candidate uses the existing night and cream tokens for chapter surfaces, with lime on dark and green on light. It aligns the hero rail with the chapter order and removes one repeated handoff. The page remains a static, view-only product story; the existing JavaScript still observes scroll position for navigation and feature sequencing. Its state is ephemeral browser memory. There is no new visitor input, persistence, network request, dependency, external destination or machine command. Existing claims and media provenance are unchanged.
