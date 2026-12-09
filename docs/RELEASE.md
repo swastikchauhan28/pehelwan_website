@@ -1,5 +1,15 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-09 — System text sequence
+
+The requested System update replaces its left static diagram with four authored text panels and keeps the right concept animation. A shared page-position controller now runs the System and Engineering sequences independently. Each instance holds only its active index, measured dimensions and pending frame in browser memory; no visitor input, persistence or new network behavior exists. Labels are assigned with `textContent`. Scroll position selects a panel in either direction; controls navigate the same page positions. Static HTML remains a full list when scripts are unavailable, reduced motion is requested or a card cannot fit. This reuses established behavior instead of introducing a timed carousel or another dependency.
+
+Fresh source syntax, wheel/video fixtures, CSS/media/reference validation and static build/release checks passed. Desktop, tablet, short-phone and reduced-motion phone browser checks passed, including reversible sequencing, controls, chapter exit, advancing video time and readable motion/script fallbacks. The Engineering regression and visual inspection also passed; evidence is local ignored `docs/review-system-story-*`. The production package retains seven videos and 24 unchanged legacy files. Scope review covers HTML data hooks, deleted map CSS, the shared controller and updated browser assertions. No new credential, dependency, data flow or machine control. Real-device and screen-reader acceptance remain open; no physical autonomy claim is validated.
+
+Existing publication authorization applies. Before reporting live, confirm the commit's Vercel success and actual apex behavior. Recovery reference is the previously live `b124ead48ec448791808a5c9b07e305f8fa51667`, with the eight-file snapshot in the handover. A normal reviewed revert restores the old System map/controller; no migration or rollback performed. Historical release explanations and limitations below remain intact.
+
+Final source review found no blocker. The additional 1600×600 browser check and screenshot confirm that text, film and caption fit. A 390×360 resize explicitly exercises static fallback, then verifies recovery when the viewport is restored. The scoped credential-pattern scan and whitespace checks passed; no package or network configuration changed. Final packaging checks passed after cleanup. These are targeted website checks, not general security or physical acceptance certification.
+
 ## 2026-12-09 — Cover-video presentation update
 
 The owner requested an edge-to-edge video with text above it on the right for the “Beyond one terrain” section. This changes only that section's HTML grouping and scoped CSS. The unchanged MP4/poster now fill an absolute background layer; the text shell remains in normal flow, with gradients and a mobile lower overlay. Concept status/note, CTA and original copy are preserved. The section grows for content on short screens. No JS, runtime dependency, media bytes, visitor-data path, machine control, DNS or hosting configuration changes.

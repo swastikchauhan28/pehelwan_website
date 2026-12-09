@@ -138,7 +138,7 @@ reducedMotion.addEventListener?.('change', stopWheelSmoothing);
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const revealTargets = document.querySelectorAll(
-    '.domain-film-context, .demo-copy, .story-evidence > a, .technology-stack > div, .chapter-transition, .mission-bridge-inner, .section-heading, .system-map, .system-architecture, .fleet-heading, .fleet-film, .fleet-capability, .depth-simulation-heading, .depth-simulation-media, .technology-story, .mission-planning, .application-card, .work-card, .engineering-image, .design-figures > div, .video-shell, .status-grid > *'
+    '.domain-film-context, .demo-copy, .story-evidence > a, .technology-stack > div, .chapter-transition, .mission-bridge-inner, .section-heading, .system-architecture, .fleet-heading, .fleet-film, .fleet-capability, .depth-simulation-heading, .depth-simulation-media, .technology-story, .mission-planning, .application-card, .work-card, .engineering-image, .design-figures > div, .video-shell, .status-grid > *'
   );
 
   const revealObserver = new IntersectionObserver((entries) => {
@@ -181,15 +181,17 @@ if ('IntersectionObserver' in window && fieldGraphics.length) {
   reducedMotion.addEventListener?.('change', syncFieldMotion);
 }
 
-// Native scroll position selects one feature in either direction; wheel input stays native here.
-const engineeringStory = document.querySelector('.engineering-story');
-if (engineeringStory) {
-  const stage = engineeringStory.querySelector('.engineering-story-stage');
-  const steps = Array.from(engineeringStory.querySelectorAll('.engineering-list > div'));
-  const grid = engineeringStory.closest('.engineering-grid');
-  const previous = engineeringStory.querySelector('[data-feature-previous]');
-  const next = engineeringStory.querySelector('[data-feature-next]');
-  const position = engineeringStory.querySelector('.engineering-story-position');
+// Each story follows page position in both directions, with no nested scroll area.
+document.querySelectorAll('[data-feature-story]').forEach((story) => {
+  const stage = story.querySelector('[data-feature-stage]');
+  const steps = Array.from(story.querySelectorAll('[data-feature-step]'));
+  const grid = story.closest('[data-feature-grid]');
+  const previous = story.querySelector('[data-feature-previous]');
+  const next = story.querySelector('[data-feature-next]');
+  const position = story.querySelector('[data-feature-position]');
+  const media = grid?.querySelector('.system-architecture');
+  const property = story.classList.contains('engineering-story') ? 'engineering' : 'feature';
+  if (!stage || !steps.length || !grid || !previous || !next || !position) return;
   let active = -1;
   let distance = 1;
   let pinTop = 0;
@@ -205,21 +207,24 @@ if (engineeringStory) {
     });
     previous.disabled = index === 0;
     next.disabled = index === steps.length - 1;
-    position.textContent = `${steps[index].querySelector('span').textContent} · ${index + 1} / ${steps.length}`;
+    const label = steps[index].dataset.featureLabel || steps[index].querySelector('span').textContent;
+    position.textContent = `${label} · ${index + 1} / ${steps.length}`;
   };
   const syncFeature = () => {
     frame = 0;
-    if (!engineeringStory.classList.contains('is-feature-story')) return;
-    const progress = (pinTop - engineeringStory.getBoundingClientRect().top) / distance;
+    if (!story.classList.contains('is-feature-story')) return;
+    const progress = (pinTop - story.getBoundingClientRect().top) / distance;
     selectFeature(Math.max(0, Math.min(steps.length - 1, Math.floor(progress))));
   };
   const scheduleFeature = () => {
     if (!frame) frame = requestAnimationFrame(syncFeature);
   };
   const restoreFeatureList = () => {
-    engineeringStory.classList.remove('is-feature-story');
+    story.classList.remove('is-feature-story');
     grid.classList.remove('has-feature-story');
-    engineeringStory.style.removeProperty('--engineering-track-height');
+    story.style.removeProperty(`--${property}-track-height`);
+    story.style.removeProperty(`--${property}-pin-top`);
+    grid.style.removeProperty('--feature-media-pin-top');
     steps.forEach((step) => {
       step.classList.remove('is-active-feature');
       step.removeAttribute('aria-hidden');
@@ -228,7 +233,7 @@ if (engineeringStory) {
   };
   const layoutFeatures = () => {
     if (reducedMotion.matches) return restoreFeatureList();
-    engineeringStory.classList.add('is-feature-story');
+    story.classList.add('is-feature-story');
     grid.classList.add('has-feature-story');
     if (active < 0) selectFeature(0);
     const headerHeight = siteHeader?.getBoundingClientRect().height || 0;
@@ -238,13 +243,17 @@ if (engineeringStory) {
     if (stageHeight > available) return restoreFeatureList();
     pinTop = headerHeight + 16 + (available - stageHeight) / 2;
     distance = Math.max(220, Math.min(360, window.innerHeight * 0.4));
-    engineeringStory.style.setProperty('--engineering-pin-top', `${pinTop}px`);
-    engineeringStory.style.setProperty('--engineering-track-height', `${stageHeight + distance * steps.length}px`);
+    story.style.setProperty(`--${property}-pin-top`, `${pinTop}px`);
+    story.style.setProperty(`--${property}-track-height`, `${stageHeight + distance * steps.length}px`);
+    if (media) {
+      const mediaHeight = media.getBoundingClientRect().height;
+      grid.style.setProperty('--feature-media-pin-top', `${headerHeight + 16 + Math.max(0, (available - mediaHeight) / 2)}px`);
+    }
     syncFeature();
   };
   const goToFeature = (index) => {
     if (index < 0 || index >= steps.length) return;
-    const start = window.scrollY + engineeringStory.getBoundingClientRect().top - pinTop;
+    const start = window.scrollY + story.getBoundingClientRect().top - pinTop;
     window.scrollTo({ top: start + distance * (index + 0.08), behavior: 'smooth' });
   };
   previous.addEventListener('click', () => goToFeature(active - 1));
@@ -255,7 +264,7 @@ if (engineeringStory) {
   reducedMotion.addEventListener?.('change', layoutFeatures);
   document.fonts?.ready.then(layoutFeatures);
   layoutFeatures();
-}
+});
 
 // The silent hero film is decorative; the poster remains when playback is unavailable.
 const heroVideo = document.querySelector('.hero-background-video');

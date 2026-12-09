@@ -9,7 +9,7 @@ ENGINEERING='--engineering' in sys.argv
 SYSTEM='--system' in sys.argv
 APPLICATIONS='--applications' in sys.argv
 FIELD_VISUALS='--field-visuals' in sys.argv
-REVIEW_PREFIX='review-field-visuals' if FIELD_VISUALS else 'review-applications-media' if APPLICATIONS else 'review-system-diagrams' if SYSTEM else 'review-engineering-single' if ENGINEERING else 'review-rover-type'
+REVIEW_PREFIX='review-field-visuals' if FIELD_VISUALS else 'review-applications-media' if APPLICATIONS else 'review-system-story' if SYSTEM else 'review-engineering-single' if ENGINEERING else 'review-rover-type'
 WIDTH=390 if '--small' in sys.argv else 920 if '--tablet' in sys.argv else 500 if '--mobile' in sys.argv else 1600
 HEIGHT=600 if '--short' in sys.argv else 1000
 HEIGHT_SUFFIX='-short' if '--short' in sys.argv else ''
@@ -129,7 +129,7 @@ try:
         assert evaluate(f'document.querySelectorAll({json.dumps(architecture_source)}).length')==1,'architecture video duplicated'
         assert evaluate(f'document.querySelectorAll({json.dumps("#system "+architecture_source)}).length')==1,'architecture video not in System'
         assert evaluate(f'document.querySelectorAll({json.dumps("#technology "+architecture_source)}).length')==0,'old architecture slide retained'
-        assert evaluate("!document.querySelector('.system-layers')"),'System accordion retained'
+        assert evaluate("!document.querySelector('.system-map,.system-layers')"),'replaced System diagram or accordion retained'
         assert evaluate("![...document.querySelectorAll('.technology-copy h3')].some(e=>e.textContent.trim()==='Intelligence connected to action.')"),'standalone architecture heading retained'
         assert evaluate("![...document.querySelectorAll('.technology-tag')].some(e=>e.textContent.trim()==='AI & AUTONOMY ARCHITECTURE')"),'standalone architecture tag retained'
         assert evaluate(f'document.querySelectorAll({json.dumps("#technology "+vision_source)}).length')==1,'crop-row slide removed'
@@ -137,30 +137,115 @@ try:
         assert all(media[key] for key in ['auto','concept','muted','loop','inline']) and not media['controls'],media
         assert media['preload']=='none' and media['poster']=='assets/pehelwan-system-concept-poster.webp',media
         assert media['still']==media['poster'] and 'ANIMATED AUTONOMY ARCHITECTURE / CONCEPT ONLY' in media['caption'],media
-        evaluate("window.systemPlayEvents=0;document.querySelector('.system-architecture video').addEventListener('play',()=>window.systemPlayEvents++)")
         scroll_figure="""((selector)=>{const e=document.querySelector(selector);const h=document.querySelector('.site-header').getBoundingClientRect().height;window.scrollTo({top:scrollY+e.getBoundingClientRect().top-h-12,behavior:'instant'})})"""
-        for label,selector in [('map','.system-map'),('architecture','.system-architecture'),('crop-row','#technology .technology-story')]:
+        expected_system=['Perception & AI','Navigation','Operator control','Task hardware']
+        assert evaluate("[...document.querySelectorAll('.system-story [data-feature-step]')].map(e=>e.dataset.featureLabel)")==expected_system
+        def system_state():
+            return evaluate("(()=>{const story=document.querySelector('.system-story');const rows=[...story.querySelectorAll('[data-feature-step]')];const stage=story.querySelector('[data-feature-stage]').getBoundingClientRect();return {enhanced:story.classList.contains('is-feature-story'),visible:rows.filter(e=>getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none').map(e=>e.dataset.featureLabel),aria:rows.map(e=>e.getAttribute('aria-hidden')),top:stage.top,bottom:stage.bottom,header:document.querySelector('.site-header').getBoundingClientRect().bottom,height:innerHeight,previous:story.querySelector('[data-feature-previous]').disabled,next:story.querySelector('[data-feature-next]').disabled,position:story.querySelector('[data-feature-position]').textContent}})()")
+        def system_plain():
+            return evaluate("(()=>{const story=document.querySelector('.system-story');const rows=[...story.querySelectorAll('[data-feature-step]')];return !story.classList.contains('is-feature-story')&&rows.length===4&&rows.every(e=>{const s=getComputedStyle(e);return s.visibility==='visible'&&s.display!=='none'&&e.getAttribute('aria-hidden')!=='true'&&[...e.children].every(c=>{const cs=getComputedStyle(c);return cs.visibility==='visible'&&cs.opacity==='1'&&cs.animationName==='none'})})})()")
+        def check_system_step(label):
+            state=system_state()
+            assert state['enhanced'] and state['visible']==[label],state
+            assert state['aria']==['false' if name==label else 'true' for name in expected_system],state
+            assert state['top']>=state['header']+7 and state['bottom']<=state['height']-7,state
+            assert label in state['position'],state
+            assert evaluate("document.querySelector('[data-chapter-link][aria-current]').dataset.chapterLink")=='03','System story changed chapter early'
+            assert evaluate('document.documentElement.scrollWidth<=innerWidth'),'System story overflow'
+        def system_bounds():
+            return evaluate("(()=>{const story=document.querySelector('.system-story');const stage=story.querySelector('[data-feature-stage]');return {start:scrollY+story.getBoundingClientRect().top-parseFloat(getComputedStyle(story).getPropertyValue('--feature-pin-top')),distance:(story.getBoundingClientRect().height-stage.getBoundingClientRect().height)/4}})()")
+        def system_scroll(y):
+            evaluate(f"window.scrollTo({{top:{y},behavior:'instant'}})")
+            time.sleep(.15)
+        def traverse_system(capture=False):
+            bounds=system_bounds()
+            assert 219<=bounds['distance']<=361,bounds
+            for indices in [range(4),range(3,-1,-1)]:
+                for index in indices:
+                    for fraction in [.05,.5,.95]:
+                        system_scroll(bounds['start']+bounds['distance']*(index+fraction))
+                        check_system_step(expected_system[index])
+                    if capture:
+                        time.sleep(.5)
+                        snap('system-'+str(index+1))
+                if capture: capture=False
+            return bounds
+        enhanced=system_state()['enhanced']
+        if REDUCED or not enhanced:
+            assert system_plain(),'static System story concealed a description'
+            assert REDUCED or HEIGHT==600,'System story unexpectedly failed to enhance'
+        else:
+            bounds=traverse_system(capture=True)
+            assert system_state()['previous'] and not system_state()['next']
+            for selector,label in [('[data-feature-next]','Navigation'),('[data-feature-previous]','Perception & AI')]:
+                evaluate(f'document.querySelector({json.dumps(".system-story "+selector)}).click()')
+                for _ in range(60):
+                    if system_state()['visible']==[label]: break
+                    time.sleep(.05)
+                time.sleep(.5)
+                check_system_step(label)
+            # Ordinary scrolling must escape the sticky sequence into Technology.
+            evaluate(f'{move}("technology")')
+            time.sleep(.2)
+            assert system_state()['bottom']<0,'System panel trapped scrolling'
+            assert evaluate("document.querySelector('[data-chapter-link][aria-current]').dataset.chapterLink")=='04'
+        for label,selector in [('architecture','.system-architecture'),('crop-row','#technology .technology-story')]:
             evaluate(f'{scroll_figure}({json.dumps(selector)})')
             time.sleep(1.2)
             assert evaluate('document.documentElement.scrollWidth<=innerWidth'),('system diagram overflow',label)
-            layout=evaluate("({map:document.querySelector('.system-map').getBoundingClientRect().toJSON(),animation:document.querySelector('.system-architecture').getBoundingClientRect().toJSON()})")
-            if WIDTH>1150:
-                assert abs(layout['map']['width']-layout['animation']['width'])<2,layout
-                assert layout['map']['right']<=layout['animation']['left'],layout
+            layout=evaluate("({story:document.querySelector('.system-story').getBoundingClientRect().toJSON(),animation:document.querySelector('.system-architecture').getBoundingClientRect().toJSON()})")
+            if WIDTH>900:
+                assert layout['story']['right']<=layout['animation']['left'],layout
             else:
-                assert layout['map']['bottom']<=layout['animation']['top'],layout
+                assert layout['animation']['bottom']<=layout['story']['top'],layout
             if label=='architecture':
                 if REDUCED:
                     assert evaluate("document.querySelector('.system-architecture video').paused"),'reduced-motion architecture video playing'
                     playback={'mode':'reduced-motion poster','paused':True}
                 else:
                     for _ in range(30):
-                        playback=evaluate("(()=>{const v=document.querySelector('.system-architecture video');return {playEvents:window.systemPlayEvents,time:v.currentTime,paused:v.paused,readyState:v.readyState}})()")
-                        if not playback['paused'] and (playback['playEvents']>0 or playback['time']>0.03): break
+                        playback=evaluate("(()=>{const v=document.querySelector('.system-architecture video');return {time:v.currentTime,paused:v.paused,readyState:v.readyState}})()")
+                        if not playback['paused'] and playback['time']>0.03: break
                         time.sleep(.1)
-                    assert not playback['paused'] and (playback['playEvents']>0 or playback['time']>0.03),('relocated video did not start',playback)
+                    assert not playback['paused'] and playback['time']>0.03,('architecture video did not start',playback)
+                    time.sleep(.25)
+                    assert evaluate("document.querySelector('.system-architecture video').currentTime")!=playback['time'],'architecture video time stalled'
             snap(label)
-        results.append({'system_diagrams':'side-by-side' if WIDTH>1150 else 'stacked','architecture_video':'one in System','crop_row':'retained','architecture_playback':playback})
+        # Preference changes and a script-disabled reload must keep every description readable.
+        send('Emulation.setEmulatedMedia',{'features':[{'name':'prefers-reduced-motion','value':'reduce'}]})
+        time.sleep(.2)
+        assert system_plain(),'reduced-motion System fallback concealed text'
+        evaluate(f'{scroll_figure}(".system-story")')
+        snap('system-static')
+        send('Emulation.setEmulatedMedia',{'features':[{'name':'prefers-reduced-motion','value':'no-preference'}]})
+        time.sleep(.2)
+        restored_enhancement=system_state()['enhanced']
+        assert restored_enhancement or (system_plain() and HEIGHT==600),'System story did not restore after preference change'
+        # A genuinely short viewport must drop pinning instead of clipping the copy.
+        send('Emulation.setDeviceMetricsOverride',{'width':390,'height':360,'deviceScaleFactor':1,'mobile':False})
+        time.sleep(.3)
+        assert system_plain(),'short-viewport resize concealed a System description'
+        assert evaluate('document.documentElement.scrollWidth<=innerWidth'),'short-viewport resize overflow'
+        send('Emulation.setDeviceMetricsOverride',{'width':WIDTH,'height':HEIGHT,'deviceScaleFactor':1,'mobile':False})
+        time.sleep(.3)
+        assert system_state()['enhanced']==restored_enhancement,'System enhancement did not recover after resizing'
+        if restored_enhancement: traverse_system()
+        else: assert system_plain(),'restored static System layout concealed text'
+        send('Emulation.setScriptExecutionDisabled',{'value':True})
+        send('Page.reload')
+        for _ in range(100):
+            if evaluate("document.readyState==='complete'&&!document.documentElement.classList.contains('js')"): break
+            time.sleep(.1)
+        assert system_plain(),'JavaScript-off System fallback concealed text'
+        # Restore the initial environment so optional Engineering/field checks remain independent.
+        send('Emulation.setScriptExecutionDisabled',{'value':False})
+        send('Emulation.setEmulatedMedia',{'features':[{'name':'prefers-reduced-motion','value':'reduce' if REDUCED else 'no-preference'}]})
+        send('Page.reload')
+        for _ in range(100):
+            if evaluate("document.readyState==='complete'&&document.documentElement.classList.contains('js')"): break
+            time.sleep(.1)
+        time.sleep(.5)
+        results.append({'system_story':'single reversible panels' if enhanced else 'readable static list','system_layout':'side-by-side' if WIDTH>900 else 'animation above text','architecture_video':'one in System','crop_row':'retained','architecture_playback':playback,'preference_change':'passed','short_resize_fallback':'390x360 readable; original viewport restored','javascript_off':'four descriptions readable'})
     if ENGINEERING:
         expected=['GEOMETRY','DRIVETRAIN','INTERFACE','POWER']
         assert evaluate("[...document.querySelectorAll('.engineering-list>div>span')].map(e=>e.textContent)")==expected

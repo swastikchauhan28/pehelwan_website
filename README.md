@@ -4,7 +4,7 @@ A responsive, static website for MAMA Agricultural Robotics' developing Pehelwan
 
 ## Stack
 
-Semantic HTML, CSS, and plain JavaScript. There are no runtime packages, API keys, or data store. A dependency-free Node packaging step prepares the production files. The System section pairs its overview diagram with the animated autonomy architecture concept. The cinematic hero background, cross-domain concept film, road-test video, three technology-concept videos, an owner-supplied depth/navigation simulation, a mission-planning demo screen, and product photographs are local assets. Enquiry links go to MAMA's existing contact page.
+Semantic HTML, CSS, and plain JavaScript. There are no runtime packages, API keys, or data store. A dependency-free Node packaging step prepares the production files. The System section pairs scroll-driven text with the animated autonomy architecture concept. The cinematic hero background, cross-domain concept film, road-test video, three technology-concept videos, an owner-supplied depth/navigation simulation, a mission-planning demo screen, and product photographs are local assets. Enquiry links go to MAMA's existing contact page.
 
 The owner-supplied Pehelwan logo appears in the fixed header and footer, with Shanik AG Private Limited credited under the header logo. The footer uses the Pehelwan logo above the company description. The JPEG is kept unchanged in `assets/pehelwan-logo.jpeg`. A vector or transparent source would improve small-size rendering if one becomes available.
 
@@ -12,9 +12,9 @@ The footer's “About us” link opens the company's existing Our Journey page. 
 
 The page tells one story in six chapters: the idea, the physical build, the connected system, technology, applications, and the development work ahead. The compact fixed header uses unnumbered labels, highlights the current chapter in either scroll direction and shows overall reading progress. On phones, the current chapter remains visible beside the menu. The technical examples follow mission planning, depth/navigation simulation, then fleet coordination and obstacle response. Vision AI, GPS guidance, mission/fleet tools and electric hardware are explained using the supplied development context.
 
-The autonomy architecture animation now occupies the right side of the System chapter in place of the former text accordion, stacking below the overview diagram on smaller screens. Its “Concept only” caption and static-diagram link remain. The duplicate architecture article and explanatory text were removed from Technology; the crop-row vision slide remains, as requested. The existing video/poster still contain their embedded title.
+The System chapter shows Perception & AI, Navigation, Operator control and Task hardware one at a time on the left, advancing and reversing with page scroll. The architecture animation stays alongside on desktop and appears before the text on phones. Its “Concept only” caption and static-diagram link remain. The shared `[data-feature-story]` controller owns independent, in-memory state for each four-panel sequence; it reads authored DOM labels and viewport position, with no persistence or network input. Reduced motion, disabled JavaScript, print and short viewports show the complete readable list. The duplicate architecture article remains removed from Technology; the crop-row vision slide is retained.
 
-Motion includes eased desktop mouse-wheel steps, viewport reveals, system-diagram assembly and six muted showcase clips. Precise trackpad, touch, keyboard and reduced-motion scrolling remain native. All seven videos loop silently when visible with no playback controls. Reduced-motion viewers see posters. Content remains readable without JavaScript; browser autoplay policy can still prevent playback.
+Motion includes eased desktop mouse-wheel steps, viewport reveals, scroll-driven feature text and six muted showcase clips. Precise trackpad, touch, keyboard and reduced-motion scrolling remain native. All seven videos loop silently when visible with no playback controls. Reduced-motion viewers see posters. Content remains readable without JavaScript; browser autoplay policy can still prevent playback.
 
 Engineering uses one sticky feature card at a time. Native scrolling advances Geometry, Drivetrain, Interface and Power; scrolling upward returns to earlier features. Previous/Next controls reach the same positions. The rover image stays beside the card on desktop; phones scroll past the image and intro before the card sequence. Reduced motion, JavaScript-off, print and viewports too short for the card retain the complete readable list.
 
@@ -56,7 +56,7 @@ For an optional Windows Edge browser review, run `python scripts/check_story_bro
 
 Add `--engineering` to either command to check the single-feature sequence in both scroll directions, controls, live motion-preference changes and readable content with JavaScript disabled. Evidence is saved under `docs/review-engineering-single-*`.
 
-Use `--system` to verify the paired diagrams, relocated animation playback/static fallback, removed architecture copy and retained crop-row slide. Evidence is saved under `docs/review-system-diagrams-*`.
+Use `--system` to verify all four System text panels in both scroll directions, controls, chapter transitions, responsive animation placement/playback, reduced-motion and JavaScript-off fallback, and the retained crop-row slide. Combine with `--engineering` for the shared-controller regression check, or `--tablet`, `--small`, `--short` and `--reduced` for viewport/motion variants. Evidence is saved under `docs/review-system-story-*`.
 
 Use `--applications` to check the four image cards, background decoding, text bounds and responsive grid. Evidence is saved under `docs/review-applications-media-*`.
 

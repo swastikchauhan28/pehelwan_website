@@ -1,5 +1,12 @@
 # Decisions
 
+## 2026-12-09 — Scroll through the four system layers
+
+- **Request/choice:** Replace the left static System diagram with Perception & AI, Navigation, Operator control and Task hardware, presented one at a time in both scroll directions. Reuse the Engineering section's position-driven controller for both sequences. Keep its existing hooks and timing, with separate per-instance state. The right architecture film remains automatic and sticky beside the desktop sequence; it precedes the text on narrow screens.
+- **Alternatives/trade-off:** A timed carousel would not follow the reader's scroll direction; a second independent controller would duplicate the same behavior. Native page position and previous/next controls keep the sequence reversible without trapping wheel, touch or keyboard input. Reduced motion, disabled JavaScript and insufficient viewport height retain all text in a normal list. Shared code means Engineering needs regression checks.
+- **Boundaries/verification:** Four authored DOM panels per instance, ephemeral active index/geometry only, no new dependency, persistence, external input or machine command. Retain development qualifications and the existing film/static link. Check both directions, controls, resize/preference changes, static fallbacks, responsive alignment and playback; package and verify the existing production destination after the authorized push. No physical capability is validated by the website.
+- **Recovery:** Clean base `b124ead48ec448791808a5c9b07e305f8fa51667`; eight-file CRC-verified snapshot `docs/recovery/2026-12-09-pre-system-text-story.zip`. Revert the scoped change with a normal reviewed commit if needed; no rollback executed. Model: GPT-6-based Codex; exact version unavailable.
+
 ## 2026-12-09 — Full-cover domain film with a right-side text overlay
 
 - **Request/choice:** The owner wants the “Beyond one terrain” video to cover its whole section, with the existing copy overlaid on the right. Move the media outside the constrained text shell, use an absolute cover layer and keep the right-hand content in normal layout flow. A directional dark gradient protects the text while retaining the vehicle on the left. On phones the copy occupies the lower part of the same full-cover scene, with a bottom-heavy gradient and room above it for the film.

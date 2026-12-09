@@ -128,23 +128,23 @@
       </section>
 
       <section class="engineering section-space" id="engineering" aria-labelledby="engineering-title">
-        <div class="shell engineering-grid">
+        <div class="shell engineering-grid" data-feature-grid>
           <div class="engineering-image"><img src="assets/pehelwan-rover-yard.png" alt="Pehelwan rover shown in a shaded yard, with its electric chassis, tyres and implement linkage visible" width="1212" height="1298" loading="lazy" decoding="async" /><span>PEHELWAN / PLATFORM IMAGE</span></div>
           <div class="engineering-copy">
             <p class="eyebrow"><span class="eyebrow-mark"></span> 02 / ENGINEERING THE PLATFORM</p>
             <h2 id="engineering-title">The current vehicle <em>grounds the system.</em></h2>
             <p>The agricultural prototype gives the team a compact electric platform for developing machine design in crop-row settings. Its dimensions, steering geometry and implement mounting reflect that use case. Pehelwan is being built around a mostly Indian technology stack, with a custom battery pack in development.</p>
-            <div class="engineering-story">
-              <div class="engineering-story-stage">
+            <div class="engineering-story" data-feature-story>
+              <div class="engineering-story-stage" data-feature-stage>
                 <div class="engineering-list">
-                  <div><span>GEOMETRY</span><strong>Quadra-steer concept</strong><p>The steering design aims to help the compact vehicle manoeuvre in tight crop-row spaces. Its final geometry and field behavior still need testing.</p></div>
-                  <div><span>DRIVETRAIN</span><strong>Multi-speed gearbox</strong><p>The custom gearbox design is intended to provide multiple drive-speed choices for varied field tasks. Operating performance remains to be validated.</p></div>
-                  <div><span>INTERFACE</span><strong>Three-point linkage</strong><p>The custom linkage is an intended implement connection for the agricultural vehicle. Sowing and weeding tools remain planned.</p></div>
-                  <div><span>POWER</span><strong>Custom battery pack</strong><p>A pack is in development for the electric prototype. The reported 10 kWh figure below is a current design reference, not a measured operating time.</p></div>
+                  <div data-feature-step><span>GEOMETRY</span><strong>Quadra-steer concept</strong><p>The steering design aims to help the compact vehicle manoeuvre in tight crop-row spaces. Its final geometry and field behavior still need testing.</p></div>
+                  <div data-feature-step><span>DRIVETRAIN</span><strong>Multi-speed gearbox</strong><p>The custom gearbox design is intended to provide multiple drive-speed choices for varied field tasks. Operating performance remains to be validated.</p></div>
+                  <div data-feature-step><span>INTERFACE</span><strong>Three-point linkage</strong><p>The custom linkage is an intended implement connection for the agricultural vehicle. Sowing and weeding tools remain planned.</p></div>
+                  <div data-feature-step><span>POWER</span><strong>Custom battery pack</strong><p>A pack is in development for the electric prototype. The reported 10 kWh figure below is a current design reference, not a measured operating time.</p></div>
                 </div>
                 <div class="engineering-story-nav" aria-label="Engineering feature controls">
                   <button type="button" data-feature-previous aria-label="Previous engineering feature">&#8592; Previous</button>
-                  <span class="engineering-story-position" role="status" aria-live="polite" aria-atomic="true"></span>
+                  <span class="engineering-story-position" data-feature-position role="status" aria-live="polite" aria-atomic="true"></span>
                   <button type="button" data-feature-next aria-label="Next engineering feature">Next &#8594;</button>
                 </div>
               </div>
@@ -167,15 +167,38 @@
             <h2 id="system-title">Designed to sense, <em>decide and act.</em></h2>
             <p>The vehicle gives us a place to bring four layers together: perception, navigation, operator control and task hardware. Here is how the developing architecture connects software decisions to a physical machine.</p>
           </div>
-          <div class="system-layout">
-            <figure class="system-map" aria-label="Concept diagram connecting autonomy software, operator control and task modules to the current Pehelwan electric platform">
-              <div class="map-grid" aria-hidden="true"></div>
-              <div class="map-node map-node-top"><span>AUTONOMY<br />SOFTWARE</span><small>PERCEIVE / NAVIGATE</small></div>
-              <div class="map-node map-node-left"><span>OPERATOR<br />CONTROL</span><small>REMOTE / STEERING</small></div>
-              <div class="map-core"><span class="core-small">AI / AUTONOMY CONCEPT</span><strong>PEHELWAN</strong><span class="core-line"></span><span>ELECTRIC TEST PLATFORM</span></div>
-              <div class="map-node map-node-right"><span>TASK<br />MODULES</span><small>APPLICATION-SPECIFIC</small></div>
-              <figcaption>Concept architecture / autonomous operation in development</figcaption>
-            </figure>
+          <div class="system-layout" data-feature-grid>
+            <div class="system-story" data-feature-story>
+              <div class="feature-story-stage" data-feature-stage>
+                <div class="system-feature-list">
+                  <div data-feature-step data-feature-label="Perception &amp; AI">
+                    <span>VISION AI / IN DEVELOPMENT</span>
+                    <h3>Perception &amp; AI</h3>
+                    <p>Understand the working environment through object and obstacle detection. In crop rows, the planned vision layer also identifies plants and collects plant-health data.</p>
+                  </div>
+                  <div data-feature-step data-feature-label="Navigation">
+                    <span>AUTONOMY / IN DEVELOPMENT</span>
+                    <h3>Navigation</h3>
+                    <p>Connect a planned route with observations from the scene. The intended navigation workflow changes the machine's path around an obstacle when an alternative route is available; integrated operation still needs validation.</p>
+                  </div>
+                  <div data-feature-step data-feature-label="Operator control">
+                    <span>CONTROL / MACHINE CONCEPT</span>
+                    <h3>Operator control</h3>
+                    <p>Give the operator a choice of remote drive or direct steering. These control modes are part of the platform design; their integration with autonomous navigation remains to be validated.</p>
+                  </div>
+                  <div data-feature-step data-feature-label="Task hardware">
+                    <span>HARDWARE / APPLICATION-SPECIFIC</span>
+                    <h3>Task hardware</h3>
+                    <p>Connect the electric platform to tools for the job. A custom three-point linkage is the intended implement interface, with sowing and vision-led micro-spray planned for agriculture. Other domains need their own task hardware.</p>
+                  </div>
+                </div>
+                <div class="feature-story-nav" aria-label="System layer controls">
+                  <button type="button" data-feature-previous aria-label="Previous system layer">&#8592; Previous</button>
+                  <span class="feature-story-position" data-feature-position role="status" aria-live="polite" aria-atomic="true"></span>
+                  <button type="button" data-feature-next aria-label="Next system layer">Next &#8594;</button>
+                </div>
+              </div>
+            </div>
             <figure class="technology-video system-architecture">
               <video class="concept-video auto-video" muted loop playsinline preload="none" poster="assets/pehelwan-system-concept-poster.webp" aria-label="Animated concept showing Pehelwan's developing AI, navigation, operator control and task hardware around an electric platform" aria-describedby="system-architecture-caption">
                 <source src="assets/pehelwan-system-concept.webm" type="video/webm" />
