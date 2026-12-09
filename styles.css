@@ -465,6 +465,27 @@ h1,h2,h3,p,figure{margin:0}
 .engineering-story-position{font-size:var(--type-label);font-weight:750;letter-spacing:.06em;color:var(--green)}
 @media(min-width:901px){.has-feature-story .engineering-image{position:sticky;top:calc(var(--header-height) + 1rem);max-height:calc(100svh - var(--header-height) - 2rem)}}
 @media(max-width:600px){.is-feature-story .engineering-list>div{padding:1.5rem 0;gap:1rem}.is-feature-story .engineering-story-nav{gap:.5rem}.engineering-story-position{font-size:.6rem}}
+
+/* Hero-only type and spacing from the supplied landing-page design scale. */
+.hero-grid{padding-block:64px 48px}
+.hero-copy{max-width:680px}
+.hero .heading-1{max-width:680px;margin-top:24px;font-size:60px;line-height:60px;font-weight:600;letter-spacing:normal;text-wrap:balance}
+.hero .heading-5{max-width:680px;margin-top:24px;font-size:24px;line-height:32px;font-weight:600;letter-spacing:normal;text-wrap:balance}
+.hero .body-3{max-width:680px;font-size:16px;line-height:24px;font-weight:400;letter-spacing:normal;text-wrap:pretty}
+.hero .caption-3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:normal}
+.hero .caption-5{font-size:12px;line-height:16px;font-weight:400;letter-spacing:normal}
+.hero .eyebrow-mark{width:8px;height:8px}
+.hero .hero-actions{margin-top:24px}
+.hero .button-md{min-height:48px;padding:8px 12px;font-size:16px;line-height:24px;font-weight:600;letter-spacing:normal;text-transform:none;transition:background-color .3s cubic-bezier(.22,1,.36,1),color .3s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.hero .button-md:active{transform:scale(.98)}
+.hero-proof{display:flex;flex-wrap:wrap;column-gap:12px;margin-top:24px;color:var(--cream)}
+.hero-proof span{color:var(--lime)}
+.hero .hero-description{margin-top:16px}
+.hero .hero-caveat{max-width:680px;margin-top:24px;padding-top:16px}
+.hero-rail{gap:16px;padding-block:16px 24px}
+.hero-rail a span{font-size:16px;line-height:24px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+@media(max-width:900px){.hero-grid{padding-block:48px 32px}.hero .heading-1{font-size:48px;line-height:48px}}
+@media(max-width:600px){.hero-grid{padding-block:32px 24px}.hero .heading-1{margin-top:16px;font-size:36px;line-height:40px}.hero .heading-5{margin-top:16px}.hero-proof{margin-top:16px}.hero .hero-caveat{margin-top:16px}}
 @media print{
   .system-story.is-feature-story{height:auto!important}
   .system-story.is-feature-story .feature-story-stage,.system-layout.has-feature-story>.system-architecture{position:static!important}
