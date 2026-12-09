@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-12-09 — Unnumbered section labels and shorter captions
+
+- **Request/choice:** Remove the four named crop-row/mission/application text fragments. Preserve the crop-row film and static-diagram link, removing the now-empty caption line and footnote styling. Remove visible chapter prefixes and matching fleet/milestone decorative numbers; preserve internal chapter data, anchor IDs, list semantics and feature-position readouts. Close the milestone indentation left by its removed counters.
+- **Verification/recovery:** Scoped presentation change, no new performance claim, dependency, media, external destination, visitor data or hardware command. Check phrase/prefix absence, static link, responsive spacing and all six chapter links, then build and verify production under existing authorization. Clean live recovery base: `92b2729bdb39ebb123257681df951f4a6891c6c6`; normal reviewed revert only. Model: GPT-6-based Codex; exact version unavailable.
+
 ## 2026-12-09 — Power figure and spelled-out feet units
 
 - **Request/choice:** Add the owner's supplied 24 horsepower figure as a fourth specification and spell both length units “feet”. Use four columns on wide screens, two on tablets and one on phones so the longer units remain readable. Give units their own normal letter spacing rather than inheriting the large numbers' tight tracking. Remove the November-only attribution from the existing figures note because the owner supplied power in this December update.

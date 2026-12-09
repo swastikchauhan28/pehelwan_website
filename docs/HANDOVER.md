@@ -1,5 +1,12 @@
 # Handover
 
+## 2026-12-09 — Shorter page captions and unnumbered section labels
+
+- **Done:** Removed the named crop-row footnote/external caption, application-background sentence and mission-screen sentence. The crop-row film and static-diagram link remain, with no empty caption line. Removed 13 visible chapter/fleet prefixes and the generated milestone counters, closing their leftover indentation. Internal chapter IDs/data, feature-position readouts, links and media files are unchanged; text embedded in the original video is outside this page-copy edit.
+- **Verification:** Fresh site/CSS/media checks passed (44 IDs, 31 references), plus build/release checks (33 output references, seven videos, 24 unchanged legacy files). Exact text/prefix absence, unchanged chapter identifiers/links, retained static link, credential-pattern and full diff/whitespace checks passed. Ignored `python docs/review-chapter-copy-browser.py` and `--small` passed at 1600/390 px: six chapter links, mobile menu/current labels, reverse tracking, pseudo-counter absence, caption/notes spacing and no overflow. Desktop crop-row and peer desktop/phone views were inspected. Evidence: `docs/review-chapter-copy-*`.
+- **Check correction:** Initial browser-helper clicks overlapped ongoing smooth scrolling, producing a stale chapter assertion. The helper now waits for stable scroll position before the next click; fresh runs passed without a navigation-source change. No test assertion was removed to hide a page defect.
+- **Release/recovery:** Existing publishing authorization applies. Clean, previously live base `92b2729bdb39ebb123257681df951f4a6891c6c6`; normal reviewed revert only. Commit/push and actual live checks follow, with final status in chat/local evidence. No new dependency, destination, stored data or hardware behavior. **Next:** Verify published copy. **Do not touch:** Other content, media, legacy routes, credentials or DNS.
+
 ## 2026-12-09 — 24 horsepower and feet units
 
 - **Done:** Added the owner's 24 horsepower figure to the specification row and changed both “ft” units to “feet”. Four equal desktop columns become two at 1150 px and one at 600 px. Unit letter spacing is independent of the tightly spaced numbers. Removed the November-only date from the existing attribution because power was supplied in this December update. Value is owner-reported; no physical measurement was performed.
