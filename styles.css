@@ -160,7 +160,6 @@ h1,h2,h3,p,figure{margin:0}
 .mission-planning-figure figcaption{display:flex;justify-content:space-between;gap:1rem;margin-top:.8rem;color:#a8bca4;font-size:.875rem;font-weight:800;letter-spacing:.08em;line-height:1.45}
 .mission-planning-figure figcaption a{color:var(--lime);white-space:nowrap}
 .mission-planning-figure figcaption a:hover{color:var(--cream)}
-.mission-planning-note{max-width:63rem;margin-top:1.4rem;padding-left:1rem;border-left:2px solid #ffc768;color:#bac8ba;font-size:.94rem;line-height:1.65}
 @media(max-width:900px){.mission-planning-heading{grid-template-columns:1fr;gap:1.5rem}}
 @media(max-width:600px){.mission-planning{margin-top:4rem}.mission-planning-heading h3{font-size:clamp(2.7rem,10vw,4rem)}.mission-planning-figure{margin-top:2rem}.mission-planning-figure figcaption{flex-direction:column;gap:.4rem}.mission-planning-figure figcaption a{white-space:normal}}
 
@@ -411,7 +410,7 @@ h1,h2,h3,p,figure{margin:0}
 .hero-description,.domain-film-intro>p:last-child,.mission-bridge-bottom p,.section-heading-system>p:last-child,.technology-intro>p:last-child,.fleet-heading>p,.depth-simulation-heading>p,.mission-planning-heading>p,.applications-heading>p:last-child,.section-heading-split>p,.engineering-copy>p:not(.eyebrow),.status-copy>p,.demo-description{font-size:var(--type-lead);line-height:1.65;font-weight:400;letter-spacing:normal}
 .story-evidence p,.technology-stack p,.fleet-capability p,.technology-copy>p,.application-card p,.work-card p,.engineering-list p,.demo-facts p{font-size:var(--type-body);line-height:1.65;font-weight:400;letter-spacing:normal}
 .eyebrow,.technology-tag,.application-tag,.work-tag,.fleet-capability>span,.story-evidence span,.technology-stack span,.demo-facts span,.engineering-list span,.design-figures span{font-size:var(--type-label);font-weight:750;letter-spacing:.1em;line-height:1.5}
-.hero-caveat,.depth-simulation-note,.mission-planning-note,.applications-note,.figures-note,.demo-note{font-size:var(--type-note);line-height:1.6;letter-spacing:normal}
+.hero-caveat,.depth-simulation-note,.applications-note,.figures-note,.demo-note{font-size:var(--type-note);line-height:1.6;letter-spacing:normal}
 .brand-credit{font-size:.58rem}
 .primary-nav>a{font-size:.72rem;letter-spacing:.06em}
 .demo-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:center}

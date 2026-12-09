@@ -1,5 +1,11 @@
 # Handover
 
+## 2026-12-09 — Remove the remaining mission-planning note
+
+- **Done:** Removed the requested “This pictured plan…” paragraph and its exclusive style hooks. The mission screenshot, caption and full-size links are unchanged. Runtime change is limited to deleting that note and unused CSS.
+- **Verification:** Fresh build/release checks passed (33 output references, seven videos, 24 unchanged legacy files), plus exact absence and scoped diff/whitespace review. Ignored `python docs/review-mission-note-removed-browser.py` and `--small` passed at 1600/390 px: screenshot loaded, retained caption/links, no leftover note gap, no overflow and normal spacing into the next section. Desktop transition and peer phone screenshot inspected. Evidence: `docs/review-mission-note-removed-*`.
+- **Release/recovery:** Existing publication authorization applies. Previously live, clean base `2937a2a1d6be20e29666ad81e9945b68fd3a90ca`; normal reviewed revert only. Commit/push and actual live verification follow, with final status in chat/local evidence. No new dependency, credential, destination, data flow or hardware behavior. **Do not touch:** Other copy, media, interactions, legacy routes or hosting configuration.
+
 ## 2026-12-09 — Shorter page captions and unnumbered section labels
 
 - **Done:** Removed the named crop-row footnote/external caption, application-background sentence and mission-screen sentence. The crop-row film and static-diagram link remain, with no empty caption line. Removed 13 visible chapter/fleet prefixes and the generated milestone counters, closing their leftover indentation. Internal chapter IDs/data, feature-position readouts, links and media files are unchanged; text embedded in the original video is outside this page-copy edit.
