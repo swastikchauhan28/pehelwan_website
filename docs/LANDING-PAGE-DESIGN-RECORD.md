@@ -1,5 +1,18 @@
 # Landing page design record
 
+## 2026-12-09 chapter palette and story rhythm — before implementation
+
+- **Context:** The owner finds too many colors and wants every section to connect as a scroll story. Clean base `10b55eec7b981f0ec95c9788015d854caa4f2068` is the current main/feature revision. The live layout shifts from dark film to pale evidence to dark prototype to another pale build panel; Applications changes surface halfway through; the full lime closing panel overwhelms the preceding chapters.
+- **Choice:** Use the approved `--night` and `--cream` surfaces as chapter backgrounds. Keep Idea (hero, domain film, evidence bridge) dark; Build (road demo, Engineering) cream; System and Technology dark; field work and potential Applications cream; What comes next and footer dark. Apply `--lime` only to dark-surface emphasis and primary actions, and `--green` to light-surface emphasis. Preserve image colors and functional video contrast overlays. Align the hero's story rail with the actual order and remove the redundant System-to-Technology handoff inside the same dark chapter. Keep meaningful transitions between chapter families.
+- **Alternatives/trade-off:** Harmonizing the existing pale and dark shades alone would leave a surface flip inside both Build and Applications; making every section dark would flatten the physical proof and application chapters. The grouped palette provides clear phase changes, but changing light/dark surfaces requires a contrast and sticky-stage review. No new tokens, decorative gradients, generic cards, media, claims or destinations.
+- **Scope and verification:** Change section CSS and the two small narrative hooks only. Review desktop and 390px chapter boundaries, heading/body/link/button contrast, evidence links, feature stories, reduced motion, focus and overflow. Run source/media, browser, build and package checks; review the full diff for unintended content or release changes. Recovery is a normal reviewed revert to the clean base. No new dependency, visitor data, credential handling, external destination or machine behavior. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome of this palette pass
+
+- Grouped Idea on night, Build on cream, System/Technology on night, field and other Applications on cream, and the closing section/footer on night. The approved lime and green accents now follow the dark and light surfaces. Media artwork, evidence labels, claims and links remain intact.
+- The hero rail now names the chapters in reading order. Removed the repeated System-to-Technology strip while keeping the chapter handoffs that explain a change in subject.
+- Inspected desktop, tablet and 390px screenshots across the changed boundaries. Green on cream is about 5.35:1; lime on night is about 14.86:1. Local browser checks covered chapter order, reverse navigation, phone overflow, reduced motion, Engineering/System feature sequences and application text bounds. The site/media, JS syntax and release-package checks passed. Real-device and screen-reader acceptance remain open.
+
 ## 2026-12-09 first-party copy direction — before implementation
 
 - **Context:** The owner says the live copy reads like AI-written third-party commentary and asks for shorter, more forceful first-party language, taking inspiration from SpaceX. Base revision `63a5249c76f154fdfc79bb40085b75f5eea4a18c` is clean and live. SpaceX's current homepage leads with short mission statements and lets each product visual carry a specific story; the wording here will be original to Pehelwan.

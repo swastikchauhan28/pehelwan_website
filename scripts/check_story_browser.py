@@ -57,7 +57,7 @@ try:
         png=base64.b64decode(send('Page.captureScreenshot',{'format':'png','captureBeyondViewport':False})['data'])
         (ROOT/'docs'/(f'{REVIEW_PREFIX}-{label}-{WIDTH}'+HEIGHT_SUFFIX+('-reduced' if REDUCED else '')+'.png')).write_bytes(png)
     move="""((id)=>{document.documentElement.style.scrollBehavior='auto';const el=document.getElementById(id);const h=document.querySelector('.site-header').getBoundingClientRect().height;window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-h-12);})"""
-    for target,expected in [('vision','01'),('domain-film','01'),('mission-bridge','01'),('current-build','02'),('engineering','02'),('system','03'),('technology','04'),('fleet-autonomy','04'),('field-work','05'),('status','06'),('current-build','02')]:
+    for target,expected in [('vision','01'),('domain-film','01'),('mission-bridge','01'),('current-build','02'),('engineering','02'),('system','03'),('technology','04'),('fleet-autonomy','04'),('field-work','05'),('applications','05'),('status','06'),('current-build','02')]:
         evaluate(f'{move}({json.dumps(target)})')
         time.sleep(.7)
         state=evaluate("({chapter:document.querySelector('[data-chapter-link][aria-current]').dataset.chapterLink,currentCount:document.querySelectorAll('[data-chapter-link][aria-current]').length,overflow:document.documentElement.scrollWidth>innerWidth,header:Math.round(document.querySelector('.site-header').getBoundingClientRect().height),progress:document.querySelector('.page-story-progress>span').style.transform})")
@@ -76,7 +76,7 @@ try:
             assert evaluate("!document.querySelector('img[src*=\"pehelwan-road-view\"], img[src*=\"pehelwan-prototype\"]')")
             assert evaluate("new Set([...document.querySelectorAll('#build-title,#engineering-title,#system-title,#technology-title,#status-title')].map(e=>getComputedStyle(e).fontSize)).size") == 1, 'inconsistent section heading scale'
         results.append({'target':target,'expected':expected,**state})
-        if target in ['vision','current-build','engineering','technology','status']:snap(target)
+        if target in ['vision','mission-bridge','current-build','engineering','technology','field-work','applications','status']:snap(target)
     if WIDTH<=1150:
         evaluate("document.querySelector('.menu-toggle').click()")
         time.sleep(.2)
