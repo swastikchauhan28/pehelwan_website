@@ -57,7 +57,6 @@ h1,h2,h3,p,figure{margin:0}
 .hero-description{max-width:47rem;margin-top:1.35rem;color:#d2ddd0;font-size:clamp(1rem,1.15vw,1.15rem);line-height:1.68}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 .hero-caveat{max-width:47rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--hair);color:#aebfad;font-size:.76rem;line-height:1.6;letter-spacing:.03em}
-.hero-video-note{margin-top:.65rem;color:#aebfac;font-size:.62rem;letter-spacing:.12em;font-weight:800}
 .hero-rail{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:1rem;align-items:center;padding-block:1.25rem 1.5rem;border-top:1px solid var(--hair);font-size:.61rem;letter-spacing:.12em;font-weight:800;color:#b9c9b9}
 .hero-rail a{display:inline-flex;align-items:center;gap:1rem;color:var(--lime);width:max-content}
 .hero-rail a span{font-size:1.1rem;line-height:0;transition:transform .3s ease}
@@ -71,8 +70,7 @@ h1,h2,h3,p,figure{margin:0}
 .domain-film-screen{overflow:hidden;background:#111a13 url("assets/defence-logistics-cinematic-concept-poster.webp") 40% center/cover}
 .domain-film-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% center}
 .domain-film-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,10,7,.08) 15%,rgba(3,10,7,.32) 42%,rgba(3,10,7,.83) 68%,rgba(3,10,7,.94) 100%),linear-gradient(0deg,rgba(3,10,7,.85),transparent 28%);pointer-events:none}
-.domain-film-screen-label{position:absolute;inset:auto 0 1.5rem;display:flex;justify-content:space-between;gap:1rem;color:#e0e8da;font-size:.625rem;font-weight:750;letter-spacing:.12em;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.domain-film-stage-note{margin-top:1.5rem;max-width:29rem;color:#becdbb;font-size:.76rem;line-height:1.55}
+.domain-film-screen-label{position:absolute;inset:auto 0 1.5rem;display:flex;justify-content:flex-end;gap:1rem;color:#e0e8da;font-size:.625rem;font-weight:750;letter-spacing:.12em;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .domain-film .eyebrow{color:var(--lime)}
 .domain-film-intro{padding-bottom:clamp(1.5rem,3vw,2.5rem)}
 .domain-film h2{margin-top:1.3rem;font-size:clamp(3.5rem,5.6vw,6rem);font-weight:550;letter-spacing:-.075em;line-height:1}
@@ -165,7 +163,6 @@ h1,h2,h3,p,figure{margin:0}
 .mission-planning-note{max-width:63rem;margin-top:1.4rem;padding-left:1rem;border-left:2px solid #ffc768;color:#bac8ba;font-size:.94rem;line-height:1.65}
 @media(max-width:900px){.mission-planning-heading{grid-template-columns:1fr;gap:1.5rem}}
 @media(max-width:600px){.mission-planning{margin-top:4rem}.mission-planning-heading h3{font-size:clamp(2.7rem,10vw,4rem)}.mission-planning-figure{margin-top:2rem}.mission-planning-figure figcaption{flex-direction:column;gap:.4rem}.mission-planning-figure figcaption a{white-space:normal}}
-.technology-disclaimer{max-width:48rem;margin-top:1.3rem;color:#a8bca4;font-size:.875rem;line-height:1.6}
 
 .applications{background:#14271b;color:var(--cream);border-top:1px solid var(--hair)}
 .applications-heading{max-width:70rem}
@@ -221,7 +218,6 @@ h1,h2,h3,p,figure{margin:0}
   .work-card p{max-width:none}
 }
 @media(max-width:600px){.work-grid{gap:1.1rem}.work-grid .work-card{padding:1.15rem}.field-graphic{margin-top:1.1rem}.work-card-copy{margin-top:1.3rem}}
-.section-disclaimer{margin-top:1.2rem;color:#6c786a;font-size:.78rem;line-height:1.6}
 
 .engineering{background:var(--cream-2);color:var(--ink)}
 .engineering-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(3rem,7vw,7rem);align-items:center}
@@ -298,7 +294,6 @@ h1,h2,h3,p,figure{margin:0}
   @keyframes enter-up{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
   @keyframes enter-up-visible{from{transform:translate3d(0,16px,0)}to{transform:translate3d(0,0,0)}}
   .hero-identity{animation:enter-up .85s cubic-bezier(.2,.7,.2,1) .05s both}
-  .hero-video-note{animation:enter-up .85s cubic-bezier(.2,.7,.2,1) .12s both}
   .hero h1{animation:enter-up 1.2s cubic-bezier(.18,.75,.18,1) .18s both}
   .hero-statement{animation:enter-up .95s cubic-bezier(.2,.7,.2,1) .3s both}
   .hero-description{animation:enter-up .95s cubic-bezier(.2,.7,.2,1) .4s both}
@@ -416,7 +411,7 @@ h1,h2,h3,p,figure{margin:0}
 .hero-description,.domain-film-intro>p:last-child,.mission-bridge-bottom p,.section-heading-system>p:last-child,.technology-intro>p:last-child,.fleet-heading>p,.depth-simulation-heading>p,.mission-planning-heading>p,.applications-heading>p:last-child,.section-heading-split>p,.engineering-copy>p:not(.eyebrow),.status-copy>p,.demo-description{font-size:var(--type-lead);line-height:1.65;font-weight:400;letter-spacing:normal}
 .story-evidence p,.technology-stack p,.fleet-capability p,.technology-copy>p,.application-card p,.work-card p,.engineering-list p,.demo-facts p{font-size:var(--type-body);line-height:1.65;font-weight:400;letter-spacing:normal}
 .eyebrow,.technology-tag,.application-tag,.work-tag,.fleet-capability>span,.story-evidence span,.technology-stack span,.demo-facts span,.engineering-list span,.design-figures span{font-size:var(--type-label);font-weight:750;letter-spacing:.1em;line-height:1.5}
-.hero-caveat,.domain-film-stage-note,.technology-disclaimer,.technology-copy .technology-footnote,.depth-simulation-note,.mission-planning-note,.applications-note,.section-disclaimer,.figures-note,.demo-note{font-size:var(--type-note);line-height:1.6;letter-spacing:normal}
+.hero-caveat,.technology-copy .technology-footnote,.depth-simulation-note,.mission-planning-note,.applications-note,.figures-note,.demo-note{font-size:var(--type-note);line-height:1.6;letter-spacing:normal}
 .brand-credit{font-size:.58rem}
 .primary-nav>a{font-size:.72rem;letter-spacing:.06em}
 .demo-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:center}

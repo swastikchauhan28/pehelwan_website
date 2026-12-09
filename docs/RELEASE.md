@@ -1,5 +1,11 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-09 — Requested label and disclaimer removals
+
+The owner requested removing the named hero/defence labels, the simulation's field-measurement sentence, the fleet and field-work disclaimer paragraphs, and “not validated deployments” in Applications. The adjacent duplicate AI-generated illustration note is also removed. Empty elements and their exclusive CSS are deleted; the remaining Defence caption retains its desktop right alignment. The field-work browser check now expects the explicitly removed paragraph to be absent. This changes presentation copy only, with no new capability claim, media, dependency, external destination, stored data or machine behavior.
+
+Fresh `python scripts/check_site.py`, `node scripts/build-release.mjs` and `node scripts/check-release.mjs` passed: valid CSS, 44 IDs, 31 source/33 output references, seven videos and 24 unchanged legacy files. All six requested phrases are absent from source and package. Scoped diff, whitespace and credential-pattern checks passed. Targeted desktop/phone rendering results are recorded in the handover and local `docs/review-copy-labels-*` evidence. Existing publication authorization applies; verify the actual apex after push. The previous live base is `a670c34eadcc9bf656a5ef3e666105719c6d94ad`; a normal reviewed revert restores these text elements and styles, with no data migration. No rollback executed. Historical media provenance and verification limitations remain recorded below.
+
 ## 2026-12-09 — System text sequence
 
 The requested System update replaces its left static diagram with four authored text panels and keeps the right concept animation. A shared page-position controller now runs the System and Engineering sequences independently. Each instance holds only its active index, measured dimensions and pending frame in browser memory; no visitor input, persistence or new network behavior exists. Labels are assigned with `textContent`. Scroll position selects a panel in either direction; controls navigate the same page positions. Static HTML remains a full list when scripts are unavailable, reduced motion is requested or a card cannot fit. This reuses established behavior instead of introducing a timed carousel or another dependency.

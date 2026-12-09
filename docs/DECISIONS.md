@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-12-09 — Remove the requested presentation labels and caveats
+
+- **Request/choice:** Remove the named hero/defence labels and fleet/field disclaimer paragraphs, shorten the simulation note and remove “not validated deployments” from Applications. Also remove the defence film's adjacent duplicate AI-generated illustration note. Delete empty elements and their exclusive styles rather than leave blank text blocks; keep the remaining defence label aligned on the right.
+- **Scope/verification:** This is an owner-directed copy reduction, not new performance evidence or a change to machine behavior. Media, functional feature descriptions, links and video playback stay intact. Update the field-card browser assertion to expect the explicitly removed paragraph to be absent. Check rendered desktop/phone spacing, phrase absence and production packaging before publication. No dependency, credential, data flow or external destination change. Recovery is the clean, live revision `a670c34eadcc9bf656a5ef3e666105719c6d94ad`; normal reviewed revert only. Model: GPT-6-based Codex; exact version unavailable.
+
 ## 2026-12-09 — Scroll through the four system layers
 
 - **Request/choice:** Replace the left static System diagram with Perception & AI, Navigation, Operator control and Task hardware, presented one at a time in both scroll directions. Reuse the Engineering section's position-driven controller for both sequences. Keep its existing hooks and timing, with separate per-instance state. The right architecture film remains automatic and sticky beside the desktop sequence; it precedes the text on narrow screens.

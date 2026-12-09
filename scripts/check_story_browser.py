@@ -344,7 +344,7 @@ try:
         assert evaluate("[...document.querySelectorAll('#field-work .work-card-copy p')].map(e=>e.textContent.trim())")==field_descriptions,'field-work descriptions changed'
         assert evaluate("document.querySelectorAll('#field-work .work-card').length")==3
         assert evaluate("!document.querySelector('#field-work .work-icon')"),'obsolete field-work icons retained'
-        assert evaluate("document.querySelector('#field-work .section-disclaimer').textContent.trim()")== 'These are development directions, not claims of validated field performance.'
+        assert evaluate("!document.querySelector('#field-work .section-disclaimer')"),'removed field-work disclaimer retained'
         def field_graphic_state(index):
             return evaluate(f"""(()=>{{
                 const card=document.querySelectorAll('#field-work .work-card')[{index}];

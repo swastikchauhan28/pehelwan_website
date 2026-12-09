@@ -1,5 +1,12 @@
 # Handover
 
+## 2026-12-09 — Remove requested labels and disclaimer text
+
+- **Done:** Removed the listed hero/defence labels, duplicate defence illustration note, fleet/field disclaimer paragraphs, simulation field-measurement sentence and Applications' “not validated deployments” phrase. Removed empty wrappers and their exclusive CSS; retained the remaining Defence caption's right alignment. Updated the existing field-work assertion for the requested absence and corrected README's label descriptions.
+- **Verification:** Fresh site/CSS/media checks passed (44 IDs, 31 references), as did build/release checks (33 output references, seven videos, 24 legacy files unchanged), six-phrase absence, targeted credential scan and full scoped diff/whitespace review. Local ignored helper commands `python docs/review-copy-labels-browser.py` and `python docs/review-copy-labels-browser.py --small --reduced` passed at 1600×1000 and 390×1000: six edited sections, deleted wrappers/text, readable remaining notes, cover/CTA spacing and no overflow. Inspected desktop defence film and phone hero screenshots under `docs/review-copy-labels-*`. The initial phone helper incorrectly measured a reduced-motion hidden video; corrected that check to measure the displayed poster container, retaining layout assertions. No source fix was needed.
+- **Release/recovery:** Existing publication authorization applies. Previous live revision `a670c34eadcc9bf656a5ef3e666105719c6d94ad` is the recovery reference; normal reviewed revert only. Commit/push and actual live verification follow, with final result in chat/local evidence. No new dependency, secret, media, destination, stored data or hardware behavior.
+- **Next:** Verify the published copy. **Broken or risky:** No new issue in completed checks; no physical-machine validation inferred. **Do not touch:** Unrelated sections, media files, motion behavior, legacy routes, credentials or DNS.
+
 ## 2026-12-09 — Quadra-steer heading
 
 - **Done:** Removed “concept” from the Geometry feature title at the owner's request. The heading is now “Quadra-steer”. This is a one-word copy edit; no styling, interaction, dependency or data-flow change.
