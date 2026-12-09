@@ -1,5 +1,12 @@
 # Handover
 
+## 2026-12-09 — Full-cover video with right-side overlay
+
+- **Done:** The “Beyond one terrain” film now covers its whole section. Text sits above the film on the right at desktop/tablet widths; phone copy sits lower over a full-cover scene. Matching video/poster crops, directional gradients and normal-flow copy protect readability. Concept labels remain at the bottom and the existing note follows the CTA. Removed obsolete split-layout/reduced-motion width rules. Media, copy, JavaScript and auto/reduced playback logic remain unchanged.
+- **Verification:** Fresh site/CSS/media checks passed (44 IDs, 31 local references), as did automatic-video fixtures and production packaging/release checks (33 output references, seven videos, 24 legacy files unchanged). Existing browser harness with temporary scoped assertions passed at 1600×1000, 920×1000, 390×1000 reduced motion and 390×600 normal motion. Checked full-section bounds, right overlay, content/label separation, no overflow, CTA navigation, playing/advancing video and reduced-motion poster. Inspected desktop, phone/reduced and short-phone captures under ignored `docs/review-domain-cover-*`; peer review found no blocker.
+- **Release/recovery:** This is the requested presentation update in the ongoing live-site workflow. Base `0d33940`; six-file recovery ZIP `docs/recovery/2026-12-09-pre-cover-domain-video.zip`. Commit/push and actual live-page verification follow the source checks; the final result is reported in chat and local live-verification evidence. No dependency, data-flow, domain or hosting change.
+- **Next:** Review the section on the live apex after deployment. **Do not touch:** Other chapters, source media, branding, old deep routes or existing accessibility/motion behavior. Real-device/network acceptance remains outside headless checks.
+
 ## 2026-12-08 — Redesign live on production
 
 - **Done:** Main fast-forwarded from `442c447` to `428e4b7f5d76f82168b5b9e1a122079544f148c4`, including redesigned source and release packaging. Vercel reports successful deployment `CaNDa6CddC9gsuzanHVheX5dKTbq`. Both `https://pehelwan.live/` and `https://pehelwanwebsite.vercel.app/` serve the new title, navigation, About us and Register system interest. This final record-only commit preserves that runtime artifact.

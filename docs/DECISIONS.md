@@ -1,5 +1,11 @@
 # Decisions
 
+## 2026-12-09 — Full-cover domain film with a right-side text overlay
+
+- **Request/choice:** The owner wants the “Beyond one terrain” video to cover its whole section, with the existing copy overlaid on the right. Move the media outside the constrained text shell, use an absolute cover layer and keep the right-hand content in normal layout flow. A directional dark gradient protects the text while retaining the vehicle on the left. On phones the copy occupies the lower part of the same full-cover scene, with a bottom-heavy gradient and room above it for the film.
+- **Scope/trade-off:** Retain original media, labels, note, CTA, typography scale and existing visibility/reduced-motion behavior. Cover cropping is intentional; match the poster and video focal positions. Content-driven section height prevents clipping on short screens. Remove obsolete split-grid/reduced-motion width overrides. No new media, script, dependency or data path. The ongoing live-site publishing authorization applies to this requested presentation update after verification.
+- **Verification/recovery:** Check full-width video bounds, overlay placement, readable labels/copy, CTA, playback/poster, phone/short-screen fit and packaged release output. Base is clean `0d339407a80b41d43b03f110676b12b639d4bc25`; six-file snapshot `docs/recovery/2026-12-09-pre-cover-domain-video.zip` passed CRC. Reverse the scoped HTML/CSS changes through a normal reviewed commit if needed; no rollback executed. Model: GPT-6-based Codex; exact version unavailable.
+
 ## 2026-12-08 — Publish the redesign through the existing Vercel project
 
 - **Authorization/context:** The owner explicitly requested merging the redesign into main and making it live. Production `https://pehelwan.live/` and `https://pehelwanwebsite.vercel.app/` currently serve the old main homepage through Vercel; main is `442c4477fe726b0e8509946e3b62f1f81e6049bb`. The branch is `fface33`. GitHub's Vercel status confirms the existing project integration.

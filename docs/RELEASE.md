@@ -1,5 +1,11 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-09 — Cover-video presentation update
+
+The owner requested an edge-to-edge video with text above it on the right for the “Beyond one terrain” section. This changes only that section's HTML grouping and scoped CSS. The unchanged MP4/poster now fill an absolute background layer; the text shell remains in normal flow, with gradients and a mobile lower overlay. Concept status/note, CTA and original copy are preserved. The section grows for content on short screens. No JS, runtime dependency, media bytes, visitor-data path, machine control, DNS or hosting configuration changes.
+
+Fresh site/media, automatic-video and production package checks passed. Desktop/tablet/phone/reduced/short-phone browser runs verified cover bounds, copy/label fit, CTA destination, playback progression and static poster behavior, alongside existing chapter/menu checks. Screenshots and JSON are local ignored `docs/review-domain-cover-*`; visual and peer reviews found no blocking issue. Review the scoped HTML/CSS diff and verify Vercel plus the actual apex page after pushing this update. The ongoing live-site publishing authorization applies. Recovery base is `0d339407a80b41d43b03f110676b12b639d4bc25`, with the six-file pre-edit snapshot recorded in the handover; a normal reviewed revert restores the split layout. No rollback or physical acceptance is implied.
+
 ## 2026-12-08 — Production verification passed
 
 Main was fast-forwarded normally to `428e4b7f5d76f82168b5b9e1a122079544f148c4`. GitHub's Vercel status reports success for deployment `CaNDa6CddC9gsuzanHVheX5dKTbq`. The actual apex and Vercel alias both return the redesigned homepage with the requested footer and system-interest CTA. Live Edge checks passed at desktop 1600 px and reduced-motion phone 390 px, covering the chapter/menu path, existing layout assertions, no horizontal overflow, canonical and footer. Captures/JSON are local ignored `docs/review-production-live-*` evidence; desktop hero and phone footer were visually inspected.
