@@ -1,5 +1,12 @@
 # Handover
 
+## 2026-12-09 — First-party Pehelwan copy
+
+- **Done:** Rewrote the homepage in page order into concise first-person product language inspired by SpaceX's direct presentation, without copying its wording. The main visible copy fell from 1,454 to 1,029 words. Removed Technology's duplicate four-item overview and its unused CSS/reveal hook; kept each specific technology demonstration. `docs/LANDING-PAGE-DESIGN-RECORD.md` records the choice and existing design tokens; `docs/RELEASE.md` contains the current defense brief.
+- **Verification:** Fresh source/media/CSS check, JS syntax, build and release-package checks passed: 44 IDs, 31 source/33 output references, seven videos and 24 unchanged legacy files. Full desktop, 390px and reduced-motion browser story checks passed; targeted System desktop, Engineering phone and Applications phone checks passed. Final desktop and phone screenshots were inspected. An initial parallel Edge startup permission error was environmental; the standalone retry passed. No physical system or conversion outcome is inferred.
+- **In progress / next:** Review the exact copy and claims with the owner; commit/publish under the established website workflow, then check the live page and deployment status. The separate site-wide font mismatch recorded below remains outside this copy pass.
+- **Broken or risky:** The owner-supplied GCS route is still sample data, the depth view is a simulation, the fleet/defence films are concepts, and autonomous operation, future tools and other-domain use are not validated on the machine. One prototype is documented. The below ₹4.5 lakh price remains a target, not an offer. No new dependency, credential, data path, external destination or machine command. **Do not touch:** Existing media, legacy routes, DNS, credentials or physical hardware. Recovery base `63a5249c76f154fdfc79bb40085b75f5eea4a18c`; normal reviewed revert only.
+
 ## 2026-12-09 — Landing-page audit and hero pass
 
 - **Done:** Audited the page against the owner-supplied landing-page-design skill; five concrete issues and working design decisions are in `docs/LANDING-PAGE-DESIGN-RECORD.md`. Changed only the hero: a single “Discuss a use case” button now leads to the existing contact page before the supporting text, the current electric agricultural prototype is named beside the claim, and hero-scoped type/spacing uses the supplied scale. The film, headline, development qualification, brand colors and story rail remain.

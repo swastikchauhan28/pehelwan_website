@@ -1,5 +1,19 @@
 # Landing page design record
 
+## 2026-12-09 first-party copy direction — before implementation
+
+- **Context:** The owner says the live copy reads like AI-written third-party commentary and asks for shorter, more forceful first-party language, taking inspiration from SpaceX. Base revision `63a5249c76f154fdfc79bb40085b75f5eea4a18c` is clean and live. SpaceX's current homepage leads with short mission statements and lets each product visual carry a specific story; the wording here will be original to Pehelwan.
+- **Choice:** Rewrite visible narrative copy in document order, one section at a time. Use “we built” for the electric agricultural prototype, “we are developing” for software and hardware work, and “we plan” or “we are exploring” for unproven functions and other domains. Shorten headings and supporting text, retain factual media labels, owner-supplied design figures and target-price qualifications. Remove the four-item Technology overview if its detail is already represented by System and the specific technology demos.
+- **Alternatives and trade-off:** Pronoun replacement alone would leave long generic explanations; a full page redesign would disturb approved layout and media. A concise copy pass keeps the narrative and conversion path while risking awkward empty space in existing layouts. Review desktop and 390px screens after the rewrite.
+- **Boundaries:** Preserve the existing page structure, routes, videos, images, brand colors and CTA destinations. Do not convert concept films, a local planning demo or a simulation into evidence of integrated autonomy; do not imply deployed fleets, defence use, measured horsepower/runtime or an available product. Keep descriptive alt text factual rather than promotional. No new dependency, destination, visitor data or machine command. Verify visible word reduction, static references, text bounds, feature navigation, reduced-motion layout and release package. Recovery is a normal reviewed revert to the base revision. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome of this copy pass
+
+- Rewrote the hero, domain film, evidence bridge, physical build, Engineering, System, Technology, field work, Applications, next steps, footer and social descriptions in page order. Removed the repeated four-item Technology overview and its unused styles/reveal selector; every specific capability still has a dedicated section.
+- Main-page visible text, excluding SVG/video internals, fell from 1,454 to 1,029 whitespace-delimited words. This is a measure of copy length, not a readability or conversion result.
+- A claim review tightened the Engineering description, kept the GCS route explicitly sample data, made application cards potential-use fragments, retained the single-prototype claim and kept concept/simulation labels. No test result or field deployment is inferred from the copy.
+- Kept the existing font, color, spacing and button decisions below. No new visual tokens, gradients, testimonial claims, statistics or destinations were added.
+
 ## 2026-12-09 audit against the supplied landing-page-design skill
 
 Scope: the current Pehelwan landing page. This is a long-form product story for prospective partners exploring an autonomy system. The working primary action is to discuss a use case through the existing contact destination. This is inferred from the current header and page, not a newly measured conversion goal.

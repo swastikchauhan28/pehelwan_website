@@ -130,7 +130,6 @@ h1,h2,h3,p,figure{margin:0}
 .depth-simulation-media video{width:100%;aspect-ratio:42/19;object-fit:contain;background:#0b120e}
 .depth-simulation-media figcaption{padding:1rem .5rem .5rem;color:#a8bca4;font-size:.8rem;letter-spacing:.06em}
 .depth-simulation-media .technology-still{margin:0;flex:none}
-.depth-simulation-note{max-width:56rem;margin-top:1.3rem;color:#a8bca4;font-size:.875rem;line-height:1.6}
 @media(max-width:900px){.depth-simulation-heading{grid-template-columns:1fr;gap:1.5rem}}
 @media(max-width:600px){.depth-simulation{margin-top:4rem}.depth-simulation-heading h3{font-size:clamp(2.4rem,9vw,3.6rem)}.depth-simulation-media{margin-top:2rem;padding:.3rem}.depth-simulation-bar,.depth-simulation-media figcaption{flex-direction:column;align-items:flex-start;gap:.45rem}.depth-simulation-bar{font-size:.63rem}}
 .technology-stories{margin-top:4.3rem}
@@ -356,11 +355,6 @@ h1,h2,h3,p,figure{margin:0}
 .story-evidence p{margin-top:.7rem;color:#405347;font-size:1rem;line-height:1.55}
 .mission-bridge h2{font-size:clamp(3rem,6vw,6.5rem)}
 .mission-bridge-bottom{margin-top:2.5rem}
-.technology-stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;margin-top:2.8rem}
-.technology-stack>div{padding:1.5rem 0;border-top:1px solid var(--hair)}
-.technology-stack span{color:var(--lime);font-size:.61rem;font-weight:850;letter-spacing:.1em}
-.technology-stack h3{margin-top:.8rem;font-size:1.5rem;font-weight:600;letter-spacing:-.04em}
-.technology-stack p{margin-top:.8rem;color:#b5c7b5;font-size:.94rem;line-height:1.6}
 .chapter-transition{display:flex;justify-content:space-between;align-items:center;gap:2rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid currentColor;font-size:.9rem;line-height:1.5}
 .chapter-transition p{max-width:35rem;opacity:.75}
 .chapter-transition a{font-weight:750;white-space:nowrap}
@@ -380,13 +374,11 @@ h1,h2,h3,p,figure{margin:0}
   .primary-nav>a,.primary-nav>a[data-chapter-link]{padding:.8rem 0;font-size:.88rem}
   .primary-nav .nav-cta{align-self:start;margin-top:.5rem;padding:.85rem 1.1rem}
   html:not(.js) .site-header{position:absolute}
-  .technology-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
   .chapter-mobile-label{font-size:.58rem;letter-spacing:.03em}
   .story-evidence{grid-template-columns:1fr;gap:1.5rem;margin-top:2rem}
   .story-evidence strong{font-size:1.5rem}
-  .technology-stack{grid-template-columns:1fr;gap:.25rem;margin-top:2rem}
   .chapter-transition{flex-direction:column;align-items:flex-start;gap:1rem;margin-top:2rem}
   .mission-bridge h2{font-size:clamp(2.7rem,10vw,4rem)}
 }
@@ -405,12 +397,12 @@ h1,h2,h3,p,figure{margin:0}
 .hero h1{font-size:var(--type-display);font-weight:600;letter-spacing:-.055em;line-height:1.02}
 .section-heading h2,.engineering h2,.status h2,.mission-bridge h2,.domain-film h2,.demo-copy h2{font-size:var(--type-section);font-weight:600;letter-spacing:-.045em;line-height:1.08}
 .fleet-heading h3,.depth-simulation-heading h3,.mission-planning-heading h3,.technology-copy h3{font-size:var(--type-feature);font-weight:600;letter-spacing:-.04em;line-height:1.12}
-.application-card h3,.work-card h3,.technology-stack h3,.fleet-capability h4,.story-evidence strong{font-size:var(--type-card);font-weight:600;letter-spacing:-.025em;line-height:1.22}
+.application-card h3,.work-card h3,.fleet-capability h4,.story-evidence strong{font-size:var(--type-card);font-weight:600;letter-spacing:-.025em;line-height:1.22}
 .hero-statement{font-size:clamp(1.4rem,2vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.25}
 .hero-description,.domain-film-intro>p:last-child,.mission-bridge-bottom p,.section-heading-system>p:last-child,.technology-intro>p:last-child,.fleet-heading>p,.depth-simulation-heading>p,.mission-planning-heading>p,.applications-heading>p:last-child,.section-heading-split>p,.engineering-copy>p:not(.eyebrow),.status-copy>p,.demo-description{font-size:var(--type-lead);line-height:1.65;font-weight:400;letter-spacing:normal}
-.story-evidence p,.technology-stack p,.fleet-capability p,.technology-copy>p,.application-card p,.work-card p,.engineering-list p,.demo-facts p{font-size:var(--type-body);line-height:1.65;font-weight:400;letter-spacing:normal}
-.eyebrow,.technology-tag,.application-tag,.work-tag,.fleet-capability>span,.story-evidence span,.technology-stack span,.demo-facts span,.engineering-list span,.design-figures span{font-size:var(--type-label);font-weight:750;letter-spacing:.1em;line-height:1.5}
-.hero-caveat,.depth-simulation-note,.applications-note,.figures-note,.demo-note{font-size:var(--type-note);line-height:1.6;letter-spacing:normal}
+.story-evidence p,.fleet-capability p,.technology-copy>p,.application-card p,.work-card p,.engineering-list p,.demo-facts p{font-size:var(--type-body);line-height:1.65;font-weight:400;letter-spacing:normal}
+.eyebrow,.technology-tag,.application-tag,.work-tag,.fleet-capability>span,.story-evidence span,.demo-facts span,.engineering-list span,.design-figures span{font-size:var(--type-label);font-weight:750;letter-spacing:.1em;line-height:1.5}
+.hero-caveat,.applications-note,.figures-note,.demo-note{font-size:var(--type-note);line-height:1.6;letter-spacing:normal}
 .brand-credit{font-size:.58rem}
 .primary-nav>a{font-size:.72rem;letter-spacing:.06em}
 .demo-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:center}

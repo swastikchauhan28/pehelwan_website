@@ -138,7 +138,7 @@ reducedMotion.addEventListener?.('change', stopWheelSmoothing);
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const revealTargets = document.querySelectorAll(
-    '.domain-film-context, .demo-copy, .story-evidence > a, .technology-stack > div, .chapter-transition, .mission-bridge-inner, .section-heading, .system-architecture, .fleet-heading, .fleet-film, .fleet-capability, .depth-simulation-heading, .depth-simulation-media, .technology-story, .mission-planning, .application-card, .work-card, .engineering-image, .design-figures > div, .video-shell, .status-grid > *'
+    '.domain-film-context, .demo-copy, .story-evidence > a, .chapter-transition, .mission-bridge-inner, .section-heading, .system-architecture, .fleet-heading, .fleet-film, .fleet-capability, .depth-simulation-heading, .depth-simulation-media, .technology-story, .mission-planning, .application-card, .work-card, .engineering-image, .design-figures > div, .video-shell, .status-grid > *'
   );
 
   const revealObserver = new IntersectionObserver((entries) => {
