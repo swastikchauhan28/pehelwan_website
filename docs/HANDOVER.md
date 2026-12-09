@@ -1,5 +1,12 @@
 # Handover
 
+## 2026-12-09 — Sequential Applications cards (local)
+
+- **Done:** Replaced the two-column Applications grid with a full-width vertical sequence: Defence, Municipal services, Industrial sites, Infrastructure inspection. Kept existing imagery, text, order, dark-green design, CTA and assets. Updated the browser layout expectation and README.
+- **Verification:** Fresh `python scripts/check_site.py` passed (44 IDs, 31 source references, CSS and media valid); `node --check script.js`, `node scripts/build-release.mjs` and `node scripts/check-release.mjs` passed (33 packaged references, seven videos, 24 unchanged legacy files). Targeted Edge Applications checks passed at 1600px and 390px with all images loaded, text in bounds and no horizontal overflow. Inspected ignored `docs/review-applications-media-application-*-1600.png` plus 390px Applications, Defence and Infrastructure captures. `git diff --check` passed on an escalated retry; the first sandboxed build and diff commands lacked worktree permissions. No real-device or screen-reader review.
+- **In progress / next:** Owner review of the local Applications sequence; commit and publish only with specific authorization, then verify the live page.
+- **Broken or risky:** The cards describe potential applications, not deployments. No claims, user data, dependency, new destination, secret, legacy route or machine operation changed. Recovery base is clean `cc78b408ab17cc6d1f19d73195a5655859a4fa69`; revert this scoped layout/check/docs diff if needed. **Do not touch:** Existing media, legacy routes, hosting/DNS, credentials or physical hardware.
+
 ## 2026-12-09 — Uniform dark-green landing page
 
 - **Done:** The owner clarified that scrolling should never show a white/cream screen. Every homepage section, the field-work cards, the sticky Engineering stage and the root canvas now use the established `--night` dark green. Converted the previously light copy, accents, controls and borders for readability. The hero's fallback is now night, and native browser chrome requests dark. Existing story order, media, brand artwork, links and claims remain unchanged.

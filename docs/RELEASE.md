@@ -1,5 +1,11 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-09 — Sequential Applications candidate (local)
+
+The owner requested a single ordered stream of Applications cards in place of the two-column desktop grid. This candidate stacks the existing four image-backed cards at every width. It changes CSS presentation, the existing visual-check expectation and project records only. The card order, imagery, copy, contact destination and visitor behavior remain unchanged. The page is view-only: no visitor storage, authentication, dependency, new network destination or machine command is added.
+
+Normal document flow is simpler to read and navigate than a new scroll-snapped presentation. The trade-off is wider desktop image crops; inspected captures retain the vehicle and environment subjects. A missing background remains visible as a plain dark card, and the existing site/package checks detect missing local media. Fresh source check, JS syntax, build/package check and targeted 1600px/390px Edge checks passed; exact results and screenshots are in `docs/HANDOVER.md`. The full six-file diff was reviewed for unexpected scope, removed checks, secrets and new network behavior; none appeared. Clean base `cc78b408ab17cc6d1f19d73195a5655859a4fa69` is the recovery reference; a normal reviewed revert restores the former grid. No migration or rollback was run. This candidate has not been committed or published; real-device, screen-reader and owner diff review remain open.
+
 ## 2026-12-09 — Uniform dark-green candidate (local)
 
 The owner requested one dark-green background across the landing page and clarified that no white screen should appear during scrolling. This CSS-only candidate sets every homepage section, inset field card and root canvas to the established `--night`, with cream text, lime emphasis and hairline boundaries. Engineering's sticky panel follows the same surface. The hero fallback and browser chrome are dark. The authored copy, visual assets, chapters, contact destination and browser behavior are unchanged. The site remains view-only; scroll state is ephemeral, with no user data, authentication, dependency, added network destination or machine command.

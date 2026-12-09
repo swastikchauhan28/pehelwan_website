@@ -1,5 +1,17 @@
 # Landing page design record
 
+## 2026-12-09 sequential Applications cards — before implementation
+
+- **Context:** The owner wants the four image-backed Applications cards to appear one after another instead of in the desktop two-column grid. Clean starting revision: `cc78b408ab17cc6d1f19d73195a5655859a4fa69`.
+- **Choice:** Stack Defence, Municipal services, Industrial sites and Infrastructure inspection at every viewport width, keeping the existing order, text, images, dark-green surface and design tokens. Change the layout rule and the existing browser layout check; keep the cards in normal page flow.
+- **Alternative/trade-off:** A scroll-snapped or sticky one-at-a-time sequence would add motion and obscure normal reading/navigation. Full-width cards are simpler and accessible but may crop the existing background images more; inspect all four at desktop and phone widths before accepting.
+- **Scope/verification:** Applications layout, its current browser expectation and affected project records only. Check image subjects, card text, overflow and keyboard-friendly document order; run source/build and targeted desktop/phone browser checks. No new asset, claim, dependency, destination or machine behavior. Revert the small CSS/check/docs diff to return to the clean revision if needed. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome of the sequential Applications pass
+
+- The four cards now form one full-width vertical sequence at desktop and phone sizes. Their DOM order, images, copy, overlays and existing spacing tokens are unchanged; the redundant phone column override was removed.
+- Fresh source/CSS/media and package checks passed. The existing Edge Applications check passed at 1600px and 390px with image loading, card order, text bounds and no horizontal overflow. Inspected every desktop card and the first/last phone cards under ignored `docs/review-applications-media-*`. Wider desktop crops retain each scene's subject. Real-device and screen-reader review remain open.
+
 ## 2026-12-09 uniform dark-green direction — before implementation
 
 - **Context:** The owner now wants the full website to use the same dark green color. This explicitly replaces the alternating night/cream chapter surfaces below. The current clean, live recovery revision is `77f019dc7f2e9a38f0756afd642f98ed43b84773`.

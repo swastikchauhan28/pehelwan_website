@@ -168,7 +168,7 @@ h1,h2,h3,p,figure{margin:0}
 .applications h2 em{color:var(--lime)}
 .applications-heading{max-width:70rem}
 .applications-heading>p:last-child{max-width:48rem;margin-top:1.8rem;color:#b5c2b5;font-size:1.06rem;line-height:1.7}
-.applications-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:3rem}
+.applications-grid{display:flex;flex-direction:column;gap:1.25rem;margin-top:3rem}
 .application-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;min-height:27rem;padding:clamp(1.75rem,3vw,3rem);border:1px solid var(--hair);background:var(--night);color:var(--cream)}
 .application-card .application-background{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
 .application-card::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(5,15,9,.18),rgba(5,15,9,.62) 25%,rgba(5,15,9,.92) 65%,rgba(5,15,9,.98));pointer-events:none}
@@ -282,7 +282,7 @@ h1,h2,h3,p,figure{margin:0}
 @media(max-width:900px){.technology-story{grid-template-columns:1fr;gap:1.7rem}.technology-story-vision .technology-video{order:0}.technology-copy{max-width:44rem}}
 @media(max-width:600px){.technology-stories{margin-top:2.6rem}.technology-story{padding:2.3rem 0}.technology-copy h3{font-size:clamp(2.1rem,9vw,3rem)}}
 @media(max-width:600px){.engineering-list>div{grid-template-columns:1fr;gap:.45rem}.engineering-list p{grid-column:1}}
-@media(max-width:900px){.applications-grid{grid-template-columns:1fr}.application-card{min-height:26rem}}
+@media(max-width:900px){.application-card{min-height:26rem}}
 @media(max-width:600px){.applications-grid{margin-top:2.7rem}.application-card{padding:2rem}.application-card h3{font-size:2.1rem}}
 @media(min-width:901px) and (max-width:1150px){.header-inner{gap:1rem}.primary-nav{gap:.75rem}}
 @media(max-width:600px){.header-inner{min-height:6.2rem}.header-brand img{width:6.5rem}.brand-credit{font-size:.5rem}.hero{padding-top:6.2rem}}

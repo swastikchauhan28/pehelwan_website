@@ -115,14 +115,10 @@ try:
             application_media.append(state)
             snap('application-'+name.lower().replace(' ','-'))
         cards=evaluate("[...document.querySelectorAll('#applications .application-card')].map(e=>e.getBoundingClientRect().toJSON())")
-        if WIDTH>900:
-            assert abs(cards[0]['top']-cards[1]['top'])<2 and abs(cards[2]['top']-cards[3]['top'])<2,cards
-            assert cards[0]['right']<=cards[1]['left']+1 and cards[2]['right']<=cards[3]['left']+1,cards
-            assert cards[0]['bottom']<=cards[2]['top']+1 and cards[1]['bottom']<=cards[3]['top']+1,cards
-            assert max(card['width'] for card in cards)-min(card['width'] for card in cards)<2,cards
-        else:
-            assert all(cards[index]['bottom']<=cards[index+1]['top']+1 for index in range(3)),cards
-        results.append({'applications':application_names,'layout':'two-by-two' if WIDTH>900 else 'stacked','backgrounds':application_media,'text_bounds':'passed'})
+        assert all(cards[index]['bottom']<=cards[index+1]['top']+1 for index in range(3)),cards
+        assert max(card['width'] for card in cards)-min(card['width'] for card in cards)<2,cards
+        assert max(card['left'] for card in cards)-min(card['left'] for card in cards)<2,cards
+        results.append({'applications':application_names,'layout':'stacked','backgrounds':application_media,'text_bounds':'passed'})
     if SYSTEM:
         architecture_source='source[src="assets/pehelwan-system-concept.webm"]'
         vision_source='source[src="assets/pehelwan-vision-concept.webm"]'
