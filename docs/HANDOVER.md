@@ -1,5 +1,11 @@
 # Handover
 
+## 2026-12-09 — Quadra-steer heading
+
+- **Done:** Removed “concept” from the Geometry feature title at the owner's request. The heading is now “Quadra-steer”. This is a one-word copy edit; no styling, interaction, dependency or data-flow change.
+- **Verification:** Fresh build/release and diff-whitespace checks passed (33 output references, seven videos, 24 legacy files unchanged). The source diff contains only the requested heading edit plus this record. Commit/push and live heading verification follow in the existing publishing workflow.
+- **Recovery/next:** Clean, previously verified live base `f4741ec683fb6ef7d01d9044db12298293ebcbbd`; restore the word through a normal reviewed commit if needed. No known new risk. **Do not touch:** Other copy, media or behavior. Final live evidence is local `docs/review-quadra-steer-*`.
+
 ## 2026-12-09 — One system layer at a time
 
 - **Done:** Replaced the left static System map with Perception & AI, Navigation, Operator control and Task hardware. Each description occupies the same reading position; scrolling reverses the sequence and Previous/Next controls reach the same positions. The existing architecture film stays beside the text on desktop and precedes it on phones. Removed exclusive map styles. Both System and Engineering use one controller with independent state; Engineering's existing visual hooks and timing remain.
