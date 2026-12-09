@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-12-09 — Power figure and spelled-out feet units
+
+- **Request/choice:** Add the owner's supplied 24 horsepower figure as a fourth specification and spell both length units “feet”. Use four columns on wide screens, two on tablets and one on phones so the longer units remain readable. Give units their own normal letter spacing rather than inheriting the large numbers' tight tracking. Remove the November-only attribution from the existing figures note because the owner supplied power in this December update.
+- **Verification/recovery:** The 24 horsepower value is owner-reported, not independently measured. Check exact values/labels, single-line units, responsive bounds and the following chapter link, then build and verify the established live destination. No runtime/dependency/data-flow change. Clean, live recovery base: `7b1c3bed4f2314849858ec5738e2784e94088867`; normal reviewed revert only. Model: GPT-6-based Codex; exact version unavailable.
+
 ## 2026-12-09 — Remove the requested presentation labels and caveats
 
 - **Request/choice:** Remove the named hero/defence labels and fleet/field disclaimer paragraphs, shorten the simulation note and remove “not validated deployments” from Applications. Also remove the defence film's adjacent duplicate AI-generated illustration note. Delete empty elements and their exclusive styles rather than leave blank text blocks; keep the remaining defence label aligned on the right.

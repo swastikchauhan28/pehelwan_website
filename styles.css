@@ -235,11 +235,12 @@ h1,h2,h3,p,figure{margin:0}
 .engineering-list span{color:#63805a;font-size:.7rem;font-weight:850}
 .engineering-list strong{font-size:1rem;letter-spacing:-.03em}
 .engineering-list p{color:var(--muted);font-size:1rem;line-height:1.6}
-.design-figures{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:5rem;padding-top:1.8rem;border-top:1px solid rgba(23,37,27,.3)}
+.design-figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-top:5rem;padding-top:1.8rem;border-top:1px solid rgba(23,37,27,.3)}
 .design-figures>div{display:flex;flex-direction:column;gap:.7rem}
 .design-figures strong{font-size:clamp(2.8rem,5vw,5.8rem);font-weight:600;letter-spacing:-.08em;line-height:1}
-.design-figures small{font-size:.45em}
+.design-figures small{font-size:.45em;letter-spacing:-.02em;white-space:nowrap}
 .design-figures span{font-size:.68rem;font-weight:850;letter-spacing:.14em}
+@media(max-width:1150px){.design-figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .figures-note{margin-top:2rem;color:#60705f;font-size:.78rem;line-height:1.6}
 
 .current-build{background:var(--night-2)}

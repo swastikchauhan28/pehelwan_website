@@ -1,5 +1,11 @@
 # Handover
 
+## 2026-12-09 — 24 horsepower and feet units
+
+- **Done:** Added the owner's 24 horsepower figure to the specification row and changed both “ft” units to “feet”. Four equal desktop columns become two at 1150 px and one at 600 px. Unit letter spacing is independent of the tightly spaced numbers. Removed the November-only date from the existing attribution because power was supplied in this December update. Value is owner-reported; no physical measurement was performed.
+- **Verification:** Fresh site/CSS/media checks passed (44 IDs, 31 references), plus build/release checks (33 output references, seven videos, 24 unchanged legacy files). Exact values/units, targeted credential-pattern and diff-whitespace checks passed. Ignored `python docs/review-design-figures-browser.py`, with `--tablet`, `--small`, `--wide` and `--four-boundary`, passed at 1600/920/390/1920/1151 px: four exact figures, single-line values/units, responsive columns, note/transition spacing, no overflow and System navigation. Inspected wide desktop and phone screenshots; evidence is `docs/review-design-figures-*`.
+- **Release/recovery:** Existing publishing authorization applies. Clean, previously live base `7b1c3bed4f2314849858ec5738e2784e94088867`; normal reviewed revert restores the prior row. Commit/push and live verification follow, with final result in chat/local evidence. No dependency, script, data-flow or hardware-operation change. **Next:** Verify the live row. **Do not touch:** Other sections, media, legacy routes, credentials or DNS.
+
 ## 2026-12-09 — Task-specific autonomy and shorter navigation
 
 - **Done:** Replaced “Building autonomy” with “Task-specific autonomy” in the hero and matched the page/social titles. The hero label is “IDEA — PEHELWAN”, without its number or “The”. Navigation/mobile chapter labels are Idea, Build and System; the footer's System link matches. Chapter IDs, anchors, styles, media and behavior are unchanged.
