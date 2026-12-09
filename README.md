@@ -6,7 +6,7 @@ A responsive, static website for MAMA Agricultural Robotics' developing Pehelwan
 
 Semantic HTML, CSS, and plain JavaScript. There are no runtime packages, API keys, or data store. A dependency-free Node packaging step prepares the production files. The System section pairs scroll-driven text with the animated autonomy architecture concept. The cinematic hero background, cross-domain concept film, road-test video, three technology-concept videos, an owner-supplied depth/navigation simulation, a mission-planning demo screen, and product photographs are local assets. Enquiry links go to MAMA's existing contact page.
 
-The owner-supplied Pehelwan logo appears in the fixed header and footer, with Shanik AG Private Limited credited under the header logo. The footer uses the Pehelwan logo above the company description. The JPEG is kept unchanged in `assets/pehelwan-logo.jpeg`. A vector or transparent source would improve small-size rendering if one becomes available.
+The owner-supplied Pehelwan logo appears in the fixed header and footer, with Shanik AG Private Limited credited under the header logo. The footer uses the Pehelwan logo above the company description. The browser-tab icon uses a self-contained square crop of the same unchanged JPEG at `assets/pehelwan-favicon.svg`; its new filename replaces the cached M icon. A vector or transparent source would improve small-size rendering if one becomes available.
 
 The footer's “About us” link opens the company's existing Our Journey page. “Register system interest” opens its general contact page without a tractor-specific interest query.
 

@@ -1,5 +1,11 @@
 # Decisions
 
+## 2026-12-09 — Pehelwan browser-tab icon
+
+- **Request/choice:** Replace the generic M favicon with a square view of the existing Pehelwan logo. Crop its central figure, orange sun and green field in an SVG wrapper that embeds the unchanged logo JPEG; use a new filename so browsers request the new icon rather than reuse the cached M. The tab label remains the page title.
+- **Reason/trade-off:** The full wide logo would be too small to recognize in a 16-pixel tab. Embedding the existing 180 KB JPEG keeps the exact supplied artwork and makes the SVG self-contained, at a modest one-time icon transfer cost. No new image-generation asset, dependency or runtime script.
+- **Verification/recovery:** Preview at tab scale, check favicon MIME/reference in the production package and live URL after the established main-branch publication. Clean previously live base `549e4c8b8a11d08d6a0acbb091fc02c4ce27579f`; normal reviewed revert only. No visitor data or hardware effect. Model: GPT-6-based Codex; exact version unavailable.
+
 ## 2026-12-09 — Unnumbered section labels and shorter captions
 
 - **Request/choice:** Remove the four named crop-row/mission/application text fragments. Preserve the crop-row film and static-diagram link, removing the now-empty caption line and footnote styling. Remove visible chapter prefixes and matching fleet/milestone decorative numbers; preserve internal chapter data, anchor IDs, list semantics and feature-position readouts. Close the milestone indentation left by its removed counters.

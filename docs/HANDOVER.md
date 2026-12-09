@@ -1,5 +1,11 @@
 # Handover
 
+## 2026-12-09 — Pehelwan browser-tab icon
+
+- **Done:** Replaced the generic M favicon reference with `assets/pehelwan-favicon.svg`, a self-contained square view of the supplied Pehelwan logo's figure, sun and green field. The embedded JPEG matches the existing source byte-for-byte; the header/footer logo and page title remain unchanged. The new icon path avoids browser reuse of the old cached favicon.
+- **Verification:** SVG parsed; embedded image hash matches `assets/pehelwan-logo.jpeg`. Headless Edge rendered the icon at 64 and 16 px, and both previews were inspected under ignored `docs/review-pehelwan-favicon-*`. Production build/release checks passed: 33 local references, seven videos and 24 preserved legacy files. The packaged HTML references `redesign-assets/pehelwan-favicon.svg`. No dependency, data flow or other page behavior changed.
+- **Release/recovery:** Existing publication authorization applies. Previous live revision `549e4c8b8a11d08d6a0acbb091fc02c4ce27579f` is the recovery reference; a normal reviewed revert restores the prior icon. Commit/push and actual live favicon verification follow, with final status in chat/local evidence. **Do not touch:** Other assets, legacy pages, DNS or credentials.
+
 ## 2026-12-09 — Remove the remaining mission-planning note
 
 - **Done:** Removed the requested “This pictured plan…” paragraph and its exclusive style hooks. The mission screenshot, caption and full-size links are unchanged. Runtime change is limited to deleting that note and unused CSS.
