@@ -1,10 +1,11 @@
 # Handover
 
-## 2026-12-09 — Sequential Applications cards (local)
+## 2026-12-09 — Sequential Applications cards (feature branch)
 
 - **Done:** Replaced the two-column Applications grid with a full-width vertical sequence: Defence, Municipal services, Industrial sites, Infrastructure inspection. Kept existing imagery, text, order, dark-green design, CTA and assets. Updated the browser layout expectation and README.
 - **Verification:** Fresh `python scripts/check_site.py` passed (44 IDs, 31 source references, CSS and media valid); `node --check script.js`, `node scripts/build-release.mjs` and `node scripts/check-release.mjs` passed (33 packaged references, seven videos, 24 unchanged legacy files). Targeted Edge Applications checks passed at 1600px and 390px with all images loaded, text in bounds and no horizontal overflow. Inspected ignored `docs/review-applications-media-application-*-1600.png` plus 390px Applications, Defence and Infrastructure captures. `git diff --check` passed on an escalated retry; the first sandboxed build and diff commands lacked worktree permissions. No real-device or screen-reader review.
-- **In progress / next:** Owner review of the local Applications sequence; commit and publish only with specific authorization, then verify the live page.
+- **Release:** The owner requested commit and push. Commit `3eb42a43248c0c002b39dab5384cd06390937ff4` was pushed to `origin/codex/pehelwan-system-redesign` and verified at the remote. `main` remains `cc78b408ab17cc6d1f19d73195a5655859a4fa69`; the live site was not updated by this branch push.
+- **In progress / next:** Owner diff review and a separate decision to publish to `main`; verify the live page after any release.
 - **Broken or risky:** The cards describe potential applications, not deployments. No claims, user data, dependency, new destination, secret, legacy route or machine operation changed. Recovery base is clean `cc78b408ab17cc6d1f19d73195a5655859a4fa69`; revert this scoped layout/check/docs diff if needed. **Do not touch:** Existing media, legacy routes, hosting/DNS, credentials or physical hardware.
 
 ## 2026-12-09 — Uniform dark-green landing page
