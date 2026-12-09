@@ -1,5 +1,11 @@
 # Handover
 
+## 2026-12-09 — Task-specific autonomy and shorter navigation
+
+- **Done:** Replaced “Building autonomy” with “Task-specific autonomy” in the hero and matched the page/social titles. The hero label is “IDEA — PEHELWAN”, without its number or “The”. Navigation/mobile chapter labels are Idea, Build and System; the footer's System link matches. Chapter IDs, anchors, styles, media and behavior are unchanged.
+- **Verification:** Fresh build/release checks passed (33 output references, seven videos, 24 legacy files unchanged), along with exact-copy, credential-pattern and diff-whitespace checks. Ignored `python docs/review-hero-wording-browser.py`, plus `--tablet` and `--small`, passed at 1600/920/390 px: headline bounds/wrapping, exact labels/metadata, Build→System→Idea navigation, active/mobile labels and menu closing. Desktop and phone hero captures were visually inspected; evidence is `docs/review-hero-wording-*`.
+- **Release/recovery:** Existing publishing authorization applies. Clean, previously live base `52df7594860e889cbc69a826f174c965f9fbb129`; a normal reviewed revert restores the copy if needed. Commit/push and actual live verification follow, with final status in chat/local evidence. No new dependency, data path or known issue. **Do not touch:** Unrelated copy, chapter numbers, media, legacy routes, credentials or DNS.
+
 ## 2026-12-09 — Remove requested labels and disclaimer text
 
 - **Done:** Removed the listed hero/defence labels, duplicate defence illustration note, fleet/field disclaimer paragraphs, simulation field-measurement sentence and Applications' “not validated deployments” phrase. Removed empty wrappers and their exclusive CSS; retained the remaining Defence caption's right alignment. Updated the existing field-work assertion for the requested absence and corrected README's label descriptions.
