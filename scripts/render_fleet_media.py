@@ -2,13 +2,18 @@
 
 All routes, detections and fleet states are authored animation data, not real
 perception, planning, telemetry or machine control. Source PNGs are unchanged.
+The original field's baked-in crate is retouched once before a tree is added.
 Run from the project root: python scripts/render_fleet_media.py
 """
 from __future__ import annotations
 
 import math
+import subprocess
+import sys
+import time
 from functools import lru_cache
 from pathlib import Path
+from uuid import uuid4
 
 import cv2
 import numpy as np
@@ -17,17 +22,19 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH, HEIGHT = 1280, 720
 FPS, DURATION = 20, 24
-NAME = "pehelwan-fleet-autonomy-concept"
+NAME = "pehelwan-fleet-tree-utility-refined-concept"
 CREAM = (247, 248, 237)
 LIME = (213, 240, 115)
 CYAN = (129, 221, 227)
 ORANGE = (255, 190, 96)
 MUTED = (194, 210, 192)
 NIGHT = (10, 20, 16)
-MAIN_Y, DETOUR_Y = 382.0, 442.0
+MAIN_Y, DETOUR_Y = 382.0, 444.0
 # Authored pixel bounds in the 1280x720 composition; these are not world units.
 OBSTACLE = (659.0, 349.0, 717.0, 409.0)
 VEHICLE_WIDTH = 118
+TREE_WIDTH = 58
+TREE_CENTER = (688, 379)
 STORY_TIMES = (2.5, 6.6, 8.8, 11.7, 14.2, 16.5, 20.3, 23.5)
 
 
@@ -56,16 +63,35 @@ def smoother(value):
 @lru_cache(maxsize=1)
 def artwork():
     with Image.open(ROOT / "assets/fleet-field-aerial.png") as source:
-        field = source.convert("RGBA").resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
-    with Image.open(ROOT / "assets/pehelwan-overhead-tractor.png") as source:
-        tractor = source.convert("RGBA")
+        field = source.convert("RGB").resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
+    # The prior crate and its shadow are part of the photograph. Blend a clear
+    # patch from the same lane over that bounded area; crop rows remain fixed.
+    soil = np.asarray(field).copy()
+    clear_soil = soil[320:440, 770:890].copy()
+    mask = np.zeros((120, 120), dtype=np.uint8)
+    cv2.ellipse(mask, (60, 60), (57, 57), 0, 0, 360, 255, -1)
+    field = Image.fromarray(cv2.seamlessClone(clear_soil, soil, mask, TREE_CENTER, cv2.NORMAL_CLONE)).convert("RGBA")
+    with Image.open(ROOT / "assets/fleet-tree-overhead.png") as source:
+        tree = source.convert("RGBA")
+        bounds = tree.getchannel("A").point(lambda p: 255 if p > 128 else 0).getbbox()
+        assert bounds is not None, "tree asset has no visible pixels"
+        tree = tree.crop(bounds)
+        tree = tree.resize((TREE_WIDTH, round(tree.height * TREE_WIDTH / tree.width)), Image.Resampling.LANCZOS)
+    assert tree.width <= OBSTACLE[2] - OBSTACLE[0] and tree.height <= OBSTACLE[3] - OBSTACLE[1]
+    tree_x, tree_y = round(TREE_CENTER[0] - tree.width/2), round(TREE_CENTER[1] - tree.height/2)
+    shadow = Image.new("RGBA", tree.size, (23, 33, 19, 0))
+    shadow.putalpha(tree.getchannel("A").filter(ImageFilter.GaussianBlur(4)).point(lambda p: round(p * .45)))
+    field.alpha_composite(shadow, (tree_x + 6, tree_y + 6))
+    field.alpha_composite(tree, (tree_x, tree_y))
+    with Image.open(ROOT / "assets/pehelwan-overhead-red-green-utility.png") as source:
+        vehicle = source.convert("RGBA")
         # Faint alpha specks must not distort the visible vehicle's render scale.
-        bounds = tractor.getchannel("A").point(lambda p: 255 if p > 128 else 0).getbbox()
-        assert bounds is not None, "tractor asset has no visible pixels"
-        tractor = tractor.crop(bounds)
-        tractor = tractor.resize((VEHICLE_WIDTH, round(tractor.height * VEHICLE_WIDTH / tractor.width)),
+        bounds = vehicle.getchannel("A").point(lambda p: 255 if p > 128 else 0).getbbox()
+        assert bounds is not None, "vehicle asset has no visible pixels"
+        vehicle = vehicle.crop(bounds)
+        vehicle = vehicle.resize((VEHICLE_WIDTH, round(vehicle.height * VEHICLE_WIDTH / vehicle.width)),
                                  Image.Resampling.LANCZOS)
-    return field, tractor
+    return field, vehicle
 
 
 def route_y(x):
@@ -149,7 +175,7 @@ def route_overlay(t):
             draw.line((x,y,x+13*dx,y), fill=(*ORANGE,255), width=4)
             draw.line((x,y,x,y+13*dy), fill=(*ORANGE,255), width=4)
         panel(draw, (628, 306, 754, 335), radius=5, outline=(*ORANGE, 180))
-        draw.text((639, 311), "OBJECT: CRATE", font=B[15], fill=(*ORANGE, 255))
+        draw.text((639, 311), "OBJECT: TREE", font=B[15], fill=(*ORANGE, 255))
     # This restrained fan illustrates perception; it is not measured sensor data.
     if 3.7 < t < 8:
         fan = Image.new("RGBA", (WIDTH, HEIGHT))
@@ -167,7 +193,7 @@ def route_overlay(t):
 
 
 @lru_cache(maxsize=500)
-def rotated_tractor(angle_degrees):
+def rotated_vehicle(angle_degrees):
     sprite = artwork()[1].rotate(-angle_degrees, resample=Image.Resampling.BICUBIC, expand=True)
     shadow = Image.new("RGBA", (sprite.width+16, sprite.height+16))
     mask = Image.new("L", shadow.size)
@@ -177,7 +203,7 @@ def rotated_tractor(angle_degrees):
 
 
 def draw_vehicle(image, name, x, y, heading, color, t):
-    sprite, shadow = rotated_tractor(round(math.degrees(heading), 1))
+    sprite, shadow = rotated_vehicle(round(math.degrees(heading), 1))
     image.alpha_composite(shadow, (round(x-shadow.width/2-3), round(y-shadow.height/2+5)))
     if name != "A01" or t < 7.2 or t > 10.1:
         # Deterministic low-opacity dust adds motion texture, not terrain physics.
@@ -268,23 +294,28 @@ def verify_geometry():
     print("Geometry: 2,401 timeline samples; 3 machines in scene; A01 clears obstacle + 5px and rejoins")
 
 
-def render_stills():
-    poster = ROOT / "assets" / f"{NAME}-poster.webp"
+def render_stills(poster):
     render(15.7).save(poster,"WEBP",quality=92,method=6)
     storyboard = Image.new("RGB",(1280,1440),NIGHT)
     for index,time in enumerate(STORY_TIMES):
         frame = render(time).resize((640,360),Image.Resampling.LANCZOS)
         storyboard.paste(frame,((index%2)*640,(index//2)*360))
-    storyboard.save(ROOT/"docs"/"review-realistic-fleet-storyboard.png")
-    print(f"{poster.name}: {poster.stat().st_size} bytes; eight-frame storyboard saved")
+    storyboard.save(ROOT/"docs"/"review-fleet-tree-utility-storyboard.png")
+    print(f"{NAME}-poster.webp: {poster.stat().st_size} bytes; eight-frame storyboard saved")
 
 
-def main():
-    verify_geometry()
-    render_stills()
-    output = ROOT / "assets" / f"{NAME}.webm"
-    poster = ROOT / "assets" / f"{NAME}-poster.webp"
-    writer = cv2.VideoWriter(str(output),cv2.VideoWriter_fourcc(*"VP80"),FPS,(WIDTH,HEIGHT))
+def staged_paths(nonce):
+    if len(nonce) != 32 or any(char not in "0123456789abcdef" for char in nonce):
+        raise ValueError("Invalid render nonce")
+    staged_output = ROOT / "assets" / f"{NAME}-{nonce}.webm"
+    staged_poster = ROOT / "assets" / f"{NAME}-poster-{nonce}.webp"
+    return staged_output, staged_poster
+
+
+def render_worker(nonce):
+    staged_output, staged_poster = staged_paths(nonce)
+    render_stills(staged_poster)
+    writer = cv2.VideoWriter(str(staged_output),cv2.VideoWriter_fourcc(*"VP80"),FPS,(WIDTH,HEIGHT))
     if not writer.isOpened():
         raise RuntimeError("VP8 encoder unavailable")
     try:
@@ -293,30 +324,63 @@ def main():
             writer.write(cv2.cvtColor(np.asarray(frame),cv2.COLOR_RGB2BGR))
     finally:
         writer.release()
-    capture = cv2.VideoCapture(str(output))
+    capture = cv2.VideoCapture(str(staged_output))
     assert capture.isOpened(), "encoded video cannot be opened"
     assert abs(capture.get(cv2.CAP_PROP_FPS)-FPS) < .01
     count = 0
     decoded_storyboard = Image.new("RGB", (1280,1440), NIGHT)
     story_indices = {round(t*FPS): i for i,t in enumerate(STORY_TIMES)}
-    while True:
-        okay, frame = capture.read()
-        if not okay:
-            break
-        assert frame.shape[:2] == (HEIGHT,WIDTH)
-        if count in story_indices:
-            i = story_indices[count]
-            still = Image.fromarray(cv2.cvtColor(frame,cv2.COLOR_BGR2RGB)).resize((640,360),Image.Resampling.LANCZOS)
-            decoded_storyboard.paste(still,((i%2)*640,(i//2)*360))
-        count += 1
-    capture.release()
+    try:
+        while True:
+            okay, frame = capture.read()
+            if not okay:
+                break
+            assert frame.shape[:2] == (HEIGHT,WIDTH)
+            if count in story_indices:
+                i = story_indices[count]
+                still = Image.fromarray(cv2.cvtColor(frame,cv2.COLOR_BGR2RGB)).resize((640,360),Image.Resampling.LANCZOS)
+                decoded_storyboard.paste(still,((i%2)*640,(i//2)*360))
+            count += 1
+    finally:
+        capture.release()
     assert count == FPS*DURATION, f"Expected {FPS*DURATION} frames, decoded {count}"
     # Final review evidence shows the encoded video, not only source renders.
-    decoded_storyboard.save(ROOT/"docs"/"review-realistic-fleet-storyboard.png")
-    with Image.open(poster) as check:
+    decoded_storyboard.save(ROOT/"docs"/"review-fleet-tree-utility-storyboard.png")
+    with Image.open(staged_poster) as check:
         check.verify()
-    print(f"{output.name}: {WIDTH}x{HEIGHT}, {FPS} fps, {count} frames, {DURATION}s, {output.stat().st_size} bytes")
+    print(f"Validated staged film: {WIDTH}x{HEIGHT}, {FPS} fps, {count} frames, {DURATION}s", flush=True)
+
+
+def main():
+    verify_geometry()
+    output = ROOT / "assets" / f"{NAME}.webm"
+    poster = ROOT / "assets" / f"{NAME}-poster.webp"
+    nonce = uuid4().hex
+    staged_output, staged_poster = staged_paths(nonce)
+    try:
+        # Keep encoder/decoder handles in a child process so Windows can close
+        # them before the validated pair replaces an older local render.
+        subprocess.run([sys.executable, str(Path(__file__).resolve()), "--worker", nonce], check=True)
+    except Exception:
+        staged_output.unlink(missing_ok=True)
+        staged_poster.unlink(missing_ok=True)
+        raise
+    for attempt in range(12):
+        try:
+            staged_output.replace(output)
+            break
+        except PermissionError as exc:
+            if attempt == 11:
+                raise RuntimeError(f"Close local previews; validated media retained at {staged_output} and {staged_poster}") from exc
+            time.sleep(.5)
+    staged_poster.replace(poster)
+    print(f"{output.name}: {WIDTH}x{HEIGHT}, {FPS} fps, {FPS*DURATION} frames, {DURATION}s, {output.stat().st_size} bytes")
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == "--worker":
+        render_worker(sys.argv[2])
+    elif len(sys.argv) == 1:
+        main()
+    else:
+        raise SystemExit("Usage: python scripts/render_fleet_media.py")

@@ -82,7 +82,7 @@ def main() -> None:
     media_specs = (
         ("pehelwan-system-concept", 960, 540, 140),
         ("pehelwan-vision-concept", 960, 540, 140),
-        ("pehelwan-fleet-autonomy-concept", 1280, 720, 480),
+        ("pehelwan-fleet-tree-utility-refined-concept", 1280, 720, 480),
         ("pehelwan-depth-navigation-simulation-145647", 840, 380, 1382),
     )
     for name, width, height, expected_frames in media_specs:
