@@ -1,5 +1,17 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-10 — Refined hero acronym line (local)
+
+The owner refined the hero eyebrow to `MAMA / Modular Autonomy for Mobile Assets`. Only the text and its hero-specific uppercase transform changed. Phone and desktop captures show the supplied casing and no overflow; source and package checks passed. The prior local registration-notice removal is included in the same feature-branch candidate. The owner authorized commit and push of these edits; main/live publication remains separate. A reviewed revert restores the earlier hero label. No new data path, dependency, credential or machine action.
+
+## 2026-12-10 — Hero identity line (local)
+
+The homepage eyebrow now reads `MAMA Modular Autonomy for Mobile Assets` in the established hero style. This is copy only; no dependency, data path, configuration, media or machine-control behavior changed. Fresh source and packaged-release checks passed. The 1600 px and 390 px hero captures show the line fitting with no overflow. The edit shares the branch with the earlier uncommitted form-notice removal, so review both before any release. No commit, push or live publication is authorized by this wording request.
+
+## 2026-12-10 — Inline registration notice removal (local)
+
+The owner asked to remove the sentence beneath the registration fields that named FormSubmit, the recipient and 30-day retention. The paragraph and its `aria-describedby` reference were removed; the no-JavaScript notice remains. The actual form still posts name, email, optional organization and use-case text through FormSubmit to `updates@mamaapp.live`. This change reduces visitor disclosure at submission, while the existing phone fallback remains. Fresh site/media, JavaScript syntax, 390 px browser form and packaged-release checks passed; the mobile capture shows no leftover blank notice row. No provider call was made for this copy-only edit. The change is uncommitted and not live. Recovery is a reviewed revert to the pushed feature commit `d8f165d`; no migration or new runtime dependency.
+
 ## 2026-12-10 — Registration recipient correction (local)
 
 The public `pehelwan.live` page and script are serving the form from main `42e7dba`, but the owner showed a failed submission and does not control the configured `info@mamaapp.live` inbox. Read-only FormSubmit preflight allowed the site origin, so a CORS preflight block is not observed; the exact failed POST response was not captured. FormSubmit documents that a new receiving inbox requires activation. The owner explicitly chose `updates@mamaapp.live` as an accessible replacement. The proposed package changes only the destination and disclosure, the matching checks, and the error message for an activation-specific provider response. Names, email addresses, optional organizations and use-case text still go to FormSubmit over HTTPS; site code stores none of them. The same field bounds, 15-second timeout, explicit success comparison, honeypot and phone fallback remain. The new address appears in public source until a provider-issued opaque link is available.
