@@ -59,7 +59,11 @@ def main() -> None:
     page.feed((ROOT / "index.html").read_text(encoding="utf-8"))
     assert len(page.ids) == len(set(page.ids)), "duplicate HTML ids"
     assert all(anchor in page.ids for anchor in page.anchors), "missing section anchor"
-    assert all((ROOT / path).is_file() for path in page.files), "missing local file"
+    assert all(
+        (ROOT / path.lstrip("/")).is_file() or
+        (ROOT / "public" / path.lstrip("/")).is_file()
+        for path in page.files
+    ), "missing local file"
     assert len(page.videos) == 7, "expected hero, new domain film, three concepts, depth simulation and road test"
     assert page.story_chapters == ["01", "02", "03", "04", "05", "06"], "story chapters must follow the product journey"
     with Image.open(ROOT / "assets/pehelwan-rover-yard.png") as rover_image:

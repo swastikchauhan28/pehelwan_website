@@ -33,7 +33,12 @@ assert(html.includes('rel="icon" href="redesign-assets/pehelwan-dark-badge-2026.
 assert((html.match(/src="redesign-assets\/pehelwan-dark-badge-2026\.png"/g) || []).length === 2, 'Header and footer must use the dark badge');
 assert(!html.includes('class="brand-credit"') && html.includes('aria-label="Pehelwan, back to top"'), 'Header company credit remains');
 assert(!html.includes('pehelwan-circular-mark-2026.png') && !html.includes('pehelwan-mark-2026.jpeg') && !html.includes('pehelwan-logo.jpeg') && !html.includes('pehelwan-favicon.svg'), 'Old logo remains visible');
-assert(html.includes('https://pehelwan.live/redesign-assets/pehelwan-rover-yard.png'), 'Wrong social image');
+assert(html.includes('https://pehelwan.live/redesign-assets/pehelwan-farm-utility-vehicle.png'), 'Wrong social image');
+assert(html.includes('href="/privacy.html"') && html.includes('href="/terms.html"'), 'Footer legal links missing');
+for (const name of ['privacy.html', 'terms.html']) {
+  const legalPage = await readFile(join(output, name), 'utf8');
+  assert(legalPage.includes('Shanik AG Private Limited') && legalPage.includes('href="/"'), `Incomplete legal page: ${name}`);
+}
 assert.equal((html.match(/<video\b/g) || []).length, 7, 'Missing video');
 assert.deepEqual(await readFile(join(output, 'script.js')), await readFile(join(root, 'script.js')));
 
