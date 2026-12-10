@@ -465,7 +465,7 @@ try:
         if WIDTH<=1150: assert evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded')")=='false'
         snap('discuss')
         form=evaluate("(()=>{const e=document.querySelector('#interest-form');const button=e.querySelector('button[type=submit]');return {action:e.action,method:e.method,enabled:!button.disabled,required:[...e.querySelectorAll('[required]')].map(input=>input.name),privacy:!!document.querySelector('#interest-privacy'),overflow:document.documentElement.scrollWidth>innerWidth}})()")
-        assert form=={'action':'https://formsubmit.co/ajax/info@mamaapp.live','method':'post','enabled':True,'required':['name','email','use_case'],'privacy':True,'overflow':False},form
+        assert form=={'action':'https://formsubmit.co/ajax/updates@mamaapp.live','method':'post','enabled':True,'required':['name','email','use_case'],'privacy':True,'overflow':False},form
         assert not evaluate("document.querySelector('#interest-form').checkValidity()"),'empty form unexpectedly valid'
         evaluate(f'{move}("interest-form")')
         snap('interest-form')
@@ -476,11 +476,20 @@ try:
         time.sleep(.3)
         success=evaluate("({state:document.querySelector('#interest-feedback').dataset.state,text:document.querySelector('#interest-feedback').textContent,enabled:!document.querySelector('#interest-form button[type=submit]').disabled,cleared:document.querySelector('#interest-name').value==='',calls:window.__interestCalls})")
         assert success['state']=='success' and success['enabled'] and success['cleared'] and len(success['calls'])==1,success
-        assert success['calls'][0]=={'url':'https://formsubmit.co/ajax/info@mamaapp.live','body':{'_subject':'Pehelwan system interest','_honey':'','name':'Test Visitor','email':'visitor@example.test','organization':'Test Organization','use_case':'A controlled site-check use case.'},'method':'POST','accept':'application/json'},success
+        assert success['calls'][0]=={'url':'https://formsubmit.co/ajax/updates@mamaapp.live','body':{'_subject':'Pehelwan system interest','_honey':'','name':'Test Visitor','email':'visitor@example.test','organization':'Test Organization','use_case':'A controlled site-check use case.'},'method':'POST','accept':'application/json'},success
         evaluate("""(()=>{window.fetch=async()=>({ok:true,json:async()=>({success:'false'})});const e=document.querySelector('#interest-form');e.querySelector('[name=name]').value='Test Visitor';e.querySelector('[name=email]').value='visitor@example.test';e.querySelector('[name=use_case]').value='A controlled site-check use case.';e.requestSubmit()})()""")
         time.sleep(.3)
         failed=evaluate("({state:document.querySelector('#interest-feedback').dataset.state,enabled:!document.querySelector('#interest-form button[type=submit]').disabled,preserved:document.querySelector('#interest-name').value==='Test Visitor',phone:!!document.querySelector('#discuss a[href^=\"tel:\"]')})")
         assert failed=={'state':'error','enabled':True,'preserved':True,'phone':True},failed
+        evaluate("""(()=>{window.fetch=async()=>({ok:true,json:async()=>({success:'false',message:'This form needs Activation. An email with an Activate Form link was sent.'})});document.querySelector('#interest-form').requestSubmit()})()""")
+        time.sleep(.3)
+        activation=evaluate("({state:document.querySelector('#interest-feedback').dataset.state,text:document.querySelector('#interest-feedback').textContent,enabled:!document.querySelector('#interest-form button[type=submit]').disabled,preserved:document.querySelector('#interest-name').value==='Test Visitor'})")
+        assert activation['state']=='activation' and 'activated' in activation['text'] and activation['enabled'] and activation['preserved'],activation
+        snap('activation')
+        evaluate("""(()=>{window.fetch=async()=>{throw new Error('controlled network failure')};document.querySelector('#interest-form').requestSubmit()})()""")
+        time.sleep(.3)
+        offline=evaluate("({state:document.querySelector('#interest-feedback').dataset.state,enabled:!document.querySelector('#interest-form button[type=submit]').disabled,preserved:document.querySelector('#interest-name').value==='Test Visitor',phone:!!document.querySelector('#discuss a[href^=\"tel:\"]')})")
+        assert offline=={'state':'error','enabled':True,'preserved':True,'phone':True},offline
         send('Emulation.setScriptExecutionDisabled',{'value':True})
         send('Page.reload')
         for _ in range(100):
