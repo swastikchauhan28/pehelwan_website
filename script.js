@@ -406,3 +406,46 @@ if (autoVideos.length && 'IntersectionObserver' in window) {
     });
   });
 }
+
+// Keep the registration response on this page; the approved service delivers the message.
+const interestForm = document.querySelector('#interest-form');
+if (interestForm) {
+  const submitButton = interestForm.querySelector('button[type="submit"]');
+  const feedback = interestForm.querySelector('#interest-feedback');
+  let sending = false;
+  submitButton.disabled = false;
+
+  interestForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    sending = true;
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+    feedback.textContent = '';
+    feedback.dataset.state = '';
+
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(interestForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(interestForm))),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== 'true')) throw new Error('Registration delivery was not accepted');
+      interestForm.reset();
+      feedback.dataset.state = 'success';
+      feedback.textContent = 'Thanks. Your interest has been submitted.';
+    } catch {
+      feedback.dataset.state = 'error';
+      feedback.textContent = 'We could not send this right now. Please try again or call us below.';
+    } finally {
+      window.clearTimeout(timeout);
+      sending = false;
+      submitButton.disabled = false;
+      submitButton.textContent = 'Register interest';
+    }
+  });
+}

@@ -10,7 +10,8 @@ SYSTEM='--system' in sys.argv
 APPLICATIONS='--applications' in sys.argv
 FLEET='--fleet' in sys.argv
 FIELD_VISUALS='--field-visuals' in sys.argv
-REVIEW_PREFIX='review-fleet-tree-browser' if FLEET else 'review-field-visuals' if FIELD_VISUALS else 'review-applications-media' if APPLICATIONS else 'review-system-story' if SYSTEM else 'review-engineering-single' if ENGINEERING else 'review-rover-type'
+SITE_INFO='--site-info' in sys.argv
+REVIEW_PREFIX='review-site-info' if SITE_INFO else 'review-fleet-tree-browser' if FLEET else 'review-field-visuals' if FIELD_VISUALS else 'review-applications-media' if APPLICATIONS else 'review-system-story' if SYSTEM else 'review-engineering-single' if ENGINEERING else 'review-rover-type'
 WIDTH=390 if '--small' in sys.argv else 920 if '--tablet' in sys.argv else 500 if '--mobile' in sys.argv else 1600
 HEIGHT=600 if '--short' in sys.argv else 1000
 HEIGHT_SUFFIX='-short' if '--short' in sys.argv else ''
@@ -444,9 +445,52 @@ try:
         evaluate(f'{move}("field-work")')
         snap('javascript-off')
         results.append({'field_visuals':'three distinct SVG task scenes','layout':'three columns' if WIDTH>1150 else 'scene beside copy' if WIDTH>600 else 'stacked','scenes':field_states,'offscreen_motion':'paused','javascript_off':'static illustrations and text readable'})
+    if SITE_INFO:
+        expected_links={'.nav-cta':'#discuss','.status-copy .button':'#discuss','.footer-links a[href="#about"]':'#about','.footer-links a[href="#discuss"]':'#discuss'}
+        for selector,href in expected_links.items():
+            assert evaluate(f'document.querySelector({json.dumps(selector)}).getAttribute("href")')==href,(selector,href)
+        evaluate('document.querySelector(\'.footer-links a[href="#about"]\').click()')
+        time.sleep(.4)
+        assert evaluate('location.hash')=='#about'
+        about=evaluate("(()=>{const e=document.querySelector('#about');const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,header:document.querySelector('.site-header').getBoundingClientRect().height,overflow:document.documentElement.scrollWidth>innerWidth,text:e.innerText}})()")
+        assert about['top']>=about['header']-2 and about['top']<about['header']+50 and not about['overflow'],about
+        snap('about')
+        if WIDTH<=1150: evaluate("document.querySelector('.menu-toggle').click()")
+        evaluate("document.querySelector('.nav-cta').click()")
+        time.sleep(.4)
+        assert evaluate('location.hash')=='#discuss'
+        discuss=evaluate("(()=>{const e=document.querySelector('#discuss');const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,header:document.querySelector('.site-header').getBoundingClientRect().height,overflow:document.documentElement.scrollWidth>innerWidth,text:e.innerText,calls:[...e.querySelectorAll('a[href^=\"tel:\"]')].map(a=>a.getAttribute('href'))}})()")
+        assert discuss['top']>=discuss['header']-2 and discuss['top']<discuss['header']+50 and not discuss['overflow'],discuss
+        assert discuss['calls']==['tel:+919322418319','tel:+919834512803'],discuss
+        if WIDTH<=1150: assert evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded')")=='false'
+        snap('discuss')
+        form=evaluate("(()=>{const e=document.querySelector('#interest-form');const button=e.querySelector('button[type=submit]');return {action:e.action,method:e.method,enabled:!button.disabled,required:[...e.querySelectorAll('[required]')].map(input=>input.name),privacy:!!document.querySelector('#interest-privacy'),overflow:document.documentElement.scrollWidth>innerWidth}})()")
+        assert form=={'action':'https://formsubmit.co/ajax/info@mamaapp.live','method':'post','enabled':True,'required':['name','email','use_case'],'privacy':True,'overflow':False},form
+        assert not evaluate("document.querySelector('#interest-form').checkValidity()"),'empty form unexpectedly valid'
+        evaluate(f'{move}("interest-form")')
+        snap('interest-form')
+        evaluate("document.querySelector('#interest-form button[type=submit]').scrollIntoView({block:'center',behavior:'instant'})")
+        snap('interest-submit')
+        # Mock fetch inside the page: never send the controlled fixture to the real provider.
+        evaluate("""(()=>{window.__interestCalls=[];window.fetch=async(url,options)=>{window.__interestCalls.push({url,body:JSON.parse(options.body),method:options.method,accept:options.headers.Accept});return {ok:true,json:async()=>({success:'true'})}};const e=document.querySelector('#interest-form');e.querySelector('[name=name]').value='Test Visitor';e.querySelector('[name=email]').value='visitor@example.test';e.querySelector('[name=organization]').value='Test Organization';e.querySelector('[name=use_case]').value='A controlled site-check use case.';e.requestSubmit()})()""")
+        time.sleep(.3)
+        success=evaluate("({state:document.querySelector('#interest-feedback').dataset.state,text:document.querySelector('#interest-feedback').textContent,enabled:!document.querySelector('#interest-form button[type=submit]').disabled,cleared:document.querySelector('#interest-name').value==='',calls:window.__interestCalls})")
+        assert success['state']=='success' and success['enabled'] and success['cleared'] and len(success['calls'])==1,success
+        assert success['calls'][0]=={'url':'https://formsubmit.co/ajax/info@mamaapp.live','body':{'_subject':'Pehelwan system interest','_honey':'','name':'Test Visitor','email':'visitor@example.test','organization':'Test Organization','use_case':'A controlled site-check use case.'},'method':'POST','accept':'application/json'},success
+        evaluate("""(()=>{window.fetch=async()=>({ok:true,json:async()=>({success:'false'})});const e=document.querySelector('#interest-form');e.querySelector('[name=name]').value='Test Visitor';e.querySelector('[name=email]').value='visitor@example.test';e.querySelector('[name=use_case]').value='A controlled site-check use case.';e.requestSubmit()})()""")
+        time.sleep(.3)
+        failed=evaluate("({state:document.querySelector('#interest-feedback').dataset.state,enabled:!document.querySelector('#interest-form button[type=submit]').disabled,preserved:document.querySelector('#interest-name').value==='Test Visitor',phone:!!document.querySelector('#discuss a[href^=\"tel:\"]')})")
+        assert failed=={'state':'error','enabled':True,'preserved':True,'phone':True},failed
+        send('Emulation.setScriptExecutionDisabled',{'value':True})
+        send('Page.reload')
+        for _ in range(100):
+            if evaluate("document.readyState==='complete'&&!document.documentElement.classList.contains('js')"): break
+            time.sleep(.1)
+        assert evaluate("document.querySelector('#interest-form button[type=submit]').disabled && document.querySelectorAll('#discuss a[href^=\"tel:\"]').length===2"),'No-JavaScript contact fallback missing'
+        results.append({'internal_info':{'about':about,'discuss':discuss}})
     dest=ROOT/'docs'/(f'{REVIEW_PREFIX}-checks-{WIDTH}'+HEIGHT_SUFFIX+('-reduced' if REDUCED else '')+'.json')
     dest.write_text(json.dumps(results,indent=2),encoding='utf-8')
-    print('PASS',WIDTH,'height',HEIGHT,'reduced',REDUCED,'chapters',[r['chapter'] for r in results if 'chapter' in r],'overflow false','engineering',ENGINEERING,'system',SYSTEM,'applications',APPLICATIONS,'field_visuals',FIELD_VISUALS,flush=True)
+    print('PASS',WIDTH,'height',HEIGHT,'reduced',REDUCED,'chapters',[r['chapter'] for r in results if 'chapter' in r],'overflow false','engineering',ENGINEERING,'system',SYSTEM,'applications',APPLICATIONS,'field_visuals',FIELD_VISUALS,'site_info',SITE_INFO,flush=True)
 
 finally:
     if ws: ws.close()
