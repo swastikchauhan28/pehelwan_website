@@ -1,5 +1,9 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-10 — Hero status sentence removal (local)
+
+The owner asked to remove the prototype/integration sentence beneath the hero CTAs. Only that paragraph was removed; the What Comes Next section still describes integration and field testing. Source/media, 390 px and 1600 px visual, static build and packaged-reference checks passed; the hero captures show no gap or overflow. No visitor data, dependency, credential or physical-machine change. The owner authorized a feature-branch commit and push; main/live publication remains separate. A normal reviewed revert restores the sentence. Separately, current live HTML references the new JPEG logo in all three homepage locations, its asset returns HTTP 200, and a fresh live-browser capture visibly shows the new header mark. The reason the older screenshot showed the previous mark was not proven.
+
 ## 2026-12-10 — Supplied JPEG logo (local)
 
 The newly attached square JPEG replaces the earlier illustrated logo in the homepage header, footer and favicon link. It is copied byte-for-byte into `assets/pehelwan-mark-2026.jpeg` (SHA-256 `915addd7c614c84fa92dd615c2f0987a3c8de84b6319ff54c356e855c1f481aa`, 665,393 bytes). The temporary PNG from the interrupted earlier attempt was removed; historical assets remain for rollback. The logo is displayed with a centered crop in the existing compact boxes, preserving the company credit and navigation semantics. Desktop and phone previews show the complete mark; source/media and static package checks passed. The packaged favicon reference is correct, but the final tiny browser-tab appearance still warrants visual review. No visitor data path, dependency, credential or hardware command changes. The owner authorized commit and push to the feature branch; main/live publication remains separate. A reviewed revert restores the old logo references and sizing.
