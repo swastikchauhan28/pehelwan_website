@@ -8,8 +8,9 @@ ROOT=Path.cwd()
 ENGINEERING='--engineering' in sys.argv
 SYSTEM='--system' in sys.argv
 APPLICATIONS='--applications' in sys.argv
+FLEET='--fleet' in sys.argv
 FIELD_VISUALS='--field-visuals' in sys.argv
-REVIEW_PREFIX='review-field-visuals' if FIELD_VISUALS else 'review-applications-media' if APPLICATIONS else 'review-system-story' if SYSTEM else 'review-engineering-single' if ENGINEERING else 'review-rover-type'
+REVIEW_PREFIX='review-fleet-tree-browser' if FLEET else 'review-field-visuals' if FIELD_VISUALS else 'review-applications-media' if APPLICATIONS else 'review-system-story' if SYSTEM else 'review-engineering-single' if ENGINEERING else 'review-rover-type'
 WIDTH=390 if '--small' in sys.argv else 920 if '--tablet' in sys.argv else 500 if '--mobile' in sys.argv else 1600
 HEIGHT=600 if '--short' in sys.argv else 1000
 HEIGHT_SUFFIX='-short' if '--short' in sys.argv else ''
@@ -119,6 +120,28 @@ try:
         assert max(card['width'] for card in cards)-min(card['width'] for card in cards)<2,cards
         assert max(card['left'] for card in cards)-min(card['left'] for card in cards)<2,cards
         results.append({'applications':application_names,'layout':'stacked','backgrounds':application_media,'text_bounds':'passed'})
+    if FLEET:
+        media=evaluate("(()=>{const v=document.querySelector('#fleet-autonomy video');return {source:v.querySelector('source').getAttribute('src'),poster:v.getAttribute('poster'),still:document.querySelector('#fleet-autonomy .technology-still').getAttribute('href'),auto:v.classList.contains('auto-video'),muted:v.muted,loop:v.loop,inline:v.playsInline,controls:v.controls}})()")
+        assert media['source']=='assets/pehelwan-fleet-tree-utility-refined-concept.webm',media
+        assert media['poster']==media['still']=='assets/pehelwan-fleet-tree-utility-refined-concept-poster.webp',media
+        assert media['auto'] and media['muted'] and media['loop'] and media['inline'] and not media['controls'],media
+        evaluate("(()=>{const v=document.querySelector('#fleet-autonomy video');const h=document.querySelector('.site-header').getBoundingClientRect().height;window.scrollTo({top:scrollY+v.getBoundingClientRect().top-h-12,behavior:'instant'})})()")
+        state=None
+        for _ in range(40):
+            time.sleep(.25)
+            state=evaluate("(()=>{const v=document.querySelector('#fleet-autonomy video');return {paused:v.paused,time:v.currentTime,readyState:v.readyState,width:v.videoWidth,height:v.videoHeight,bounds:v.getBoundingClientRect().toJSON(),overflow:document.documentElement.scrollWidth>innerWidth}})()")
+            if (REDUCED and state['paused']) or (state['readyState']>=2 and not state['paused'] and state['time']>.03):
+                break
+        assert not state['overflow'] and state['bounds']['left']>=-1 and state['bounds']['right']<=WIDTH+1,state
+        if REDUCED:
+            assert state['paused'] and state['time']==0,state
+        else:
+            assert state['readyState']>=2 and (state['width'],state['height'])==(1280,720),state
+            assert not state['paused'] and state['time']>.03,state
+            time.sleep(.6)
+            assert evaluate("document.querySelector('#fleet-autonomy video').currentTime")>state['time'],'fleet video stalled'
+        snap('fleet')
+        results.append({'fleet_video':media,'playback':'paused poster' if REDUCED else 'playing','viewport':WIDTH})
     if SYSTEM:
         architecture_source='source[src="assets/pehelwan-system-concept.webm"]'
         vision_source='source[src="assets/pehelwan-vision-concept.webm"]'
