@@ -1,5 +1,11 @@
 # Handover
 
+## 2026-12-10 — New JPEG Pehelwan logo (local)
+
+- **Done:** The owner supplied `Pehelwan_Tractor_Logo.jpeg`, superseding the earlier extensionless PNG before publication. Copied the JPEG unchanged as `assets/pehelwan-mark-2026.jpeg` and updated the header, footer and favicon references. Kept the company credit and link names, used the existing compact image boxes with centered cropping, and retained old logo assets for recovery. Removed only the temporary untracked PNG from the earlier attempt.
+- **Verification:** Source and copied JPEG SHA-256 hashes match (`915addd7c614c84fa92dd615c2f0987a3c8de84b6319ff54c356e855c1f481aa`). Fresh `python scripts/check_site.py` passed (55 IDs, 31 references, valid CSS/media); desktop 1600×1000 and phone 390×600 browser checks passed with no overflow. Inspected the phone header and desktop footer previews: the mark is complete. `node scripts/build-release.mjs` and `node scripts/check-release.mjs` passed (33 packaged references, seven videos, 24 legacy files unchanged). The favicon URL is packaged, but its tiny tab rendering was not directly inspected.
+- **Next / risk:** Full diff and changed-file list were reviewed; no unrelated runtime edit, new destination or credential appeared. The 665 KB JPEG is cached but still adds initial transfer cost. The owner authorized a feature-branch commit and push of this logo change; main/live publication remains separate. **Do not touch:** Older recovery logo assets, other media, hosting, secrets or physical hardware.
+
 ## 2026-12-10 — Refined MAMA hero line (local)
 
 - **Done:** Replaced the preliminary hero wording with `MAMA / Modular Autonomy for Mobile Assets` and disabled uppercase transformation for this eyebrow only, so the full form reads in the supplied title case. Preserved the separate uncommitted registration-notice removal.

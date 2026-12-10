@@ -1,5 +1,9 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-10 — Supplied JPEG logo (local)
+
+The newly attached square JPEG replaces the earlier illustrated logo in the homepage header, footer and favicon link. It is copied byte-for-byte into `assets/pehelwan-mark-2026.jpeg` (SHA-256 `915addd7c614c84fa92dd615c2f0987a3c8de84b6319ff54c356e855c1f481aa`, 665,393 bytes). The temporary PNG from the interrupted earlier attempt was removed; historical assets remain for rollback. The logo is displayed with a centered crop in the existing compact boxes, preserving the company credit and navigation semantics. Desktop and phone previews show the complete mark; source/media and static package checks passed. The packaged favicon reference is correct, but the final tiny browser-tab appearance still warrants visual review. No visitor data path, dependency, credential or hardware command changes. The owner authorized commit and push to the feature branch; main/live publication remains separate. A reviewed revert restores the old logo references and sizing.
+
 ## 2026-12-10 — Refined hero acronym line (local)
 
 The owner refined the hero eyebrow to `MAMA / Modular Autonomy for Mobile Assets`. Only the text and its hero-specific uppercase transform changed. Phone and desktop captures show the supplied casing and no overflow; source and package checks passed. The prior local registration-notice removal is included in the same feature-branch candidate. The owner authorized commit and push of these edits; main/live publication remains separate. A reviewed revert restores the earlier hero label. No new data path, dependency, credential or machine action.
