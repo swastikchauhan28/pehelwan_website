@@ -1,5 +1,11 @@
 # Handover
 
+## 2026-12-10 — Requested homepage copy removals (release candidate)
+
+- **Done:** Isolated the four requested removals on current main (`c7f8746`): the hero autonomy sentence, road-demo note, design-figure note and `/ CONCEPT ONLY` suffix in the System caption. The road video still carries its `SHOWN AT HALF SPEED` label; other System and Technology copy identifies planned or developing functions. The separate unfinished hero-video work remains in its original checkout and is excluded from this release.
+- **Verification / next:** Fresh `python scripts/check_site.py`, `node --check script.js`, `node scripts/check_video_behavior.cjs`, `node scripts/build-release.mjs` and `node scripts/check-release.mjs` passed: 44 IDs, 31 source/33 package references, seven videos and 24 unchanged legacy files. Desktop `--system` and 390 px browser story checks passed without overflow; inspected the System desktop and road-demo phone captures. The four strings are absent from `index.html`. Full four-file diff and `git diff --check` passed assistant review; targeted credential-pattern scan found no match. Check the public site after any authorized main push. No dependency, new destination, visitor data, schema or machine command. No owner code-diff review or own-word release explanation is documented for this candidate; do not infer those from the push request.
+- **Broken or risky:** Less qualification appears beside the film and design figures; this copy removal does not prove autonomous operation or final specifications. Rollback is a normal reviewed revert to `c7f8746`; no data migration. **Do not touch:** Pending hero video, legacy routes, media originals, hosting/DNS, secrets or physical hardware.
+
 ## 2026-12-10 — Tree and new vehicle in fleet concept film (local)
 
 - **Done:** Re-rendered the Technology fleet film with a small overhead tree where the crate was and three copies of an overhead red-and-green utility vehicle based on the owner's supplied image. Updated the object label, accessible video description, static poster and versioned media paths. The original field, tractor sprite and film remain unchanged for recovery. Source artwork and generation prompts are in `docs/REALISTIC-FLEET-ASSETS.md`.
