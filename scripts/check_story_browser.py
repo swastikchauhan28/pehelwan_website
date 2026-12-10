@@ -59,7 +59,8 @@ try:
         png=base64.b64decode(send('Page.captureScreenshot',{'format':'png','captureBeyondViewport':False})['data'])
         (ROOT/'docs'/(f'{REVIEW_PREFIX}-{label}-{WIDTH}'+HEIGHT_SUFFIX+('-reduced' if REDUCED else '')+'.png')).write_bytes(png)
     move="""((id)=>{document.documentElement.style.scrollBehavior='auto';const el=document.getElementById(id);const h=document.querySelector('.site-header').getBoundingClientRect().height;window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-h-12);})"""
-    for target,expected in [('vision','01'),('domain-film','01'),('mission-bridge','01'),('current-build','02'),('engineering','02'),('system','03'),('technology','04'),('fleet-autonomy','04'),('field-work','05'),('applications','05'),('status','06'),('current-build','02')]:
+    for target,expected in [('vision','01'),('mission-bridge','01'),('current-build','02'),('engineering','02'),('system','03'),('technology','04'),('fleet-autonomy','04'),('field-work','05'),('applications','05'),('domain-film','05'),('status','06'),('current-build','02')]:
+        assert evaluate("!document.querySelector('.header-brand .brand-credit') && document.querySelector('.header-brand').getAttribute('aria-label')==='Pehelwan, back to top'"), 'header company credit remains'
         evaluate(f'{move}({json.dumps(target)})')
         time.sleep(.7)
         state=evaluate("({chapter:document.querySelector('[data-chapter-link][aria-current]').dataset.chapterLink,currentCount:document.querySelectorAll('[data-chapter-link][aria-current]').length,overflow:document.documentElement.scrollWidth>innerWidth,header:Math.round(document.querySelector('.site-header').getBoundingClientRect().height),progress:document.querySelector('.page-story-progress>span').style.transform})")
@@ -73,12 +74,12 @@ try:
                 assert layout['video']['right']<=layout['copy']['left'],layout
             else: assert layout['video']['bottom']<=layout['copy']['top'],layout
         if target=='engineering':
-            assert evaluate("document.querySelectorAll('img[src=\"assets/pehelwan-rover-yard.png\"]').length") == 1
-            assert evaluate("document.querySelector('.engineering-image img').naturalWidth") == 1212
+            assert evaluate("document.querySelectorAll('img[src=\"assets/pehelwan-farm-utility-vehicle.png\"]').length") == 1
+            assert evaluate("document.querySelector('.engineering-image img').naturalWidth") == 1672
             assert evaluate("!document.querySelector('img[src*=\"pehelwan-road-view\"], img[src*=\"pehelwan-prototype\"]')")
             assert evaluate("new Set([...document.querySelectorAll('#build-title,#engineering-title,#system-title,#technology-title,#status-title')].map(e=>getComputedStyle(e).fontSize)).size") == 1, 'inconsistent section heading scale'
         results.append({'target':target,'expected':expected,**state})
-        if target in ['vision','mission-bridge','current-build','engineering','technology','field-work','applications','status']:snap(target)
+        if target in ['vision','mission-bridge','current-build','engineering','system','technology','field-work','applications','domain-film','status']:snap(target)
     if WIDTH<=1150:
         evaluate("document.querySelector('.menu-toggle').click()")
         time.sleep(.2)
@@ -91,8 +92,8 @@ try:
     if REDUCED:
         assert evaluate("[...document.querySelectorAll('video')].every(v=>v.paused)")
     if APPLICATIONS:
-        application_names=['Defence','Municipal services','Industrial sites','Infrastructure inspection']
-        application_sources=['assets/defence-logistics-cinematic-concept-poster.webp','assets/application-municipal.png','assets/application-industrial.png','assets/application-infrastructure.png']
+        application_names=['Industrial sites','Municipal services','Infrastructure inspection','Defence logistics']
+        application_sources=['assets/application-industrial.png','assets/application-municipal.png','assets/application-infrastructure.png','assets/defence-logistics-cinematic-concept-poster.webp']
         assert evaluate("[...document.querySelectorAll('#applications .application-card h3')].map(e=>e.textContent.trim())")==application_names,'unexpected application cards'
         assert evaluate("!/agricultur/i.test(document.querySelector('#applications').innerText)"),'Agriculture retained in Applications'
         assert evaluate("document.querySelectorAll('#applications .application-card').length")==4
@@ -152,13 +153,13 @@ try:
         assert evaluate("!document.querySelector('.system-map,.system-layers')"),'replaced System diagram or accordion retained'
         assert evaluate("![...document.querySelectorAll('.technology-copy h3')].some(e=>e.textContent.trim()==='Intelligence connected to action.')"),'standalone architecture heading retained'
         assert evaluate("![...document.querySelectorAll('.technology-tag')].some(e=>e.textContent.trim()==='AI & AUTONOMY ARCHITECTURE')"),'standalone architecture tag retained'
-        assert evaluate(f'document.querySelectorAll({json.dumps("#technology "+vision_source)}).length')==1,'crop-row slide removed'
+        assert evaluate(f'document.querySelectorAll({json.dumps("#field-work "+vision_source)}).length')==1,'crop-row slide not in agriculture'
         media=evaluate("(()=>{const v=document.querySelector('.system-architecture video');return {auto:v.classList.contains('auto-video'),concept:v.classList.contains('concept-video'),muted:v.muted,loop:v.loop,inline:v.playsInline,controls:v.controls,preload:v.preload,poster:v.getAttribute('poster'),caption:document.querySelector('.system-architecture figcaption').textContent,still:document.querySelector('.system-architecture .technology-still').getAttribute('href')}})()")
         assert all(media[key] for key in ['auto','concept','muted','loop','inline']) and not media['controls'],media
         assert media['preload']=='none' and media['poster']=='assets/pehelwan-system-concept-poster.webp',media
         assert media['still']==media['poster'] and 'ANIMATED AUTONOMY ARCHITECTURE' in media['caption'] and '/ CONCEPT ONLY' not in media['caption'],media
         scroll_figure="""((selector)=>{const e=document.querySelector(selector);const h=document.querySelector('.site-header').getBoundingClientRect().height;window.scrollTo({top:scrollY+e.getBoundingClientRect().top-h-12,behavior:'instant'})})"""
-        expected_system=['Perception & AI','Navigation','Operator control','Task hardware']
+        expected_system=['Perceive','Navigation','Operator control','Task hardware']
         assert evaluate("[...document.querySelectorAll('.system-story [data-feature-step]')].map(e=>e.dataset.featureLabel)")==expected_system
         def system_state():
             return evaluate("(()=>{const story=document.querySelector('.system-story');const rows=[...story.querySelectorAll('[data-feature-step]')];const stage=story.querySelector('[data-feature-stage]').getBoundingClientRect();return {enhanced:story.classList.contains('is-feature-story'),visible:rows.filter(e=>getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none').map(e=>e.dataset.featureLabel),aria:rows.map(e=>e.getAttribute('aria-hidden')),top:stage.top,bottom:stage.bottom,header:document.querySelector('.site-header').getBoundingClientRect().bottom,height:innerHeight,previous:story.querySelector('[data-feature-previous]').disabled,next:story.querySelector('[data-feature-next]').disabled,position:story.querySelector('[data-feature-position]').textContent}})()")
@@ -197,7 +198,7 @@ try:
         else:
             bounds=traverse_system(capture=True)
             assert system_state()['previous'] and not system_state()['next']
-            for selector,label in [('[data-feature-next]','Navigation'),('[data-feature-previous]','Perception & AI')]:
+            for selector,label in [('[data-feature-next]','Navigation'),('[data-feature-previous]','Perceive')]:
                 evaluate(f'document.querySelector({json.dumps(".system-story "+selector)}).click()')
                 for _ in range(60):
                     if system_state()['visible']==[label]: break
@@ -207,9 +208,9 @@ try:
             # Ordinary scrolling must escape the sticky sequence into Technology.
             evaluate(f'{move}("technology")')
             time.sleep(.2)
-            assert system_state()['bottom']<0,'System panel trapped scrolling'
+            assert system_state()['bottom']<system_state()['header'],'System panel remained visible below the header after scrolling away'
             assert evaluate("document.querySelector('[data-chapter-link][aria-current]').dataset.chapterLink")=='04'
-        for label,selector in [('architecture','.system-architecture'),('crop-row','#technology .technology-story')]:
+        for label,selector in [('architecture','.system-architecture'),('crop-row','#field-work .technology-story')]:
             evaluate(f'{scroll_figure}({json.dumps(selector)})')
             time.sleep(1.2)
             assert evaluate('document.documentElement.scrollWidth<=innerWidth'),('system diagram overflow',label)
@@ -241,10 +242,11 @@ try:
         time.sleep(.2)
         restored_enhancement=system_state()['enhanced']
         assert restored_enhancement or (system_plain() and HEIGHT==600),'System story did not restore after preference change'
-        # A genuinely short viewport must drop pinning instead of clipping the copy.
+        # At a short height, pinning is acceptable only if the shorter content still fits.
         send('Emulation.setDeviceMetricsOverride',{'width':390,'height':360,'deviceScaleFactor':1,'mobile':False})
         time.sleep(.3)
-        assert system_plain(),'short-viewport resize concealed a System description'
+        if system_state()['enhanced']: traverse_system()
+        else: assert system_plain(),'short-viewport resize concealed a System description'
         assert evaluate('document.documentElement.scrollWidth<=innerWidth'),'short-viewport resize overflow'
         send('Emulation.setDeviceMetricsOverride',{'width':WIDTH,'height':HEIGHT,'deviceScaleFactor':1,'mobile':False})
         time.sleep(.3)
@@ -354,11 +356,11 @@ try:
         assert read_all_steps(),'JavaScript-off fallback concealed engineering content'
         results.append({'engineering_forward':forward,'engineering_reverse':reverse,'single_feature_samples':'passed','preference_change':'passed','javascript_off':'12 text elements readable'})
     if FIELD_VISUALS:
-        field_titles=['Sow with direction.','Observe each plant.','Treat where needed.']
+        field_titles=['Sow along the line.','Know every plant.','Treat only what needs it.']
         field_descriptions=[
-            'A GPS-guided sowing machine is planned to follow mapped paths between rows.',
-            'Vision AI is intended to detect plants and collect plant-health data for field assessment.',
-            'Vision-led weed detection is being developed alongside targeted micro-spray treatment.',
+            'GPS-guided sowing between rows.',
+            'Vision AI to detect plants and read their health.',
+            'Weed detection linked to targeted micro-spray.',
         ]
         assert evaluate("[...document.querySelectorAll('#field-work .work-card h3')].map(e=>e.textContent.trim())")==field_titles,'field-work titles changed'
         assert evaluate("[...document.querySelectorAll('#field-work .work-card-copy p')].map(e=>e.textContent.trim())")==field_descriptions,'field-work descriptions changed'
@@ -446,6 +448,11 @@ try:
         snap('javascript-off')
         results.append({'field_visuals':'three distinct SVG task scenes','layout':'three columns' if WIDTH>1150 else 'scene beside copy' if WIDTH>600 else 'stacked','scenes':field_states,'offscreen_motion':'paused','javascript_off':'static illustrations and text readable'})
     if SITE_INFO:
+        logo=evaluate("(()=>{const header=document.querySelector('.header-brand img');const footer=document.querySelector('.footer-product-logo img');return {header:header.getAttribute('src'),footer:footer.getAttribute('src'),icon:document.querySelector('link[rel=icon]').getAttribute('href'),natural:[header.naturalWidth,footer.naturalWidth],headerBox:header.getBoundingClientRect().toJSON(),footerBox:footer.getBoundingClientRect().toJSON()}})()")
+        assert logo['header']==logo['footer']==logo['icon']=='assets/pehelwan-dark-badge-2026.png' and logo['natural']==[1254,1254],logo
+        evaluate("document.querySelector('.site-footer').scrollIntoView({block:'start',behavior:'instant'})")
+        time.sleep(.3)
+        snap('footer-logo')
         expected_links={'.nav-cta':'#discuss','.status-copy .button':'#discuss','.footer-links a[href="#about"]':'#about','.footer-links a[href="#discuss"]':'#discuss'}
         for selector,href in expected_links.items():
             assert evaluate(f'document.querySelector({json.dumps(selector)}).getAttribute("href")')==href,(selector,href)

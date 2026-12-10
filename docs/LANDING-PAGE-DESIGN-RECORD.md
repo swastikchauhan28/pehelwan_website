@@ -1,5 +1,24 @@
 # Landing page design record
 
+## 2026-12-10 dark badge brand mark
+
+- **Current owner choice:** Use the supplied dark badge with ivory glyph and thin ring in the header, footer and favicon. It supersedes the previous uncommitted circular PNG.
+- **Tokens/layout retained:** Existing typeface, `--night` surface, cream/lime palette, spacing, logo box dimensions and button styles. `object-fit: contain` keeps the full ring visible without changing header height.
+- **Rejected:** Cropping/stretching the badge, recoloring the owner asset, or adding an extra decorative treatment. No new font, color or animation.
+
+## 2026-12-10 circular brand mark
+
+- **Approved asset:** The owner's circular ivory Devanagari PNG replaces the older JPEG in the homepage header, footer and tab. It is copied unchanged and contained in the existing boxes; the logo's own transparency supplies the circular edge.
+- **Tokens retained:** Existing font, `--night` background, cream/lime palette, header/footer spacing and button styles. No new color, font, gradient, card or animation.
+- **Rejected:** Cropping the circle, stretching the image, or changing the header height to fit the square file. The older JPEG remains only as a recovery asset.
+
+## 2026-12-10 machine-to-field story pass
+
+- **Approved direction used:** Long-form first-party story; a real machine before software proof; the existing dark-green canvas, cream copy and lime emphasis. The existing site font remains in use. The main action is still the internal discussion form; the roadmap button now says “Talk to the team.”
+- **Tokens retained:** `--night` `#0b120e`, `--cream` `#efefe8`, `--lime` `#d8ef65`, `--hair` borders, the established `--type-*` scale, existing section spacing and lime primary button. New chips and proof legend reuse those tokens; no new font, background color or gradient was introduced.
+- **Rejected choices retained:** No generic testimonial/statistic blocks, fabricated deployment media or invented roadmap quarters. The owner explicitly chose to omit quarters for now. The owner later removed the engineering status tags; the Real/Simulated/Concept legend remains to distinguish the media types.
+- **Review note:** The supplied owner copy guides headings and phase labels. Four application backgrounds remain in a vertical sequence; the defence film moves after the Later card. Review the visible wording and real-world claims before any release.
+
 ## 2026-12-10 written interest form in the Discuss section
 
 - **Scope:** The owner asked for a written registration path after the internal About/Discuss sections were built. Add the form only to Discuss and preserve the short About copy, chapter flow and two call options.
