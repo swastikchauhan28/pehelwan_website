@@ -155,7 +155,7 @@ try:
         media=evaluate("(()=>{const v=document.querySelector('.system-architecture video');return {auto:v.classList.contains('auto-video'),concept:v.classList.contains('concept-video'),muted:v.muted,loop:v.loop,inline:v.playsInline,controls:v.controls,preload:v.preload,poster:v.getAttribute('poster'),caption:document.querySelector('.system-architecture figcaption').textContent,still:document.querySelector('.system-architecture .technology-still').getAttribute('href')}})()")
         assert all(media[key] for key in ['auto','concept','muted','loop','inline']) and not media['controls'],media
         assert media['preload']=='none' and media['poster']=='assets/pehelwan-system-concept-poster.webp',media
-        assert media['still']==media['poster'] and 'ANIMATED AUTONOMY ARCHITECTURE / CONCEPT ONLY' in media['caption'],media
+        assert media['still']==media['poster'] and 'ANIMATED AUTONOMY ARCHITECTURE' in media['caption'] and '/ CONCEPT ONLY' not in media['caption'],media
         scroll_figure="""((selector)=>{const e=document.querySelector(selector);const h=document.querySelector('.site-header').getBoundingClientRect().height;window.scrollTo({top:scrollY+e.getBoundingClientRect().top-h-12,behavior:'instant'})})"""
         expected_system=['Perception & AI','Navigation','Operator control','Task hardware']
         assert evaluate("[...document.querySelectorAll('.system-story [data-feature-step]')].map(e=>e.dataset.featureLabel)")==expected_system
