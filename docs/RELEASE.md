@@ -1,5 +1,11 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-10 — Sequential Applications layout live
+
+After the owner reported that `pehelwan.live` still showed the old grid, we confirmed the earlier push had reached only the feature branch. Remote `main` was the clean ancestor `cc78b408ab17cc6d1f19d73195a5655859a4fa69`. The owner requested the live update, so `main` was fast-forwarded to the already-tested `8d22fba3230d21bc964be1dda825c0d9bd79edc9`. Its only runtime change is the Applications flex-column layout; the package still has seven videos and 24 unchanged legacy files. No new assets, content claims, dependency, input/data path, external destination or machine command were introduced.
+
+Fresh source/media and package checks passed, and the main-to-feature diff had no whitespace errors or unexpected scope. The public homepage and canonical stylesheet returned HTTP 200. The stylesheet serves the new vertical rule and no longer serves the two-column rule, directly verifying the live change; `max-age=0` requests cache revalidation. The owner has seen the visual issue and requested publication; owner code-diff review, real-device and screen-reader acceptance remain unverified. Previously live `cc78b408ab17cc6d1f19d73195a5655859a4fa69` remains the recovery reference. A normal reviewed revert would restore the prior grid; none was performed. No physical-system readiness is inferred from this website release.
+
 ## 2026-12-09 — Sequential Applications candidate (feature branch)
 
 The owner requested a single ordered stream of Applications cards in place of the two-column desktop grid. This candidate stacks the existing four image-backed cards at every width. It changes CSS presentation, the existing visual-check expectation and project records only. The card order, imagery, copy, contact destination and visitor behavior remain unchanged. The page is view-only: no visitor storage, authentication, dependency, new network destination or machine command is added.

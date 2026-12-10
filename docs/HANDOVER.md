@@ -1,5 +1,12 @@
 # Handover
 
+## 2026-12-10 — Applications layout published to main
+
+- **Done:** The owner reported that `pehelwan.live` still showed the two-column Applications grid. The layout had only been pushed to the feature branch. After confirming remote `main` was still `cc78b408ab17cc6d1f19d73195a5655859a4fa69` and an ancestor of the tested feature commit, fast-forwarded `main` to `8d22fba3230d21bc964be1dda825c0d9bd79edc9`. No new implementation edits or unrelated commits were included.
+- **Verification:** Fresh `python scripts/check_site.py` passed (44 IDs, 31 local references, valid CSS/media); `node scripts/check-release.mjs` passed (33 packaged references, seven videos, 24 unchanged legacy files). `git diff --check origin/main..HEAD` passed before the push. The public homepage and canonical stylesheet returned HTTP 200; the stylesheet contains the new flex-column Applications rule and lacks the previous two-column rule. The response requests revalidation (`max-age=0`). Local 1600px and 390px browser layout checks and inspected captures are recorded in the prior entry. A GitHub Vercel Preview Comments check succeeded; direct public CSS is the evidence of the live layout.
+- **In progress / next:** Owner visual review of the live page. Real-device and screen-reader acceptance, as well as owner review of the code diff, remain open; do not claim those checks were completed.
+- **Broken or risky:** Some browser tabs may retain a prior stylesheet until refreshed. No new dependency, visitor data, destination, credential, machine control or content claim. Previously live `cc78b408ab17cc6d1f19d73195a5655859a4fa69` is the recovery reference; a normal reviewed revert would restore the old layout. No rollback or hardware operation was performed. **Do not touch:** Supplied media, legacy routes, hosting/DNS settings, secrets or physical hardware.
+
 ## 2026-12-09 — Sequential Applications cards (feature branch)
 
 - **Done:** Replaced the two-column Applications grid with a full-width vertical sequence: Defence, Municipal services, Industrial sites, Infrastructure inspection. Kept existing imagery, text, order, dark-green design, CTA and assets. Updated the browser layout expectation and README.
