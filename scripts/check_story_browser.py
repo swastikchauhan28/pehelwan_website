@@ -464,8 +464,8 @@ try:
         assert discuss['calls']==['tel:+919322418319','tel:+919834512803'],discuss
         if WIDTH<=1150: assert evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded')")=='false'
         snap('discuss')
-        form=evaluate("(()=>{const e=document.querySelector('#interest-form');const button=e.querySelector('button[type=submit]');return {action:e.action,method:e.method,enabled:!button.disabled,required:[...e.querySelectorAll('[required]')].map(input=>input.name),privacy:!!document.querySelector('#interest-privacy'),overflow:document.documentElement.scrollWidth>innerWidth}})()")
-        assert form=={'action':'https://formsubmit.co/ajax/updates@mamaapp.live','method':'post','enabled':True,'required':['name','email','use_case'],'privacy':True,'overflow':False},form
+        form=evaluate("(()=>{const e=document.querySelector('#interest-form');const button=e.querySelector('button[type=submit]');return {action:e.action,method:e.method,enabled:!button.disabled,required:[...e.querySelectorAll('[required]')].map(input=>input.name),inline_disclosure:!!document.querySelector('#interest-privacy'),overflow:document.documentElement.scrollWidth>innerWidth}})()")
+        assert form=={'action':'https://formsubmit.co/ajax/updates@mamaapp.live','method':'post','enabled':True,'required':['name','email','use_case'],'inline_disclosure':False,'overflow':False},form
         assert not evaluate("document.querySelector('#interest-form').checkValidity()"),'empty form unexpectedly valid'
         evaluate(f'{move}("interest-form")')
         snap('interest-form')

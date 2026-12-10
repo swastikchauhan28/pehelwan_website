@@ -1,5 +1,37 @@
 # Decisions
 
+## 2026-12-10 — Refine the hero acronym and expansion (before implementation)
+
+- **Correction:** The owner refined the prior local hero wording to `MAMA / Modular Autonomy for Mobile Assets`, explicitly to separate the short name from its full form. The earlier local choice below is superseded, not a separate published version.
+- **Choice/trade-off:** Use the slash exactly as supplied and turn off uppercase transformation for this hero eyebrow only, leaving its existing color, size and spacing tokens. This preserves the intended title case; check that the longer displayed line fits a 390 px phone.
+- **Verification/recovery:** Review desktop/phone captures, run source/package checks and inspect the diff. Reverting these two presentational lines restores the prior label. No data path, dependency or credential changes. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The hero now displays `MAMA / Modular Autonomy for Mobile Assets` with only its uppercase transform overridden. The 390×600 and 1600×1000 captures show the phrase on one line, with no horizontal overflow. Source and packaged-release checks passed. The prior uncommitted form notice removal remains intact.
+
+## 2026-12-10 — Hero identity line (before implementation)
+
+- **Context/choice:** The owner asked to replace the homepage eyebrow `PEHELWAN · GROUND AUTONOMY` with `MAMA Modular Autonomy for Mobile Assets`. Use that exact wording in the existing eyebrow element and retain its established type and color tokens.
+- **Trade-off/revisit:** The longer line may wrap on narrow screens. Check mobile layout and revisit typography only if it overlaps or overflows. The product name, main headline and other brand content stay as they are.
+- **Verification/recovery:** Run the local page and package checks, inspect desktop/phone captures and review the diff. A normal revert restores the previous label. No new data path, dependency or credential. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- Replaced only the hero eyebrow text. The existing uppercase styling displays it consistently with the site. Desktop 1600×1000 and phone 390×600 captures show no wrap or horizontal overflow; source and package checks passed. The earlier local form-notice removal remains uncommitted beside this edit.
+
+## 2026-12-10 — Remove inline form disclosure (before implementation)
+
+- **Context:** The owner specifically asked to remove the sentence below the written-interest fields that names FormSubmit, its recipient and retention period. The form currently references that paragraph through `aria-describedby`; the no-JavaScript fallback shares its CSS class but is separate.
+- **Choice:** Remove the visible sentence and its now-invalid ARIA reference. Keep the actual delivery destination, data fields, error handling, phone fallback and no-JavaScript notice unchanged. Adjust the browser check to require the old paragraph to be absent.
+- **Trade-off and revisit:** The form looks simpler, but it no longer tells visitors at the point of submission that a third party processes their details. The provider and retention remain documented in project records. Revisit if the owner adds a privacy page or wants a shorter disclosure near the form.
+- **Verification/recovery:** Check source structure, browser form behavior and packaged release; inspect the diff. Revert this small edit if the notice is needed again. No new dependency, destination or credential. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- Removed the paragraph and its `aria-describedby` reference. The no-JavaScript notice still uses the existing style class. The browser check now asserts the inline paragraph is absent; the endpoint and data path are unchanged.
+- Fresh site, JavaScript syntax, 390 px browser form flow and packaged-release checks passed. The mobile form capture shows the submit button directly after the fields with no leftover blank notice row. The visitor no longer sees the provider or retention information at the point of submission; revisit if a shorter notice or privacy page is requested.
+
 ## 2026-12-10 — Live registration delivery repair (before implementation)
 
 - **Context:** The owner showed a failed submission on `pehelwan.live`. Remote `main` is `42e7dba` and the public page/script serve the form. FormSubmit's preflight permits the site's origin, but the site currently hides the provider's rejection reason behind one generic error. The owner cannot access the configured `info@mamaapp.live` inbox, so its activation link cannot be confirmed by the owner. A replacement inbox the owner controls is pending.

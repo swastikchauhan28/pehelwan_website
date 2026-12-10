@@ -1,5 +1,23 @@
 # Handover
 
+## 2026-12-10 — Refined MAMA hero line (local)
+
+- **Done:** Replaced the preliminary hero wording with `MAMA / Modular Autonomy for Mobile Assets` and disabled uppercase transformation for this eyebrow only, so the full form reads in the supplied title case. Preserved the separate uncommitted registration-notice removal.
+- **Verification:** Fresh site check passed (55 IDs, 31 references, valid CSS/media). Browser checks at 390×600 and 1600×1000 passed with no overflow; inspected hero captures show the complete phrase on one line. Static build and package check passed (33 references, seven videos, 24 legacy files unchanged).
+- **Next / risk:** The owner authorized a commit and push of this edit and the earlier form-notice removal to the feature branch. Main/live publication remains separate; no data, dependency, destination or hardware behavior changed. **Do not touch:** Other sections, hosting, secrets or physical hardware.
+
+## 2026-12-10 — Hero autonomy identity line (local)
+
+- **Done:** Replaced the homepage eyebrow with the owner's exact `MAMA Modular Autonomy for Mobile Assets` wording, using the existing style tokens. The prior uncommitted form-notice removal was preserved. No other page copy or runtime behavior changed.
+- **Verification:** Fresh site/source check passed (55 IDs, 31 references, valid CSS/media). Desktop 1600×1000 and phone 390×600 browser checks passed with no overflow; both hero captures were inspected and the line fits. Static build and release-reference check passed (33 references, seven videos, 24 legacy files unchanged). Full local diff and changed-file list were reviewed; no unrelated runtime edit or credential appeared. `git diff --check` passed.
+- **Risk / next:** The new line is longer but fits inspected widths. This branch is local and uncommitted for this edit; main/live remain unchanged. **Do not touch:** Other site sections, hosting, secrets or physical hardware.
+
+## 2026-12-10 — Remove inline registration notice (local)
+
+- **Done:** Removed the owner-identified FormSubmit/retention sentence beneath the written-interest fields. Removed its dangling `aria-describedby`, retained the no-JavaScript call fallback, and updated the browser and release assertions. The delivery endpoint and fields are unchanged. The change is local and uncommitted on `codex/form-delivery-fix`; main/live still use the prior form.
+- **Verification:** Fresh `python scripts/check_site.py` passed (55 IDs, 31 references, valid CSS/media); `node --check script.js` passed. The 390×600 browser form check passed, including mocked submission behavior and no overflow, and the mobile form capture was inspected. `node scripts/build-release.mjs` and `node scripts/check-release.mjs` passed (33 references, seven videos, 24 legacy files unchanged). `git diff --check` passed. No real submission was sent for this copy-only edit.
+- **Risk / next:** Removing the inline sentence also removes point-of-submission disclosure of the third-party recipient and retention. The owner requested that removal; a future privacy page or shorter notice could restore that context. Review the final diff and keep publication separate from editing. **Do not touch:** Other site sections, hosting/DNS, secrets or physical hardware.
+
 ## 2026-12-10 — Live registration recipient repair (local)
 
 - **Done:** The owner reported a failed written registration on `pehelwan.live`, confirmed it was the live domain, and said they cannot access the old `info@mamaapp.live` inbox. Current remote main `42e7dba` contains that form. Replaced the recipient with the owner's chosen accessible `updates@mamaapp.live` in the form, disclosure, README and package/browser checks. An activation-specific provider rejection now tells visitors to use the phone contact while the inbox is being activated; other failures retain the generic fallback and entered fields. Work is isolated on `codex/form-delivery-fix` from clean main. The owner authorized a feature-branch commit and push; main/live publication was not requested.

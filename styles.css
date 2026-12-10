@@ -50,7 +50,7 @@ h1,h2,h3,p,figure{margin:0}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr;align-items:center;min-height:calc(100svh - var(--header-height) - 4.5rem);padding-block:clamp(3rem,5vw,5rem) clamp(2rem,3vw,2.75rem)}
 .hero-copy{max-width:82rem}
 .hero-identity{display:flex;align-items:center;gap:1rem}
-.hero .eyebrow{color:var(--lime)}
+.hero .eyebrow{color:var(--lime);text-transform:none}
 .hero h1{margin-top:1.8rem;font-size:clamp(5rem,8.2vw,8.5rem);font-weight:550;letter-spacing:-.078em;line-height:.94}
 .hero h1 em{font-style:normal;color:var(--lime)}
 .hero-statement{max-width:56rem;margin-top:2rem;font-size:clamp(1.75rem,2.5vw,2.8rem);font-weight:550;letter-spacing:-.045em;line-height:1.15}
