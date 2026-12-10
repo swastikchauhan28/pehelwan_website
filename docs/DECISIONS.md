@@ -1,5 +1,17 @@
 # Decisions
 
+## 2026-12-10 — Live registration delivery repair (before implementation)
+
+- **Context:** The owner showed a failed submission on `pehelwan.live`. Remote `main` is `42e7dba` and the public page/script serve the form. FormSubmit's preflight permits the site's origin, but the site currently hides the provider's rejection reason behind one generic error. The owner cannot access the configured `info@mamaapp.live` inbox, so its activation link cannot be confirmed by the owner. A replacement inbox the owner controls is pending.
+- **Choice:** Keep the in-site written flow and phone fallback. When the owner supplies an accessible recipient, update only the exact FormSubmit destination, adjacent disclosure and endpoint assertions. Show a specific, plain-language fallback when FormSubmit reports that an inbox still needs activation; preserve entered text after any rejection. Do not treat HTTP 200 or a nonempty `"false"` string as delivery. Retain the bounded timeout and explicit success check.
+- **Alternatives/trade-off:** Retrying the inaccessible inbox cannot solve activation. Redirecting to a `mailto:` draft shifts work to the visitor's email app and does not confirm delivery. Silently hiding an unactivated form would prevent the requested written path. The replacement address is visible in page source until FormSubmit supplies an activated opaque link. A provider response may still fail for reasons other than activation; do not claim the cause without response evidence.
+- **Scope/verification/recovery:** Work from clean `42e7dba` in an isolated branch. Update form destination and error presentation, targeted browser/package checks and current records. Mock accepted, activation-rejected and network-failed responses without contacting the live provider or exposing visitor data. Check desktop/phone layout, source/package checks and diff/secret scan. The existing live commit is the recovery reference; do not publish a new recipient until the owner explicitly supplies it and the release gate is met. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The owner explicitly selected `updates@mamaapp.live` as the inbox they control. Updated the one form endpoint, its adjacent disclosure and exact endpoint checks. Kept provider messages out of the DOM except for a fixed activation-specific explanation; other failures stay generic. The browser's explicit `"true"` success check remains.
+- Source/media, JS syntax, desktop/phone/reduced-motion browser and packaged-release checks passed. FormSubmit origin preflight was allowed. A controlled local-page submission with dummy details displayed the activation-specific response. After the owner reported activation, a second dummy submission showed success, and the owner reported inbox receipt. The earlier user screenshot is evidence of a failed page submission, not of its provider-side cause. Commit and live publication remain separate decisions.
+
 ## 2026-12-10 — Written Pehelwan interest form (before implementation)
 
 - **Context:** The owner wants written registration on Pehelwan after first requesting internal About/Discuss destinations and a feature-branch commit/push. The static site has no submission backend. The owner supplied `info@mamaapp.live` as the recipient and authorized a hosted form service. Current base is feature branch `0ae57ddeed3d5e925d98fcc9178d993b84fa673f` plus the uncommitted internal-section change.

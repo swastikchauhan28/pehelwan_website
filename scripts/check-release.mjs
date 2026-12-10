@@ -25,7 +25,8 @@ assert.equal(html, sourceHtml.replace(/(["'])assets\//g, '$1redesign-assets/'), 
 assert(html.includes('Register system interest') && html.includes('About us'), 'Latest footer/CTA missing');
 assert(!/https:\/\/www\.mamaapp\.live\/(?:contact|our-journey)/.test(html), 'About or use-case action leaves Pehelwan');
 assert(html.includes('id="about"') && html.includes('id="discuss"'), 'Internal About or Discuss target missing');
-assert(html.includes('action="https://formsubmit.co/ajax/info@mamaapp.live"'), 'Approved form delivery endpoint missing');
+assert(html.includes('action="https://formsubmit.co/ajax/updates@mamaapp.live"'), 'Approved form delivery endpoint missing');
+assert(!html.includes('action="https://formsubmit.co/ajax/info@mamaapp.live"'), 'Old inaccessible inbox remains configured');
 assert(html.includes('id="interest-form"') && html.includes('id="interest-feedback"'), 'Written interest form missing');
 assert(html.includes('https://pehelwan.live/redesign-assets/pehelwan-rover-yard.png'), 'Wrong social image');
 assert.equal((html.match(/<video\b/g) || []).length, 7, 'Missing video');

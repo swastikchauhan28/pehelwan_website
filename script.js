@@ -434,7 +434,14 @@ if (interestForm) {
         signal: controller.signal,
       });
       const result = await response.json();
-      if (!response.ok || (result.success !== true && result.success !== 'true')) throw new Error('Registration delivery was not accepted');
+      if (!response.ok || (result?.success !== true && result?.success !== 'true')) {
+        const activationRequired = typeof result?.message === 'string' && /activat/i.test(result.message);
+        feedback.dataset.state = activationRequired ? 'activation' : 'error';
+        feedback.textContent = activationRequired
+          ? 'This form is waiting for our inbox to be activated. Please call us below for now.'
+          : 'We could not send this right now. Please try again or call us below.';
+        return;
+      }
       interestForm.reset();
       feedback.dataset.state = 'success';
       feedback.textContent = 'Thanks. Your interest has been submitted.';
