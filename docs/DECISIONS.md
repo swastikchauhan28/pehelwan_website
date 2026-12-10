@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-12-10 — Remove the hero prototype status line (before implementation)
+
+- **Context:** The owner asked to remove `Prototype stage. Integration and field validation come next.` from the homepage hero. Remote main now contains the supplied logo via PR #7, and the live HTML references that logo in the header, footer and favicon; its JPEG returns HTTP 200. The earlier screenshot showed the prior mark, but the cause of that observed state was not established.
+- **Choice:** Remove only the hero status paragraph. Preserve the headline, main description, CTAs, other development-status copy and logo paths. Leave the now-unused class rules alone in this narrow copy edit.
+- **Trade-off/revisit:** The hero loses its short status cue, while the later What Comes Next section still describes integration and testing. Revisit if the owner wants a different concise status near the CTAs.
+- **Verification/recovery:** Run source, responsive browser and package checks; inspect hero spacing and the diff. A normal revert restores the paragraph. No dependency, data path, credential or physical-hardware change. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- Removed the single hero paragraph. Phone 390×600 and desktop 1600×1000 captures show the CTAs and scroll prompt without an awkward gap or horizontal overflow. Fresh source/media and packaged-release checks passed. No form or logo path changed in this edit.
+
 ## 2026-12-10 — Use the newly attached JPEG logo (before implementation)
 
 - **Correction:** The owner supplied `Pehelwan_Tractor_Logo.jpeg` after the earlier extensionless PNG. It is the same square cream `प` mark by visual inspection, but this named JPEG is now the requested source. The earlier PNG choice below is superseded before publication.

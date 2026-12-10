@@ -1,5 +1,11 @@
 # Handover
 
+## 2026-12-10 — Hero prototype line removed (local)
+
+- **Done:** Removed `Prototype stage. Integration and field validation come next.` from the hero at the owner's request. The headline, description, CTAs and later development section remain. The owner authorized a feature-branch commit and push of this copy edit; main/live publication remains separate. Separately, remote main `9a96bd5` merged PR #7 containing the new JPEG logo; the current live HTML references the new logo in the header, footer and favicon, the JPEG returned HTTP 200, and a fresh live-browser screenshot showed the new mark in the header. The user's older-logo screenshot preceded this observation; its cause was not established.
+- **Verification:** Fresh `python scripts/check_site.py` passed (55 IDs, 31 references, valid CSS/media); 390×600 and 1600×1000 browser story checks passed without overflow. Inspected both hero captures; the gap after CTAs is clean. `node scripts/build-release.mjs` and `node scripts/check-release.mjs` passed (33 references, seven videos, 24 legacy files unchanged).
+- **Next / risk:** Final diff and changed-file list were reviewed; no unrelated runtime change appeared and `git diff --check` passed. Push the isolated edit on `codex/form-delivery-fix`; main/live still show the status sentence until a separate release. A normal reviewed revert restores it. **Do not touch:** Other site sections, logo assets, hosting, secrets or physical hardware.
+
 ## 2026-12-10 — New JPEG Pehelwan logo (local)
 
 - **Done:** The owner supplied `Pehelwan_Tractor_Logo.jpeg`, superseding the earlier extensionless PNG before publication. Copied the JPEG unchanged as `assets/pehelwan-mark-2026.jpeg` and updated the header, footer and favicon references. Kept the company credit and link names, used the existing compact image boxes with centered cropping, and retained old logo assets for recovery. Removed only the temporary untracked PNG from the earlier attempt.
