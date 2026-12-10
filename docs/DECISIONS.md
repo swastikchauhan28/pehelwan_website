@@ -1,5 +1,23 @@
 # Decisions
 
+## 2026-12-10 — Use the newly attached JPEG logo (before implementation)
+
+- **Correction:** The owner supplied `Pehelwan_Tractor_Logo.jpeg` after the earlier extensionless PNG. It is the same square cream `प` mark by visual inspection, but this named JPEG is now the requested source. The earlier PNG choice below is superseded before publication.
+- **Choice/trade-off:** Copy the JPEG unchanged into a new versioned asset and point the header, footer and favicon to it. Its 665,393 bytes are smaller than the temporary 1,144,867-byte PNG. Remove only that temporary, untracked PNG I added. Keep the existing centered display crop and inspect that the mark stays complete.
+- **Verification/recovery:** Compare source and copy hashes, run site/package checks, inspect phone and desktop previews, and review the diff. The old illustrated assets remain available for a normal revert. No new data path, dependency or credential. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The copied `pehelwan-mark-2026.jpeg` has the same SHA-256 hash as the attached JPEG (`915addd7c614c84fa92dd615c2f0987a3c8de84b6319ff54c356e855c1f481aa`). Removed only the temporary untracked PNG from the earlier attempt. The homepage now uses the JPEG in its header, footer and icon link; the old logo assets are unreferenced there.
+- Site/media, desktop and phone browser, static build and package checks passed. The 390 px header and desktop footer previews show the complete mark. The favicon URL is packaged; its final 16 px tab rendering has not been independently inspected.
+
+## 2026-12-10 — Replace the site logo (before implementation)
+
+- **Context:** The owner supplied an extensionless 1254×1254 RGB PNG containing a cream `प` mark on a dark square and asked to use it in place of the old illustrated logo. The homepage currently references the old JPEG in the header/footer and an SVG favicon that embeds that JPEG.
+- **Choice:** Copy the supplied PNG unchanged into versioned site assets and use it for the header, footer and favicon. Keep the existing compact landscape logo boxes and center-crop their dark margins; inspect that no part of the mark is cut off. Keep the company credit and accessible link names. Retain the old asset only as an unreferenced recovery artifact.
+- **Alternatives/trade-off:** A regenerated or traced icon could distort the supplied mark. The original PNG is about 1.1 MB and its generous margins may make the mark small at favicon size; inspect the actual rendered layouts and tab. A new filename avoids stale logo caching. No remote image source or runtime package is added.
+- **Verification/recovery:** Check source hash against the copied asset, references and package inclusion; inspect desktop/phone header and footer plus favicon; run existing site/package checks and review the diff. A normal revert restores the old references and sizing. No visitor data, credential or machine behavior changes. Model: GPT-6-based Codex; exact version unavailable.
+
 ## 2026-12-10 — Refine the hero acronym and expansion (before implementation)
 
 - **Correction:** The owner refined the prior local hero wording to `MAMA / Modular Autonomy for Mobile Assets`, explicitly to separate the short name from its full form. The earlier local choice below is superseded, not a separate published version.

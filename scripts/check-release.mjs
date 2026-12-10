@@ -29,6 +29,9 @@ assert(html.includes('action="https://formsubmit.co/ajax/updates@mamaapp.live"')
 assert(!html.includes('action="https://formsubmit.co/ajax/info@mamaapp.live"'), 'Old inaccessible inbox remains configured');
 assert(!html.includes('id="interest-privacy"') && !html.includes('aria-describedby="interest-privacy"'), 'Removed form disclosure remains');
 assert(html.includes('id="interest-form"') && html.includes('id="interest-feedback"'), 'Written interest form missing');
+assert(html.includes('rel="icon" href="redesign-assets/pehelwan-mark-2026.jpeg" type="image/jpeg"'), 'New tab logo missing');
+assert((html.match(/src="redesign-assets\/pehelwan-mark-2026\.jpeg"/g) || []).length === 2, 'Header and footer logo must use the new mark');
+assert(!html.includes('pehelwan-logo.jpeg') && !html.includes('pehelwan-favicon.svg'), 'Old logo remains visible');
 assert(html.includes('https://pehelwan.live/redesign-assets/pehelwan-rover-yard.png'), 'Wrong social image');
 assert.equal((html.match(/<video\b/g) || []).length, 7, 'Missing video');
 assert.deepEqual(await readFile(join(output, 'script.js')), await readFile(join(root, 'script.js')));
