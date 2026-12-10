@@ -1,5 +1,58 @@
 # Decisions
 
+## 2026-12-10 — Replace Engineering image with supplied farm vehicle visual (before implementation)
+
+- **Context:** The owner marked the shaded-yard photo in Engineering and supplied `Realistic Agricultural Utility Vehicle on a Working Farm.png` as its replacement. The 1672×941 RGB image is landscape; the present image box uses a portrait ratio. The feature worktree also contains earlier uncommitted work.
+- **Choice:** Copy the supplied image unchanged under a descriptive local asset name, replace only the Engineering image reference and alt/caption, and use its natural ratio with contain fit to preserve the full vehicle. Keep other page media, copy and layout structure. Update the existing browser assertion to expect the new asset and dimensions.
+- **Trade-off/check:** The landscape image will be shorter than the old portrait photo in that column, but preserves the whole vehicle without cropping. Inspect desktop and phone, run source/media/package checks and review the diff. A normal reviewed revert restores the old reference and ratio; the old asset remains for recovery. No new dependency, visitor data path, destination or machine command. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Powered by MAMA in the System section (before implementation)
+
+- **Context:** The owner approved placing `Powered by MAMA` above the System heading to connect Pehelwan's vehicle story to the MAMA autonomy platform. The hero already expands MAMA as Modular Autonomy for Mobile Assets. Earlier edits remain uncommitted in this feature worktree.
+- **Choice:** Replace the existing `OUR SYSTEM` eyebrow with `Powered by MAMA`, reusing the current eyebrow mark, type and spacing. Keep the main heading, story panels, hero and header unchanged. This avoids a second label competing with the section title.
+- **Check/recovery:** Verify desktop and phone heading layout, source/package integrity and combined diff. A normal reviewed revert restores the eyebrow. No new font, color, dependency, data path or machine behavior. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Remove requested status and footer phrases (before implementation)
+
+- **Context:** The owner requested removal of the engineering `Design · field testing pending` tags, `IN DEVELOPMENT` labels and the exact price/development footer sentence from the current homepage. Earlier page and brand edits remain uncommitted in this worktree.
+- **Choice:** Remove the four engineering tags and four system labels; shorten the three agriculture category tags to `GPS`, `VISION` and `MICRO-SPRAY`; remove the footer sentence. Retain the section content and real/simulation/concept evidence legend. Clean up styles used only by removed tags. Regenerate the current homepage architecture animation and poster because they also display the exact `IN DEVELOPMENT` words. Do not alter older standalone legacy routes.
+- **Trade-off/check:** Removing status qualifiers makes development maturity less prominent, so check that remaining headings, evidence labels and body copy still convey the intended story. Inspect desktop/phone spacing and validate the package. A reviewed revert restores the wording. No new dependency, data path or machine behavior. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Remove hero scroll strip (before implementation)
+
+- **Context:** The owner marked the horizontal `SCROLL TO EXPLORE` and chapter-label strip below the hero for removal. The main header navigation and hero CTAs already link to the page sections; the feature worktree contains earlier uncommitted page changes.
+- **Choice:** Remove the whole strip, its unused styles and reveal animation, and give the hero content the viewport height previously reserved for the strip. Keep the main header navigation, CTAs and following mission section.
+- **Trade-off/check:** The hero loses a redundant section cue but keeps direct navigation. Check desktop and phone layouts, source/package integrity and the combined diff. A reviewed revert restores it. No new dependency, data destination or machine behavior. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Remove header company credit (before implementation)
+
+- **Context:** The owner asked to remove “by Shanik AG Pvt Limited” from the header. The visible credit currently spells out “by Shanik AG Private Limited” under the badge and is also in the header link's accessible label. The branch has the prior story and logo edits uncommitted.
+- **Choice:** Remove the header-only credit and shorten the link label to “Pehelwan, back to top.” Keep the company name in About and the footer. Leave the logo dimensions and fixed-header spacing unchanged so navigation and scroll offsets remain stable.
+- **Verification/recovery:** Check source/reference integrity and desktop/phone header screenshots for spacing and overflow. Review the diff and package. A normal reviewed revert restores the credit. No new dependency, external destination, visitor data or machine behavior. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Dark badge supersedes circular mark (before implementation)
+
+- **Context:** The owner supplied `Dark Pehelwan Badge with Ivory Glyph.png` immediately after the earlier circular logo change and asked to use it. This 1254×1254 RGBA asset has transparent outside corners and a fine outer ring. Feature revision `28b3fccc7480b4498a17c4fde4232ff6da271ea9` remains the recovery base; the story rewrite and previous logo replacement are uncommitted.
+- **Choice:** Copy the new PNG unchanged to a versioned asset, replace the homepage header/footer/favicon references and related assertions, and retain the current contain fit and header geometry. Remove the superseded untracked circular PNG only after the new references and package pass; its original remains in Downloads. Keep older tracked JPEG assets for recovery.
+- **Trade-off/check:** The thin ring may be subtle at favicon size, so inspect desktop and phone logo placements and verify the full 1254-pixel source and package links. No new font, color, dependency, visitor-data path, destination or machine command. No commit or live publication in this request. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The new header/footer/tab references use the versioned badge asset. Desktop and 390 px browser captures show the glyph and fine ring, and the package check includes the new asset. The superseded untracked circular copy was removed after verifying it had no active reference; the supplied originals remain in Downloads.
+
+## 2026-12-10 — Circular Pehelwan mark (before implementation)
+
+- **Context:** The owner supplied `Circular ivory Devanagari monogram.png` and asked to use it as the logo. The 1254×1254 RGBA image has transparent outer corners. The working branch is at `28b3fccc7480b4498a17c4fde4232ff6da271ea9` with the prior, uncommitted story rewrite preserved.
+- **Choice:** Copy the supplied PNG unchanged under a new asset name and use it for the header, footer and browser icon. Keep the existing rectangular header/footer image boxes and switch their fit to contain so the full circular mark remains visible without changing header height or scroll offsets. Update package assertions to require the new source. Keep the older JPEG for recovery.
+- **Trade-off/check:** The visible circular mark is smaller inside the current wide boxes, but the navigation layout remains stable. Inspect desktop/phone header and footer, verify all asset references and package output, and confirm no horizontal overflow. No dependency, visitor data path, external destination, credential or machine control changes. Main publication requires separate authorization. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Machine-to-field story rewrite (before implementation)
+
+- **Context:** The owner supplied the section order and concise first-party copy for the machine, engineering, system, software proof, field tasks, other domains and next steps. Base feature revision `28b3fccc7480b4498a17c4fde4232ff6da271ea9`. The owner chose to leave roadmap quarters off rather than publish guessed dates.
+- **Choice:** Reuse the existing dark-green type, spacing and button system and existing media. Move the defence concept film after the potential-domain sequence, keep the real road run alongside the machine introduction, and identify the software assets as demo, simulation and concept. Preserve scroll-driven Engineering and System controls while shortening their text. Use phase labels for potential domains and the owner-supplied one-line price disclaimer.
+- **Alternatives/trade-off:** A new visual redesign or newly rendered footage would add scope without helping the requested narrative. Removing all capability status could imply tested autonomy, so the short development tags and the proof legend stay visible. The proposed quarters are omitted pending owner-supplied dates. No new dependency, destination, visitor data or machine command.
+- **Verification/recovery:** Check page order, copy, section anchors, responsive and reduced-motion rendering, video behavior, source references and release package. Review the complete diff and credential patterns. A normal reviewed revert to this revision restores prior copy/order; main publication requires separate authorization. Model: GPT-6-based Codex; exact version unavailable.
+
 ## 2026-12-10 — Remove the hero prototype status line (before implementation)
 
 - **Context:** The owner asked to remove `Prototype stage. Integration and field validation come next.` from the homepage hero. Remote main now contains the supplied logo via PR #7, and the live HTML references that logo in the header, footer and favicon; its JPEG returns HTTP 200. The earlier screenshot showed the prior mark, but the cause of that observed state was not established.

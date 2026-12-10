@@ -70,8 +70,8 @@ def render_system(time: float) -> Image.Image:
     image, draw = canvas()
     header(draw, "PEHELWAN / AUTONOMY CONCEPT", "Intelligence connected to action.")
     cards = [
-        ((55, 188, 307, 282), "PERCEPTION & AI", "IN DEVELOPMENT"),
-        ((653, 188, 905, 282), "NAVIGATION", "IN DEVELOPMENT"),
+        ((55, 188, 307, 282), "PERCEPTION & AI", "VISION INPUT"),
+        ((653, 188, 905, 282), "NAVIGATION", "ROUTE PLANNING"),
         ((55, 340, 307, 434), "OPERATOR CONTROL", "CONTROL CONCEPT"),
         ((653, 340, 905, 434), "TASK HARDWARE", "DOMAIN-SPECIFIC"),
     ]
@@ -103,7 +103,7 @@ def render_system(time: float) -> Image.Image:
     draw.text((480 - label_width / 2, 270), label, font=FONTS[14], fill=MUTED)
     draw.text((407, 295), "PEHELWAN", font=BOLD[28], fill=CREAM)
     draw.line((413, 342, 548, 342), fill=LIME, width=2)
-    footer(draw, "CONCEPT ANIMATION  /  AUTONOMOUS OPERATION IN DEVELOPMENT")
+    footer(draw, "AUTONOMY ARCHITECTURE")
     return image
 
 

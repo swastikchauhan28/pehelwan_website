@@ -1,5 +1,43 @@
 # Pehelwan standalone site — release review
 
+## 2026-12-10 — Feature-branch candidate, not a production release
+
+The owner asked to commit and push the accumulated local changes. Final source/media, syntax, motion, scroll/video, build/package, whitespace and targeted secret checks passed; recent 390 px and desktop browser checks passed. The launch audit identified remaining release gaps: the social image still references the old yard photo, Privacy/Terms links are absent, and current real form delivery has not been retested. This commit/push is only for the feature branch; no main merge, deployment or production-readiness claim follows from it.
+
+## 2026-12-10 — Engineering image replacement (local candidate)
+
+The shaded-yard picture beside Engineering was replaced with the owner's supplied red-and-green farm utility vehicle image, copied unchanged. Its landscape ratio keeps the whole vehicle visible on desktop and phone; alt text and caption were updated. Source/media, responsive browser and packaged-release checks passed. No other image, form flow, dependency or machine behavior changed. This remains local and uncommitted, not live.
+
+## 2026-12-10 — Powered by MAMA System label (local candidate)
+
+The System section eyebrow now reads `Powered by MAMA` above “A machine that senses, decides and acts.” It uses the existing brand label style and adds no new font, color, dependency or data flow. Desktop and phone captures show it fitting without overflow; source, System scroll and packaged-release checks passed. This is local and uncommitted on top of earlier work, not live.
+
+## 2026-12-10 — Homepage status copy removal (local candidate)
+
+The four Engineering status tags, four System `IN DEVELOPMENT` labels, Agriculture `IN DEVELOPMENT /` prefixes and one footer price/development line were removed from the homepage. Agriculture keeps GPS, Vision and Micro-spray labels. The current architecture animation and poster were regenerated without `IN DEVELOPMENT` text. Source/media, desktop Engineering, phone System and Agriculture browser checks, video behavior and the final packaged-release check passed. Shorter copy changed the System panel's short-viewport behavior; its browser assertion now checks that either a fully fitting pinned sequence or a readable static list is available. Earlier legacy routes were not edited. This remains local and uncommitted; no publication is authorized by this copy request.
+
+## 2026-12-10 — Hero scroll strip removal (local candidate)
+
+The horizontal `SCROLL TO EXPLORE` strip and chapter names below the hero were removed. The hero fills the reserved height; desktop and phone previews show the hero and next-section transition without overflow. Source/media and packaged-release checks passed. The main navigation and section links remain, with no new dependency, visitor-data path or machine behavior. This edit is local and uncommitted on top of earlier work, not live.
+
+## 2026-12-10 — Header credit removal (local candidate)
+
+The header now presents the Pehelwan badge without the company credit, and the home-link accessible label matches. Company identification remains in About and the footer. Desktop and phone browser checks, source/media checks and package validation passed; no new dependency, data path, credential, destination or hardware action was introduced. This is an uncommitted local edit on top of the earlier uncommitted page work, not a live release. Review the combined diff before separately authorizing publication.
+
+## 2026-12-10 — Dark badge logo (local candidate)
+
+The owner replaced the earlier circular logo choice with a dark badge carrying an ivory Devanagari glyph and thin outer ring. The homepage now uses a byte-identical copy in the header, footer and favicon. Desktop and phone checks found the full badge visible without overflow; source/media and release-package checks passed. The superseded untracked circular asset was removed after the package check, while its original Downloads file and older tracked JPEG remain available for recovery. No dependency, visitor-data path, credential, external destination or machine command changed. The prior uncommitted story rewrite remains in this same feature worktree. Owner review of the combined diff and a separate publication decision are still required; this request did not authorize a commit or release.
+
+## 2026-12-10 — Circular brand mark (local candidate)
+
+The owner supplied a transparent circular PNG and asked to use it as the logo. The homepage now references a byte-identical copy in the header, footer and browser icon; the previous JPEG remains in the repository for a normal reviewed revert. The two visible placements were inspected at 1600 px and 390 px, and the decoded image and local links passed browser checks without overflow. This change adds one static image asset and no dependency, user-data flow, external destination, credential or machine command. The prior uncommitted page rewrite remains in the same feature worktree; review that combined diff before any release. No commit or publication has been authorized in this request.
+
+## 2026-12-10 — Machine-to-field page rewrite (local candidate)
+
+The owner supplied a first-party narrative and phase labels. The page now leads from manual road footage to engineered platform details, in-development software layers, a sample mission-planning demo, depth simulation, fleet concept, planned crop-row tasks and potential later domains. The illustrative defence film appears with the Later defence direction. A visible evidence legend and short status tags distinguish physical footage, simulation, concept and design. The application does not command a real machine; visitor data still follows the existing FormSubmit path to `updates@mamaapp.live`. No new dependency, destination, credential, schema or storage was added. Existing media assets and legacy routes remain unchanged.
+
+Fresh source/media, syntax, video-controller, responsive chapter, reduced-motion phone, scroll-story, field-illustration and application-layout checks passed; the packaged release check verified 33 local references, seven videos and 24 unchanged legacy files. A combined optional browser invocation failed because its Engineering fallback left scripting disabled before the field-animation assertion; separate scoped runs passed. These checks do not establish physical autonomy or cross-domain operation. No target roadmap quarters were published because the owner chose to leave them off. Before any customer release, the owner still needs to review the exact copy and diff, explain the system and data path in their own words, accept the status of physical claims, and authorize publication. Recovery is a normal reviewed revert to feature base `28b3fccc7480b4498a17c4fde4232ff6da271ea9`; no migration or rollback was performed.
+
 ## 2026-12-10 — Hero status sentence removal (local)
 
 The owner asked to remove the prototype/integration sentence beneath the hero CTAs. Only that paragraph was removed; the What Comes Next section still describes integration and field testing. Source/media, 390 px and 1600 px visual, static build and packaged-reference checks passed; the hero captures show no gap or overflow. No visitor data, dependency, credential or physical-machine change. The owner authorized a feature-branch commit and push; main/live publication remains separate. A normal reviewed revert restores the sentence. Separately, current live HTML references the new JPEG logo in all three homepage locations, its asset returns HTTP 200, and a fresh live-browser capture visibly shows the new header mark. The reason the older screenshot showed the previous mark was not proven.

@@ -138,7 +138,7 @@ reducedMotion.addEventListener?.('change', stopWheelSmoothing);
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const revealTargets = document.querySelectorAll(
-    '.domain-film-context, .demo-copy, .story-evidence > a, .chapter-transition, .mission-bridge-inner, .section-heading, .system-architecture, .fleet-heading, .fleet-film, .fleet-capability, .depth-simulation-heading, .depth-simulation-media, .technology-story, .mission-planning, .application-card, .work-card, .engineering-image, .design-figures > div, .video-shell, .status-grid > *'
+    '.domain-film-context, .demo-copy, .story-evidence > a, .chapter-transition, .mission-bridge-inner, .section-heading, .system-architecture, .fleet-heading, .fleet-film, .depth-simulation-heading, .depth-simulation-media, .technology-story, .mission-planning, .application-card, .work-card, .engineering-image, .video-shell, .status-grid > *'
   );
 
   const revealObserver = new IntersectionObserver((entries) => {
@@ -150,7 +150,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
 
   revealTargets.forEach((target) => {
-    if (target.matches('.application-card, .work-card, .design-figures > div')) {
+    if (target.matches('.application-card, .work-card')) {
       const siblings = Array.from(target.parentElement.children);
       target.style.setProperty('--motion-delay', `${siblings.indexOf(target) * 90}ms`);
     }
