@@ -1,5 +1,11 @@
 # Decisions
 
+## 2026-12-10 — Close confirmed launch QA gaps (before remaining implementation)
+
+- **Context:** A live 390 px review found a short mobile menu, a 404 social image, absent legal links and a failed FormSubmit test inquiry. The approved recipient is `updates@mamaapp.live`; the provider's documented AJAX request matches the current code, and a read-only provider check timed out. The cause of the failed inquiry is unverified.
+- **Choice:** Keep the existing provider and recipient. Make the mobile menu fill the viewport below the header, use the deployed farm visual for social metadata, and add concise local Privacy and Terms pages linked from the footer. Preserve the form implementation until the provider response can be inspected. Legal copy describes the site's known data path and development status without inventing retention or operational promises.
+- **Alternatives and trade-off:** Changing form services or adding a server-side proxy would add an external destination or production component without a diagnosed root cause. Showing a false success would hide failed delivery. The legal pages require owner review before publication, and live delivery remains an open launch gate. Verify mobile layout, keyboard close, package references and the form's controlled response states; a normal revert of this branch restores the prior site. No new dependency or hardware behavior. Model: GPT-6-based Codex; exact version unavailable.
+
 ## 2026-12-10 — Replace Engineering image with supplied farm vehicle visual (before implementation)
 
 - **Context:** The owner marked the shaded-yard photo in Engineering and supplied `Realistic Agricultural Utility Vehicle on a Working Farm.png` as its replacement. The 1672×941 RGB image is landscape; the present image box uses a portrait ratio. The feature worktree also contains earlier uncommitted work.

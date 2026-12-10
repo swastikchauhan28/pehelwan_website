@@ -30,7 +30,10 @@ if (menuToggle && primaryNav) {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
 
   window.matchMedia('(min-width: 1151px)').addEventListener('change', (event) => {
