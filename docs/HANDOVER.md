@@ -1,5 +1,17 @@
 # Handover
 
+## 2026-12-10 — Header Home label (local)
+
+- **Done:** Changed the primary header's first link and its mobile current-chapter fallback from “Idea” to “Home”. The link still leads to the hero; the separate story rail still names the Idea chapter.
+- **Verification:** Fresh `python scripts/check_site.py` passed (44 IDs, 31 references, valid CSS/media). The 390×600 browser story check passed with no overflow; its inspected first-screen capture shows `HOME` in the sticky header. No asset, dependency, visitor data, destination or machine command changed.
+- **Next / risk:** The owner requested a commit and push of this label with the new hero copy. The unfinished hero-video experiment stays separate. Remote main now contains the earlier copy-only commit through PR #2 (`deeea3f`); this header change is not on main. **Do not touch:** Media originals, legacy routes, secrets or physical hardware.
+
+## 2026-12-10 — Hero message and two actions (local)
+
+- **Done:** Applied the owner's exact Pehelwan Ground Autonomy eyebrow, “Autonomy, from the ground up” headline, hardware/software paragraph and prototype-stage line. “Watch it work” points to the existing road-demo section; “See the autonomy stack” points to the System sequence. The header contact link, current film, layout tokens and other sections remain. This change is local on the copy-cleanup branch after `cf33002`; it is not on main.
+- **Verification:** Fresh `python scripts/check_site.py` passed (44 IDs, 31 references, valid CSS/media). Browser story checks passed at 1600×1000, 390×600 and 390×600 reduced motion with no overflow; inspected each hero capture and confirmed both CTAs and the status line fit on the short phone screen. `node scripts/build-release.mjs` and `node scripts/check-release.mjs` passed (33 package references, seven videos, 24 legacy files unchanged). `git diff --check` passed before the final record update. Owner visual and copy review remain open.
+- **In progress / risk:** The generic supplied hero montage remains while the separate vehicle-focused video experiment is unfinished. The status line says integration and field validation are next; the “Watch it work” destination is prototype road footage, not a demonstrated autonomous cycle. No new dependency, visitor data, external destination or machine command. The owner requested commit and push after also changing the header label; main publication is a separate release gate. **Do not touch:** Separate unfinished hero media, legacy routes, hosting/DNS, secrets or physical hardware.
+
 ## 2026-12-10 — Requested homepage copy removals (release candidate)
 
 - **Done:** Isolated the four requested removals on current main (`c7f8746`): the hero autonomy sentence, road-demo note, design-figure note and `/ CONCEPT ONLY` suffix in the System caption. The road video still carries its `SHOWN AT HALF SPEED` label; other System and Technology copy identifies planned or developing functions. The separate unfinished hero-video work remains in its original checkout and is excluded from this release.

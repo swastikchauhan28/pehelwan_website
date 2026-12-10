@@ -1,5 +1,16 @@
 # Landing page design record
 
+## 2026-12-10 hero message and actions — before implementation
+
+- **Context:** The owner supplied exact new eyebrow, heading, supporting copy, two CTA labels and a prototype status line. The clean copy-removal branch is at `cf33002`; the separate experimental hero film remains unfinished in another checkout.
+- **Choice:** Apply the owner's words to the existing hero only. Link “Watch it work” to the actual road-demo section (`#current-build`) and “See the autonomy stack” to the four-layer System section (`#system`). Use the existing lime primary and outline secondary button styles, 60/60 desktop and 36/40 phone heading scale, 16/24 supporting copy, 12/16 status scale and established spacing. The two CTA request supersedes the earlier single hero-button decision. Keep the existing film, header contact action and story rail.
+- **Trade-off and check:** “Watch it work” leads to prototype footage, not a claim of autonomous operation; the visible prototype-stage line sets the current status. Two buttons require a phone-width and keyboard-order check. No new media, external destination, dependency, visitor data or machine command. Run source/package and desktop/phone/reduced-motion hero checks; revert this scoped hero diff if the copy crowds the first screen. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The supplied eyebrow, headline, supporting paragraph, two CTA labels and status line now form one opening sequence. The buttons navigate to the existing road demo and four-layer System section. The header contact action remains available.
+- Reused the recorded heading, body, caption, spacing, lime and outline button styles. No font, color token, gradient, card or media was added. The 390×600 first screen shows both CTAs and the status line without overflow; desktop and reduced-motion phone captures were inspected.
+
 ## 2026-12-09 sequential Applications cards — before implementation
 
 - **Context:** The owner wants the four image-backed Applications cards to appear one after another instead of in the desktop two-column grid. Clean starting revision: `cc78b408ab17cc6d1f19d73195a5655859a4fa69`.
