@@ -1,5 +1,23 @@
 # Landing page design record
 
+## 2026-12-10 written interest form in the Discuss section
+
+- **Scope:** The owner asked for a written registration path after the internal About/Discuss sections were built. Add the form only to Discuss and preserve the short About copy, chapter flow and two call options.
+- **Design:** Keep the established `--night` surface, `--cream` text, `--lime` primary action, hairline borders, named body/label/note type sizes and section spacing. Use labels above open underline fields, two columns within the desktop form and one column on phones. Hold the Discuss heading in view beside the longer form on desktop. Avoid a generic card, decorative gradient, new font or invented statistic.
+- **Outcome:** Inspected 1600 px and 390 px form and submit captures. The form, result line and call fallback fit without horizontal overflow. The phone form scrolls naturally through fields to the full-width submit button. Provider/retention disclosure is adjacent to Submit. Real inbox receipt and assistive-technology review remain open.
+
+## 2026-12-10 internal About and use-case destinations — before implementation
+
+- **Context:** The owner wants “About us” and “Discuss a use case” to stay on the Pehelwan website instead of opening MAMA. The modern landing page already has a six-chapter story and published phone contacts; the older `/contact/` route is a different design and has no inquiry method. Clean feature-branch base: `0ae57ddeed3d5e925d98fcc9178d993b84fa673f`.
+- **Choice:** Add short About and Discuss sections after the development-status chapter. Point the header discussion action, the closing system-interest action, and footer About/Contact links to those internal anchors. The Discuss section will offer the two phone numbers already published in the footer. Use the established night surface, cream text, lime emphasis, section type scale, spacing and button styles.
+- **Alternatives and trade-off:** New pages would interrupt the existing scroll story and require additional route/build work. A contact form would need a trustworthy receiver and data-handling design; no email or form endpoint is known. Phone contact keeps this static change small but does not capture a written inquiry on the site. Do not present a call as a completed registration.
+- **Scope/verification:** Homepage markup and scoped CSS, plus README and handover/release records. Check every changed link, desktop and phone layout, keyboard access, source and packaged references. No new dependency, visitor storage, external destination, secret or machine command. A normal reviewed revert to the base restores the previous destinations. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- Added About and Discuss in normal page flow after the development-status chapter. The header, closing CTA and footer routes now remain on Pehelwan; call actions use the two existing numbers. A small location line uses the already published company location and keeps the discussion target visible above the footer at desktop height.
+- Reused `--night`, `--cream`, `--lime`, `--hair`, the named section/body/note type scale, existing responsive section spacing, and the lime primary and underlined text-link styles. Added no font, color, gradient, image or generic card. Desktop and 390 px screenshots were inspected; anchor navigation, phone targets and overflow passed. The links remain native keyboard-focusable anchors, but this pass did not run an independent screen-reader or physical keyboard audit.
+
 ## 2026-12-10 hero message and actions — before implementation
 
 - **Context:** The owner supplied exact new eyebrow, heading, supporting copy, two CTA labels and a prototype status line. The clean copy-removal branch is at `cf33002`; the separate experimental hero film remains unfinished in another checkout.
