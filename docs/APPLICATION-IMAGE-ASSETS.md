@@ -15,7 +15,7 @@ All three PNGs are 1536×1024 RGB and were copied byte-for-byte into the project
 
 The three new files total 8,755,536 bytes. Lazy-loading in the website limits initial transfer; the original PNG delivery size remains a bandwidth cost.
 
-Defence uses the existing, unchanged `assets/defence-logistics-cinematic-concept-poster.webp`, previously decoded from the owner's supplied AI-generated MP4 `assets/defence-logistics-cinematic-concept.mp4`. It is a concept depiction, not evidence of an operational Pehelwan defence product. The original clip's provenance remains recorded in the build report and handover.
+The separate defence film uses the existing, unchanged `assets/defence-logistics-cinematic-concept-poster.webp`, previously decoded from the owner's supplied AI-generated MP4 `assets/defence-logistics-cinematic-concept.mp4`. It is a concept depiction, not evidence of an operational Pehelwan defence product. The original clip's provenance remains recorded in the build report and handover. This asset is no longer an Applications card background.
 
 ## Exact final prompts
 
