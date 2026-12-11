@@ -92,12 +92,12 @@ try:
     if REDUCED:
         assert evaluate("[...document.querySelectorAll('video')].every(v=>v.paused)")
     if APPLICATIONS:
-        application_names=['Industrial sites','Municipal services','Infrastructure inspection','Defence logistics']
-        application_sources=['assets/application-industrial.png','assets/application-municipal.png','assets/application-infrastructure.png','assets/defence-logistics-cinematic-concept-poster.webp']
+        application_names=['Industrial sites','Municipal services','Infrastructure inspection']
+        application_sources=['assets/application-industrial.png','assets/application-municipal.png','assets/application-infrastructure.png']
         assert evaluate("[...document.querySelectorAll('#applications .application-card h3')].map(e=>e.textContent.trim())")==application_names,'unexpected application cards'
         assert evaluate("!/agricultur/i.test(document.querySelector('#applications').innerText)"),'Agriculture retained in Applications'
-        assert evaluate("document.querySelectorAll('#applications .application-card').length")==4
-        assert evaluate("document.querySelectorAll('#applications .application-background').length")==4
+        assert evaluate("document.querySelectorAll('#applications .application-card').length")==3
+        assert evaluate("document.querySelectorAll('#applications .application-background').length")==3
         evaluate(f'{move}("applications")')
         time.sleep(1.5)
         snap('applications')

@@ -1,5 +1,13 @@
 # Handover
 
+## 2026-12-11 — Remove Defence logistics application card
+
+- **Done:** Removed the pictured Defence logistics card from Applications. The separate defence concept film remains, and its poster remains used there.
+- **Design impact:** Applications now contains three vertically stacked cards; no empty grid cell is introduced.
+- **In progress / next:** The owner requested commit and push to the current feature branch. **Do not touch:** other application cards, the defence film, `main`, hosting or physical hardware.
+- **Verification:** Not run; only the existing browser check's expected application list/count was updated.
+- **Risk:** None identified. Re-adding the card would restore the previous two-row stack.
+
 ## 2026-12-11 — Release check: place policy links with the form
 
 - **Done:** The pushed release check failed because it looked for Privacy and Terms links anywhere on the homepage while labeling them footer links. The owner had explicitly removed them from the footer. Moved the links beside the registration form, kept the footer uncluttered, and changed the assertion to require both links inside the form. The policy pages already exist and remain in the release package.
