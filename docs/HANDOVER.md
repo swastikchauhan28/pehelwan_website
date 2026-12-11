@@ -1,5 +1,14 @@
 # Handover
 
+## 2026-12-11 — Release check: place policy links with the form
+
+- **Done:** The pushed release check failed because it looked for Privacy and Terms links anywhere on the homepage while labeling them footer links. The owner had explicitly removed them from the footer. Moved the links beside the registration form, kept the footer uncluttered, and changed the assertion to require both links inside the form. The policy pages already exist and remain in the release package.
+- **Decision:** Keep policy links at the point where visitors submit contact information; don't restore them to the footer or weaken the release check. Trade-off: the footer remains minimal while the form provides direct policy access.
+- **Verification:** `node scripts/build-release.mjs && node scripts/check-release.mjs` passed: 35 local references, seven videos, 26 legacy files unchanged, and no private source artifacts. The script replaced only the generated `dist/` directory after its guard passed.
+- **Next:** Push the fix to the same feature branch and inspect the provider's result. This does not merge to `main` or publish live.
+- **Broken or risky:** The form links are intentionally outside the footer to honor the owner's layout request; do not restore the footer links unless requested.
+- **Do not touch:** `main`, hosting, DNS, form recipient, legacy routes, secrets or physical hardware.
+
 ## 2026-12-10 — Accumulated site changes queued for feature-branch push
 
 - **Done:** The owner requested a commit and push after the local story, brand, media and copy edits. Reviewed the changed-file list and combined diff; corrected README/design-record descriptions of the current Engineering image and removed status tags. No main merge or live deployment is authorized by this request.

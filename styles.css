@@ -267,6 +267,9 @@ h1,h2,h3,p,figure{margin:0}
 .interest-field textarea{min-height:7rem;max-height:18rem;resize:vertical}
 .interest-privacy{max-width:38rem;margin-top:1.5rem;color:#9bab9d;font-size:var(--type-note);line-height:1.6}
 .interest-submit-row{display:flex;align-items:center;flex-wrap:wrap;gap:1.25rem;margin-top:1.5rem}
+.interest-legal-links{display:flex;align-items:center;gap:.55rem;margin-top:.85rem;color:#aebcaf;font-size:var(--type-note)}
+.interest-legal-links a{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:.18em;transition:color .2s ease}
+.interest-legal-links a:hover,.interest-legal-links a:focus-visible{color:var(--lime)}
 .interest-submit-row .button:disabled{cursor:wait;opacity:.6}
 .interest-submit-row .button:disabled:hover{transform:none}
 .interest-feedback{max-width:24rem;color:var(--cream);font-size:var(--type-note);line-height:1.6}
