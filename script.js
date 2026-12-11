@@ -193,6 +193,7 @@ document.querySelectorAll('[data-feature-story]').forEach((story) => {
   const next = story.querySelector('[data-feature-next]');
   const position = story.querySelector('[data-feature-position]');
   const media = grid?.querySelector('.system-architecture');
+  const engineeringImage = grid?.querySelector('.engineering-image');
   const property = story.classList.contains('engineering-story') ? 'engineering' : 'feature';
   if (!stage || !steps.length || !grid || !previous || !next || !position) return;
   let active = -1;
@@ -228,6 +229,7 @@ document.querySelectorAll('[data-feature-story]').forEach((story) => {
     story.style.removeProperty(`--${property}-track-height`);
     story.style.removeProperty(`--${property}-pin-top`);
     grid.style.removeProperty('--feature-media-pin-top');
+    grid.style.removeProperty('--engineering-image-pin-top');
     steps.forEach((step) => {
       step.classList.remove('is-active-feature');
       step.removeAttribute('aria-hidden');
@@ -251,6 +253,10 @@ document.querySelectorAll('[data-feature-story]').forEach((story) => {
     if (media) {
       const mediaHeight = media.getBoundingClientRect().height;
       grid.style.setProperty('--feature-media-pin-top', `${headerHeight + 16 + Math.max(0, (available - mediaHeight) / 2)}px`);
+    }
+    if (engineeringImage) {
+      const imageHeight = engineeringImage.getBoundingClientRect().height;
+      grid.style.setProperty('--engineering-image-pin-top', `${headerHeight + 16 + Math.max(0, (available - imageHeight) / 2)}px`);
     }
     syncFeature();
   };
