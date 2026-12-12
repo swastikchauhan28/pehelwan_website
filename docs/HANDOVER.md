@@ -1,5 +1,12 @@
 # Handover
 
+## 2026-12-12 — Owner-supplied homepage hero video
+
+- **Done:** Replaced the hero's pending generated WebM source with the owner-supplied `video.mp4`, added a poster frame extracted at 1 second, and updated the CSS fallback to the same poster. Prior hero assets remain unreferenced for recovery.
+- **Verification:** Video decodes as 1280×720, 24 fps, 10 seconds (H.264). Browser playback and mobile crop were not reviewed in this turn.
+- **Next:** Commit/push only the source, poster, and this focused handover record. Other pending copy and media changes remain untouched.
+- **Risk:** Autoplay can be blocked by browser policy; the matching poster remains visible as fallback.
+- **Do not touch:** unrelated pending copy cleanup, Engineering images, applications or footer links.
 ## 2026-12-11 — Remove Defence logistics application card
 
 - **Done:** Removed the pictured Defence logistics card from Applications. The separate defence concept film remains, and its poster remains used there.
