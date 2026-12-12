@@ -1,5 +1,13 @@
 # Handover
 
+## 2026-12-12 — Owner-supplied homepage hero video
+
+- **Done:** Replaced the hero's pending generated WebM source with the owner-supplied `video.mp4`, added a poster frame extracted at 1 second, and updated the CSS fallback to the same poster. Prior hero assets remain unreferenced for recovery.
+- **Verification:** Video decodes as 1280×720, 24 fps, 10 seconds (H.264). Browser playback and mobile crop were not reviewed in this turn.
+- **Next:** Commit/push only the source, poster, and this focused handover record. Other pending copy and media changes remain untouched.
+- **Risk:** Autoplay can be blocked by browser policy; the matching poster remains visible as fallback.
+- **Do not touch:** unrelated pending copy cleanup, Engineering images, applications or footer links.
+
 ## 2026-12-10 — Tree and new vehicle in fleet concept film (local)
 
 - **Done:** Re-rendered the Technology fleet film with a small overhead tree where the crate was and three copies of an overhead red-and-green utility vehicle based on the owner's supplied image. Updated the object label, accessible video description, static poster and versioned media paths. The original field, tractor sprite and film remain unchanged for recovery. Source artwork and generation prompts are in `docs/REALISTIC-FLEET-ASSETS.md`.
