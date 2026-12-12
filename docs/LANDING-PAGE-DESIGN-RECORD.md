@@ -1,5 +1,53 @@
 # Landing page design record
 
+## 2026-12-10 dark badge brand mark
+
+- **Current owner choice:** Use the supplied dark badge with ivory glyph and thin ring in the header, footer and favicon. It supersedes the previous uncommitted circular PNG.
+- **Tokens/layout retained:** Existing typeface, `--night` surface, cream/lime palette, spacing, logo box dimensions and button styles. `object-fit: contain` keeps the full ring visible without changing header height.
+- **Rejected:** Cropping/stretching the badge, recoloring the owner asset, or adding an extra decorative treatment. No new font, color or animation.
+
+## 2026-12-10 circular brand mark
+
+- **Approved asset:** The owner's circular ivory Devanagari PNG replaces the older JPEG in the homepage header, footer and tab. It is copied unchanged and contained in the existing boxes; the logo's own transparency supplies the circular edge.
+- **Tokens retained:** Existing font, `--night` background, cream/lime palette, header/footer spacing and button styles. No new color, font, gradient, card or animation.
+- **Rejected:** Cropping the circle, stretching the image, or changing the header height to fit the square file. The older JPEG remains only as a recovery asset.
+
+## 2026-12-10 machine-to-field story pass
+
+- **Approved direction used:** Long-form first-party story; a real machine before software proof; the existing dark-green canvas, cream copy and lime emphasis. The existing site font remains in use. The main action is still the internal discussion form; the roadmap button now says “Talk to the team.”
+- **Tokens retained:** `--night` `#0b120e`, `--cream` `#efefe8`, `--lime` `#d8ef65`, `--hair` borders, the established `--type-*` scale, existing section spacing and lime primary button. New chips and proof legend reuse those tokens; no new font, background color or gradient was introduced.
+- **Rejected choices retained:** No generic testimonial/statistic blocks, fabricated deployment media or invented roadmap quarters. The owner explicitly chose to omit quarters for now. The owner later removed the engineering status tags; the Real/Simulated/Concept legend remains to distinguish the media types.
+- **Review note:** The supplied owner copy guides headings and phase labels. Four application backgrounds remain in a vertical sequence; the defence film moves after the Later card. Review the visible wording and real-world claims before any release.
+
+## 2026-12-10 written interest form in the Discuss section
+
+- **Scope:** The owner asked for a written registration path after the internal About/Discuss sections were built. Add the form only to Discuss and preserve the short About copy, chapter flow and two call options.
+- **Design:** Keep the established `--night` surface, `--cream` text, `--lime` primary action, hairline borders, named body/label/note type sizes and section spacing. Use labels above open underline fields, two columns within the desktop form and one column on phones. Hold the Discuss heading in view beside the longer form on desktop. Avoid a generic card, decorative gradient, new font or invented statistic.
+- **Outcome:** Inspected 1600 px and 390 px form and submit captures. The form, result line and call fallback fit without horizontal overflow. The phone form scrolls naturally through fields to the full-width submit button. Provider/retention disclosure is adjacent to Submit. Real inbox receipt and assistive-technology review remain open.
+
+## 2026-12-10 internal About and use-case destinations — before implementation
+
+- **Context:** The owner wants “About us” and “Discuss a use case” to stay on the Pehelwan website instead of opening MAMA. The modern landing page already has a six-chapter story and published phone contacts; the older `/contact/` route is a different design and has no inquiry method. Clean feature-branch base: `0ae57ddeed3d5e925d98fcc9178d993b84fa673f`.
+- **Choice:** Add short About and Discuss sections after the development-status chapter. Point the header discussion action, the closing system-interest action, and footer About/Contact links to those internal anchors. The Discuss section will offer the two phone numbers already published in the footer. Use the established night surface, cream text, lime emphasis, section type scale, spacing and button styles.
+- **Alternatives and trade-off:** New pages would interrupt the existing scroll story and require additional route/build work. A contact form would need a trustworthy receiver and data-handling design; no email or form endpoint is known. Phone contact keeps this static change small but does not capture a written inquiry on the site. Do not present a call as a completed registration.
+- **Scope/verification:** Homepage markup and scoped CSS, plus README and handover/release records. Check every changed link, desktop and phone layout, keyboard access, source and packaged references. No new dependency, visitor storage, external destination, secret or machine command. A normal reviewed revert to the base restores the previous destinations. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- Added About and Discuss in normal page flow after the development-status chapter. The header, closing CTA and footer routes now remain on Pehelwan; call actions use the two existing numbers. A small location line uses the already published company location and keeps the discussion target visible above the footer at desktop height.
+- Reused `--night`, `--cream`, `--lime`, `--hair`, the named section/body/note type scale, existing responsive section spacing, and the lime primary and underlined text-link styles. Added no font, color, gradient, image or generic card. Desktop and 390 px screenshots were inspected; anchor navigation, phone targets and overflow passed. The links remain native keyboard-focusable anchors, but this pass did not run an independent screen-reader or physical keyboard audit.
+
+## 2026-12-10 hero message and actions — before implementation
+
+- **Context:** The owner supplied exact new eyebrow, heading, supporting copy, two CTA labels and a prototype status line. The clean copy-removal branch is at `cf33002`; the separate experimental hero film remains unfinished in another checkout.
+- **Choice:** Apply the owner's words to the existing hero only. Link “Watch it work” to the actual road-demo section (`#current-build`) and “See the autonomy stack” to the four-layer System section (`#system`). Use the existing lime primary and outline secondary button styles, 60/60 desktop and 36/40 phone heading scale, 16/24 supporting copy, 12/16 status scale and established spacing. The two CTA request supersedes the earlier single hero-button decision. Keep the existing film, header contact action and story rail.
+- **Trade-off and check:** “Watch it work” leads to prototype footage, not a claim of autonomous operation; the visible prototype-stage line sets the current status. Two buttons require a phone-width and keyboard-order check. No new media, external destination, dependency, visitor data or machine command. Run source/package and desktop/phone/reduced-motion hero checks; revert this scoped hero diff if the copy crowds the first screen. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The supplied eyebrow, headline, supporting paragraph, two CTA labels and status line now form one opening sequence. The buttons navigate to the existing road demo and four-layer System section. The header contact action remains available.
+- Reused the recorded heading, body, caption, spacing, lime and outline button styles. No font, color token, gradient, card or media was added. The 390×600 first screen shows both CTAs and the status line without overflow; desktop and reduced-motion phone captures were inspected.
+
 ## 2026-12-09 sequential Applications cards — before implementation
 
 - **Context:** The owner wants the four image-backed Applications cards to appear one after another instead of in the desktop two-column grid. Clean starting revision: `cc78b408ab17cc6d1f19d73195a5655859a4fa69`.

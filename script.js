@@ -30,7 +30,10 @@ if (menuToggle && primaryNav) {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
 
   window.matchMedia('(min-width: 1151px)').addEventListener('change', (event) => {
@@ -138,7 +141,7 @@ reducedMotion.addEventListener?.('change', stopWheelSmoothing);
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const revealTargets = document.querySelectorAll(
-    '.domain-film-context, .demo-copy, .story-evidence > a, .chapter-transition, .mission-bridge-inner, .section-heading, .system-architecture, .fleet-heading, .fleet-film, .fleet-capability, .depth-simulation-heading, .depth-simulation-media, .technology-story, .mission-planning, .application-card, .work-card, .engineering-image, .design-figures > div, .video-shell, .status-grid > *'
+    '.domain-film-context, .demo-copy, .story-evidence > a, .chapter-transition, .mission-bridge-inner, .section-heading, .system-architecture, .fleet-heading, .fleet-film, .depth-simulation-heading, .depth-simulation-media, .technology-story, .mission-planning, .application-card, .work-card, .engineering-image, .video-shell, .status-grid > *'
   );
 
   const revealObserver = new IntersectionObserver((entries) => {
@@ -150,7 +153,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
 
   revealTargets.forEach((target) => {
-    if (target.matches('.application-card, .work-card, .design-figures > div')) {
+    if (target.matches('.application-card, .work-card')) {
       const siblings = Array.from(target.parentElement.children);
       target.style.setProperty('--motion-delay', `${siblings.indexOf(target) * 90}ms`);
     }
@@ -190,6 +193,7 @@ document.querySelectorAll('[data-feature-story]').forEach((story) => {
   const next = story.querySelector('[data-feature-next]');
   const position = story.querySelector('[data-feature-position]');
   const media = grid?.querySelector('.system-architecture');
+  const engineeringImage = grid?.querySelector('.engineering-image');
   const property = story.classList.contains('engineering-story') ? 'engineering' : 'feature';
   if (!stage || !steps.length || !grid || !previous || !next || !position) return;
   let active = -1;
@@ -225,6 +229,7 @@ document.querySelectorAll('[data-feature-story]').forEach((story) => {
     story.style.removeProperty(`--${property}-track-height`);
     story.style.removeProperty(`--${property}-pin-top`);
     grid.style.removeProperty('--feature-media-pin-top');
+    grid.style.removeProperty('--engineering-image-pin-top');
     steps.forEach((step) => {
       step.classList.remove('is-active-feature');
       step.removeAttribute('aria-hidden');
@@ -248,6 +253,10 @@ document.querySelectorAll('[data-feature-story]').forEach((story) => {
     if (media) {
       const mediaHeight = media.getBoundingClientRect().height;
       grid.style.setProperty('--feature-media-pin-top', `${headerHeight + 16 + Math.max(0, (available - mediaHeight) / 2)}px`);
+    }
+    if (engineeringImage) {
+      const imageHeight = engineeringImage.getBoundingClientRect().height;
+      grid.style.setProperty('--engineering-image-pin-top', `${headerHeight + 16 + Math.max(0, (available - imageHeight) / 2)}px`);
     }
     syncFeature();
   };
@@ -404,5 +413,55 @@ if (autoVideos.length && 'IntersectionObserver' in window) {
         playAutomatically(video);
       }
     });
+  });
+}
+
+// Keep the registration response on this page; the approved service delivers the message.
+const interestForm = document.querySelector('#interest-form');
+if (interestForm) {
+  const submitButton = interestForm.querySelector('button[type="submit"]');
+  const feedback = interestForm.querySelector('#interest-feedback');
+  let sending = false;
+  submitButton.disabled = false;
+
+  interestForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    sending = true;
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+    feedback.textContent = '';
+    feedback.dataset.state = '';
+
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(interestForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(interestForm))),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (!response.ok || (result?.success !== true && result?.success !== 'true')) {
+        const activationRequired = typeof result?.message === 'string' && /activat/i.test(result.message);
+        feedback.dataset.state = activationRequired ? 'activation' : 'error';
+        feedback.textContent = activationRequired
+          ? 'This form is waiting for our inbox to be activated. Please call us below for now.'
+          : 'We could not send this right now. Please try again or call us below.';
+        return;
+      }
+      interestForm.reset();
+      feedback.dataset.state = 'success';
+      feedback.textContent = 'Thanks. Your interest has been submitted.';
+    } catch {
+      feedback.dataset.state = 'error';
+      feedback.textContent = 'We could not send this right now. Please try again or call us below.';
+    } finally {
+      window.clearTimeout(timeout);
+      sending = false;
+      submitButton.disabled = false;
+      submitButton.textContent = 'Register interest';
+    }
   });
 }

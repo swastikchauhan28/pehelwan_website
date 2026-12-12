@@ -1,5 +1,149 @@
 # Decisions
 
+## 2026-12-10 — Close confirmed launch QA gaps (before remaining implementation)
+
+- **Context:** A live 390 px review found a short mobile menu, a 404 social image, absent legal links and a failed FormSubmit test inquiry. The approved recipient is `updates@mamaapp.live`; the provider's documented AJAX request matches the current code, and a read-only provider check timed out. The cause of the failed inquiry is unverified.
+- **Choice:** Keep the existing provider and recipient. Make the mobile menu fill the viewport below the header, use the deployed farm visual for social metadata, and add concise local Privacy and Terms pages linked from the footer. Preserve the form implementation until the provider response can be inspected. Legal copy describes the site's known data path and development status without inventing retention or operational promises.
+- **Alternatives and trade-off:** Changing form services or adding a server-side proxy would add an external destination or production component without a diagnosed root cause. Showing a false success would hide failed delivery. The legal pages require owner review before publication, and live delivery remains an open launch gate. Verify mobile layout, keyboard close, package references and the form's controlled response states; a normal revert of this branch restores the prior site. No new dependency or hardware behavior. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Replace Engineering image with supplied farm vehicle visual (before implementation)
+
+- **Context:** The owner marked the shaded-yard photo in Engineering and supplied `Realistic Agricultural Utility Vehicle on a Working Farm.png` as its replacement. The 1672×941 RGB image is landscape; the present image box uses a portrait ratio. The feature worktree also contains earlier uncommitted work.
+- **Choice:** Copy the supplied image unchanged under a descriptive local asset name, replace only the Engineering image reference and alt/caption, and use its natural ratio with contain fit to preserve the full vehicle. Keep other page media, copy and layout structure. Update the existing browser assertion to expect the new asset and dimensions.
+- **Trade-off/check:** The landscape image will be shorter than the old portrait photo in that column, but preserves the whole vehicle without cropping. Inspect desktop and phone, run source/media/package checks and review the diff. A normal reviewed revert restores the old reference and ratio; the old asset remains for recovery. No new dependency, visitor data path, destination or machine command. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Powered by MAMA in the System section (before implementation)
+
+- **Context:** The owner approved placing `Powered by MAMA` above the System heading to connect Pehelwan's vehicle story to the MAMA autonomy platform. The hero already expands MAMA as Modular Autonomy for Mobile Assets. Earlier edits remain uncommitted in this feature worktree.
+- **Choice:** Replace the existing `OUR SYSTEM` eyebrow with `Powered by MAMA`, reusing the current eyebrow mark, type and spacing. Keep the main heading, story panels, hero and header unchanged. This avoids a second label competing with the section title.
+- **Check/recovery:** Verify desktop and phone heading layout, source/package integrity and combined diff. A normal reviewed revert restores the eyebrow. No new font, color, dependency, data path or machine behavior. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Remove requested status and footer phrases (before implementation)
+
+- **Context:** The owner requested removal of the engineering `Design · field testing pending` tags, `IN DEVELOPMENT` labels and the exact price/development footer sentence from the current homepage. Earlier page and brand edits remain uncommitted in this worktree.
+- **Choice:** Remove the four engineering tags and four system labels; shorten the three agriculture category tags to `GPS`, `VISION` and `MICRO-SPRAY`; remove the footer sentence. Retain the section content and real/simulation/concept evidence legend. Clean up styles used only by removed tags. Regenerate the current homepage architecture animation and poster because they also display the exact `IN DEVELOPMENT` words. Do not alter older standalone legacy routes.
+- **Trade-off/check:** Removing status qualifiers makes development maturity less prominent, so check that remaining headings, evidence labels and body copy still convey the intended story. Inspect desktop/phone spacing and validate the package. A reviewed revert restores the wording. No new dependency, data path or machine behavior. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Remove hero scroll strip (before implementation)
+
+- **Context:** The owner marked the horizontal `SCROLL TO EXPLORE` and chapter-label strip below the hero for removal. The main header navigation and hero CTAs already link to the page sections; the feature worktree contains earlier uncommitted page changes.
+- **Choice:** Remove the whole strip, its unused styles and reveal animation, and give the hero content the viewport height previously reserved for the strip. Keep the main header navigation, CTAs and following mission section.
+- **Trade-off/check:** The hero loses a redundant section cue but keeps direct navigation. Check desktop and phone layouts, source/package integrity and the combined diff. A reviewed revert restores it. No new dependency, data destination or machine behavior. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Remove header company credit (before implementation)
+
+- **Context:** The owner asked to remove “by Shanik AG Pvt Limited” from the header. The visible credit currently spells out “by Shanik AG Private Limited” under the badge and is also in the header link's accessible label. The branch has the prior story and logo edits uncommitted.
+- **Choice:** Remove the header-only credit and shorten the link label to “Pehelwan, back to top.” Keep the company name in About and the footer. Leave the logo dimensions and fixed-header spacing unchanged so navigation and scroll offsets remain stable.
+- **Verification/recovery:** Check source/reference integrity and desktop/phone header screenshots for spacing and overflow. Review the diff and package. A normal reviewed revert restores the credit. No new dependency, external destination, visitor data or machine behavior. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Dark badge supersedes circular mark (before implementation)
+
+- **Context:** The owner supplied `Dark Pehelwan Badge with Ivory Glyph.png` immediately after the earlier circular logo change and asked to use it. This 1254×1254 RGBA asset has transparent outside corners and a fine outer ring. Feature revision `28b3fccc7480b4498a17c4fde4232ff6da271ea9` remains the recovery base; the story rewrite and previous logo replacement are uncommitted.
+- **Choice:** Copy the new PNG unchanged to a versioned asset, replace the homepage header/footer/favicon references and related assertions, and retain the current contain fit and header geometry. Remove the superseded untracked circular PNG only after the new references and package pass; its original remains in Downloads. Keep older tracked JPEG assets for recovery.
+- **Trade-off/check:** The thin ring may be subtle at favicon size, so inspect desktop and phone logo placements and verify the full 1254-pixel source and package links. No new font, color, dependency, visitor-data path, destination or machine command. No commit or live publication in this request. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The new header/footer/tab references use the versioned badge asset. Desktop and 390 px browser captures show the glyph and fine ring, and the package check includes the new asset. The superseded untracked circular copy was removed after verifying it had no active reference; the supplied originals remain in Downloads.
+
+## 2026-12-10 — Circular Pehelwan mark (before implementation)
+
+- **Context:** The owner supplied `Circular ivory Devanagari monogram.png` and asked to use it as the logo. The 1254×1254 RGBA image has transparent outer corners. The working branch is at `28b3fccc7480b4498a17c4fde4232ff6da271ea9` with the prior, uncommitted story rewrite preserved.
+- **Choice:** Copy the supplied PNG unchanged under a new asset name and use it for the header, footer and browser icon. Keep the existing rectangular header/footer image boxes and switch their fit to contain so the full circular mark remains visible without changing header height or scroll offsets. Update package assertions to require the new source. Keep the older JPEG for recovery.
+- **Trade-off/check:** The visible circular mark is smaller inside the current wide boxes, but the navigation layout remains stable. Inspect desktop/phone header and footer, verify all asset references and package output, and confirm no horizontal overflow. No dependency, visitor data path, external destination, credential or machine control changes. Main publication requires separate authorization. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Machine-to-field story rewrite (before implementation)
+
+- **Context:** The owner supplied the section order and concise first-party copy for the machine, engineering, system, software proof, field tasks, other domains and next steps. Base feature revision `28b3fccc7480b4498a17c4fde4232ff6da271ea9`. The owner chose to leave roadmap quarters off rather than publish guessed dates.
+- **Choice:** Reuse the existing dark-green type, spacing and button system and existing media. Move the defence concept film after the potential-domain sequence, keep the real road run alongside the machine introduction, and identify the software assets as demo, simulation and concept. Preserve scroll-driven Engineering and System controls while shortening their text. Use phase labels for potential domains and the owner-supplied one-line price disclaimer.
+- **Alternatives/trade-off:** A new visual redesign or newly rendered footage would add scope without helping the requested narrative. Removing all capability status could imply tested autonomy, so the short development tags and the proof legend stay visible. The proposed quarters are omitted pending owner-supplied dates. No new dependency, destination, visitor data or machine command.
+- **Verification/recovery:** Check page order, copy, section anchors, responsive and reduced-motion rendering, video behavior, source references and release package. Review the complete diff and credential patterns. A normal reviewed revert to this revision restores prior copy/order; main publication requires separate authorization. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Remove the hero prototype status line (before implementation)
+
+- **Context:** The owner asked to remove `Prototype stage. Integration and field validation come next.` from the homepage hero. Remote main now contains the supplied logo via PR #7, and the live HTML references that logo in the header, footer and favicon; its JPEG returns HTTP 200. The earlier screenshot showed the prior mark, but the cause of that observed state was not established.
+- **Choice:** Remove only the hero status paragraph. Preserve the headline, main description, CTAs, other development-status copy and logo paths. Leave the now-unused class rules alone in this narrow copy edit.
+- **Trade-off/revisit:** The hero loses its short status cue, while the later What Comes Next section still describes integration and testing. Revisit if the owner wants a different concise status near the CTAs.
+- **Verification/recovery:** Run source, responsive browser and package checks; inspect hero spacing and the diff. A normal revert restores the paragraph. No dependency, data path, credential or physical-hardware change. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- Removed the single hero paragraph. Phone 390×600 and desktop 1600×1000 captures show the CTAs and scroll prompt without an awkward gap or horizontal overflow. Fresh source/media and packaged-release checks passed. No form or logo path changed in this edit.
+
+## 2026-12-10 — Use the newly attached JPEG logo (before implementation)
+
+- **Correction:** The owner supplied `Pehelwan_Tractor_Logo.jpeg` after the earlier extensionless PNG. It is the same square cream `प` mark by visual inspection, but this named JPEG is now the requested source. The earlier PNG choice below is superseded before publication.
+- **Choice/trade-off:** Copy the JPEG unchanged into a new versioned asset and point the header, footer and favicon to it. Its 665,393 bytes are smaller than the temporary 1,144,867-byte PNG. Remove only that temporary, untracked PNG I added. Keep the existing centered display crop and inspect that the mark stays complete.
+- **Verification/recovery:** Compare source and copy hashes, run site/package checks, inspect phone and desktop previews, and review the diff. The old illustrated assets remain available for a normal revert. No new data path, dependency or credential. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The copied `pehelwan-mark-2026.jpeg` has the same SHA-256 hash as the attached JPEG (`915addd7c614c84fa92dd615c2f0987a3c8de84b6319ff54c356e855c1f481aa`). Removed only the temporary untracked PNG from the earlier attempt. The homepage now uses the JPEG in its header, footer and icon link; the old logo assets are unreferenced there.
+- Site/media, desktop and phone browser, static build and package checks passed. The 390 px header and desktop footer previews show the complete mark. The favicon URL is packaged; its final 16 px tab rendering has not been independently inspected.
+
+## 2026-12-10 — Replace the site logo (before implementation)
+
+- **Context:** The owner supplied an extensionless 1254×1254 RGB PNG containing a cream `प` mark on a dark square and asked to use it in place of the old illustrated logo. The homepage currently references the old JPEG in the header/footer and an SVG favicon that embeds that JPEG.
+- **Choice:** Copy the supplied PNG unchanged into versioned site assets and use it for the header, footer and favicon. Keep the existing compact landscape logo boxes and center-crop their dark margins; inspect that no part of the mark is cut off. Keep the company credit and accessible link names. Retain the old asset only as an unreferenced recovery artifact.
+- **Alternatives/trade-off:** A regenerated or traced icon could distort the supplied mark. The original PNG is about 1.1 MB and its generous margins may make the mark small at favicon size; inspect the actual rendered layouts and tab. A new filename avoids stale logo caching. No remote image source or runtime package is added.
+- **Verification/recovery:** Check source hash against the copied asset, references and package inclusion; inspect desktop/phone header and footer plus favicon; run existing site/package checks and review the diff. A normal revert restores the old references and sizing. No visitor data, credential or machine behavior changes. Model: GPT-6-based Codex; exact version unavailable.
+
+## 2026-12-10 — Refine the hero acronym and expansion (before implementation)
+
+- **Correction:** The owner refined the prior local hero wording to `MAMA / Modular Autonomy for Mobile Assets`, explicitly to separate the short name from its full form. The earlier local choice below is superseded, not a separate published version.
+- **Choice/trade-off:** Use the slash exactly as supplied and turn off uppercase transformation for this hero eyebrow only, leaving its existing color, size and spacing tokens. This preserves the intended title case; check that the longer displayed line fits a 390 px phone.
+- **Verification/recovery:** Review desktop/phone captures, run source/package checks and inspect the diff. Reverting these two presentational lines restores the prior label. No data path, dependency or credential changes. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The hero now displays `MAMA / Modular Autonomy for Mobile Assets` with only its uppercase transform overridden. The 390×600 and 1600×1000 captures show the phrase on one line, with no horizontal overflow. Source and packaged-release checks passed. The prior uncommitted form notice removal remains intact.
+
+## 2026-12-10 — Hero identity line (before implementation)
+
+- **Context/choice:** The owner asked to replace the homepage eyebrow `PEHELWAN · GROUND AUTONOMY` with `MAMA Modular Autonomy for Mobile Assets`. Use that exact wording in the existing eyebrow element and retain its established type and color tokens.
+- **Trade-off/revisit:** The longer line may wrap on narrow screens. Check mobile layout and revisit typography only if it overlaps or overflows. The product name, main headline and other brand content stay as they are.
+- **Verification/recovery:** Run the local page and package checks, inspect desktop/phone captures and review the diff. A normal revert restores the previous label. No new data path, dependency or credential. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- Replaced only the hero eyebrow text. The existing uppercase styling displays it consistently with the site. Desktop 1600×1000 and phone 390×600 captures show no wrap or horizontal overflow; source and package checks passed. The earlier local form-notice removal remains uncommitted beside this edit.
+
+## 2026-12-10 — Remove inline form disclosure (before implementation)
+
+- **Context:** The owner specifically asked to remove the sentence below the written-interest fields that names FormSubmit, its recipient and retention period. The form currently references that paragraph through `aria-describedby`; the no-JavaScript fallback shares its CSS class but is separate.
+- **Choice:** Remove the visible sentence and its now-invalid ARIA reference. Keep the actual delivery destination, data fields, error handling, phone fallback and no-JavaScript notice unchanged. Adjust the browser check to require the old paragraph to be absent.
+- **Trade-off and revisit:** The form looks simpler, but it no longer tells visitors at the point of submission that a third party processes their details. The provider and retention remain documented in project records. Revisit if the owner adds a privacy page or wants a shorter disclosure near the form.
+- **Verification/recovery:** Check source structure, browser form behavior and packaged release; inspect the diff. Revert this small edit if the notice is needed again. No new dependency, destination or credential. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- Removed the paragraph and its `aria-describedby` reference. The no-JavaScript notice still uses the existing style class. The browser check now asserts the inline paragraph is absent; the endpoint and data path are unchanged.
+- Fresh site, JavaScript syntax, 390 px browser form flow and packaged-release checks passed. The mobile form capture shows the submit button directly after the fields with no leftover blank notice row. The visitor no longer sees the provider or retention information at the point of submission; revisit if a shorter notice or privacy page is requested.
+
+## 2026-12-10 — Live registration delivery repair (before implementation)
+
+- **Context:** The owner showed a failed submission on `pehelwan.live`. Remote `main` is `42e7dba` and the public page/script serve the form. FormSubmit's preflight permits the site's origin, but the site currently hides the provider's rejection reason behind one generic error. The owner cannot access the configured `info@mamaapp.live` inbox, so its activation link cannot be confirmed by the owner. A replacement inbox the owner controls is pending.
+- **Choice:** Keep the in-site written flow and phone fallback. When the owner supplies an accessible recipient, update only the exact FormSubmit destination, adjacent disclosure and endpoint assertions. Show a specific, plain-language fallback when FormSubmit reports that an inbox still needs activation; preserve entered text after any rejection. Do not treat HTTP 200 or a nonempty `"false"` string as delivery. Retain the bounded timeout and explicit success check.
+- **Alternatives/trade-off:** Retrying the inaccessible inbox cannot solve activation. Redirecting to a `mailto:` draft shifts work to the visitor's email app and does not confirm delivery. Silently hiding an unactivated form would prevent the requested written path. The replacement address is visible in page source until FormSubmit supplies an activated opaque link. A provider response may still fail for reasons other than activation; do not claim the cause without response evidence.
+- **Scope/verification/recovery:** Work from clean `42e7dba` in an isolated branch. Update form destination and error presentation, targeted browser/package checks and current records. Mock accepted, activation-rejected and network-failed responses without contacting the live provider or exposing visitor data. Check desktop/phone layout, source/package checks and diff/secret scan. The existing live commit is the recovery reference; do not publish a new recipient until the owner explicitly supplies it and the release gate is met. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The owner explicitly selected `updates@mamaapp.live` as the inbox they control. Updated the one form endpoint, its adjacent disclosure and exact endpoint checks. Kept provider messages out of the DOM except for a fixed activation-specific explanation; other failures stay generic. The browser's explicit `"true"` success check remains.
+- Source/media, JS syntax, desktop/phone/reduced-motion browser and packaged-release checks passed. FormSubmit origin preflight was allowed. A controlled local-page submission with dummy details displayed the activation-specific response. After the owner reported activation, a second dummy submission showed success, and the owner reported inbox receipt. The earlier user screenshot is evidence of a failed page submission, not of its provider-side cause. Commit and live publication remain separate decisions.
+
+## 2026-12-10 — Written Pehelwan interest form (before implementation)
+
+- **Context:** The owner wants written registration on Pehelwan after first requesting internal About/Discuss destinations and a feature-branch commit/push. The static site has no submission backend. The owner supplied `info@mamaapp.live` as the recipient and authorized a hosted form service. Current base is feature branch `0ae57ddeed3d5e925d98fcc9178d993b84fa673f` plus the uncommitted internal-section change.
+- **Choice:** Put a short, accessible form in the existing Discuss section. Ask for name, email and use-case description, with organization optional; collect no files, passwords, payment or hardware credentials. Send by browser POST to FormSubmit's AJAX endpoint for the supplied inbox, show success/error on the same page and retain visible telephone links as a fallback. Use no runtime library or API key. Add a hidden honeypot and a plain disclosure that FormSubmit handles delivery. Preserve native field constraints and set a bounded request timeout. Keep Submit unavailable when JavaScript is disabled because the AJAX endpoint otherwise returns JSON rather than a useful page.
+- **Alternatives/trade-off:** A new Vercel function plus mail API needs credentials, an outbound email provider and a larger production failure surface. Formspree needs an account-specific endpoint the owner has not supplied. FormSubmit accepts an email-address endpoint but requires inbox activation after the first submission; the owner must confirm receipt before main publication. Its documentation says unactivated and archived submissions are retained up to 30 days; a failed provider response leaves the phone path visible. The recipient address appears in client source. No claim of tested delivery until an actual submission and activation are confirmed.
+- **Trust boundary and verification:** Visitor-entered name, email, optional organization and task description leave pehelwan.live for FormSubmit; the provider processes and emails them to `info@mamaapp.live`. No copy is stored by site code. Validate client length and required fields, avoid reflecting typed data into HTML, handle network errors and duplicate submits, and check desktop/phone/reduced-motion layouts plus a mocked success/failure browser path. Review the generated package and scan for credentials; never submit live personal data during automated tests. No physical-machine command. Normal reviewed revert of this scoped change removes the form; provider-side submissions already delivered or retained would require separate owner action. Model: GPT-6-based Codex; exact version unavailable.
+
+### Outcome
+
+- The first source edit was rejected by automatic approval review because the owner had approved a hosted service in general but not FormSubmit's exact endpoint and fields. The owner then explicitly approved FormSubmit for those fields and `info@mamaapp.live`; the same scoped edit completed.
+- The finished form uses native fields, no library, an empty `_honey` field, a 15-second client timeout and explicit JSON success handling. Browser fixtures replace `fetch`, so success/failure and the no-JavaScript phone fallback were tested without exporting visitor data. Provider activation and actual inbox receipt remain unverified. [FormSubmit documentation](https://formsubmit.co/documentation) describes the AJAX endpoint and retention; its [help page](https://formsubmit.co/help) describes activation and mail delivery.
+
 ## 2026-12-10 — New vehicle and tree in the fleet film (before implementation)
 
 - **Context/choice:** The owner supplied a red-and-green compact utility-vehicle image and wants it in the Technology fleet film, with a small tree replacing the crate. Clean starting revision: `3a6a5507a44696a072e654da9029cca3bf7c6fb7`. Make a transparent straight-down interpretation of the supplied angled vehicle for all three animated machines. Make a transparent overhead tree, remove the crate baked into the existing field artwork at render time, and place the tree at the same authored obstacle location. Change the detection label and accessible video description. Keep the existing route sequence, fleet states, duration and concept/simulated-data framing, allowing a minimal detour adjustment if the new sprite's footprint requires clearance. Use versioned output media URLs to avoid stale browser video caches.

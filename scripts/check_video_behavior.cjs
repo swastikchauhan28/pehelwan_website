@@ -48,7 +48,7 @@ const reducedMotion = {
   addEventListener(_type, callback) { this.change = callback; },
 };
 vm.runInNewContext(controller, {
-  document: { querySelectorAll: () => videos },
+  document: { querySelectorAll: () => videos, querySelector: () => null },
   window: { IntersectionObserver: FakeObserver },
   IntersectionObserver: FakeObserver,
   reducedMotion,

@@ -22,8 +22,24 @@ assert(!outputFiles.some((name) => /\.(?:md|py|mjs|cjs|zip|diff)$/.test(name)), 
 const sourceHtml = await readFile(join(root, 'index.html'), 'utf8');
 const html = await readFile(join(output, 'index.html'), 'utf8');
 assert.equal(html, sourceHtml.replace(/(["'])assets\//g, '$1redesign-assets/'), 'Homepage differs from reviewed source');
-assert(html.includes('Register system interest') && html.includes('About us'), 'Latest footer/CTA missing');
-assert(html.includes('https://pehelwan.live/redesign-assets/pehelwan-rover-yard.png'), 'Wrong social image');
+assert(html.includes('Talk to the team') && html.includes('About us'), 'Latest footer/CTA missing');
+assert(!/https:\/\/www\.mamaapp\.live\/(?:contact|our-journey)/.test(html), 'About or use-case action leaves Pehelwan');
+assert(html.includes('id="about"') && html.includes('id="discuss"'), 'Internal About or Discuss target missing');
+assert(html.includes('action="https://formsubmit.co/ajax/updates@mamaapp.live"'), 'Approved form delivery endpoint missing');
+assert(!html.includes('action="https://formsubmit.co/ajax/info@mamaapp.live"'), 'Old inaccessible inbox remains configured');
+assert(!html.includes('id="interest-privacy"') && !html.includes('aria-describedby="interest-privacy"'), 'Removed form disclosure remains');
+assert(html.includes('id="interest-form"') && html.includes('id="interest-feedback"'), 'Written interest form missing');
+const interestForm = html.match(/<form\b[^>]*id="interest-form"[^>]*>[\s\S]*?<\/form>/)?.[0] ?? '';
+assert(interestForm.includes('href="/privacy.html"') && interestForm.includes('href="/terms.html"'), 'Registration policy links missing');
+assert(html.includes('rel="icon" href="redesign-assets/pehelwan-dark-badge-2026.png" type="image/png"'), 'Dark badge tab logo missing');
+assert((html.match(/src="redesign-assets\/pehelwan-dark-badge-2026\.png"/g) || []).length === 2, 'Header and footer must use the dark badge');
+assert(!html.includes('class="brand-credit"') && html.includes('aria-label="Pehelwan, back to top"'), 'Header company credit remains');
+assert(!html.includes('pehelwan-circular-mark-2026.png') && !html.includes('pehelwan-mark-2026.jpeg') && !html.includes('pehelwan-logo.jpeg') && !html.includes('pehelwan-favicon.svg'), 'Old logo remains visible');
+assert(html.includes('https://pehelwan.live/redesign-assets/pehelwan-farm-utility-vehicle.png'), 'Wrong social image');
+for (const name of ['privacy.html', 'terms.html']) {
+  const legalPage = await readFile(join(output, name), 'utf8');
+  assert(legalPage.includes('Shanik AG Private Limited') && legalPage.includes('href="/"'), `Incomplete legal page: ${name}`);
+}
 assert.equal((html.match(/<video\b/g) || []).length, 7, 'Missing video');
 assert.deepEqual(await readFile(join(output, 'script.js')), await readFile(join(root, 'script.js')));
 
